@@ -1,0 +1,58 @@
+:host {
+  display: grid;
+  grid-template-columns: var(--soa-cols);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.pgpt-soa-head {
+  &__corner,
+  &__cell {
+    background: var(--surface-sunken);
+    border-inline-end: 1px solid var(--border-subtle);
+    border-block-end: 1px solid var(--border);
+    padding: var(--space-2) var(--space-3);
+    min-block-size: var(--soa-header-h);
+  }
+
+  &__corner {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    border-inline-end: 1px solid var(--border);
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1px;
+  }
+
+  &__label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  &__day {
+    font-size: 10px;
+    color: var(--text-secondary);
+  }
+
+  &__window {
+    font-size: 10px;
+    color: var(--text-tertiary);
+  }
+}

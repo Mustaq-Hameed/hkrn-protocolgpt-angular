@@ -1,0 +1,132 @@
+// =============================================================================
+// tokens.scss — KARITHERA design tokens for ProtocolGPT
+// Theme-invariant brand constants (ARCH.md Section 3). Semantic surface/text
+// tokens that flip with light/dark live in theme.scss.
+// =============================================================================
+
+:root {
+  // --- Base palette (KARITHERA) --------------------------------------------
+  --color-navy: #0f2545; // Primary brand — nav, headers
+  --color-navy-deep: #071a35; // Sidebar canvas
+  --color-blue: #2563eb; // Interactive — links, focus rings
+  --color-blue-600: #1d4ed8;
+  --color-teal: #0d9488; // Clinical / scientific accent
+  --color-slate: #64748b; // Muted text, secondary info
+
+  // --- Protocol status colors ----------------------------------------------
+  --status-draft: #64748b;
+  --status-draft-bg: #f1f5f9;
+  --status-review: #d97706; // Amber — in review / warning
+  --status-review-bg: #fef3c7;
+  --status-approved: #16a34a; // Green — approved / signed
+  --status-approved-bg: #dcfce7;
+  --status-revoked: #dc2626; // Red — revoked / error
+  --status-revoked-bg: #fee2e2;
+  --status-locked: #7c3aed; // Purple — section locked
+  --status-locked-bg: #ede9fe;
+  --status-generating: #0284c7; // Sky — AI generating
+  --status-generating-bg: #e0f2fe;
+
+  // --- AI layer ------------------------------------------------------------
+  --ai-accent: #0ea5e9;
+  --ai-accent-bg: #f0f9ff;
+  --ai-citation: #7c3aed;
+  --ai-confidence-high: #16a34a;
+  --ai-confidence-med: #d97706;
+  --ai-confidence-low: #dc2626;
+
+  // --- Cousin disease axis -------------------------------------------------
+  --axis-genetic: #7c3aed;
+  --axis-anatomical: #0d9488;
+  --axis-mechanism: #2563eb;
+  --axis-drug-class: #d97706;
+  --axis-endpoint: #16a34a;
+  --axis-regulatory: #dc2626;
+  --axis-demographic: #64748b;
+
+  // --- 21 CFR Part 11 compliance -------------------------------------------
+  --part11-border: #0f2545;
+  --part11-bg: #f8fafc;
+  --part11-signature: #0f2545;
+
+  // --- Typography ----------------------------------------------------------
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --text-xs: 0.75rem; // 12
+  --text-sm: 0.875rem; // 14
+  --text-base: 1rem; // 16
+  --text-lg: 1.125rem; // 18
+  --text-xl: 1.25rem; // 20
+  --text-2xl: 1.5rem; // 24
+  --text-3xl: 1.875rem; // 30
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+
+  --tracking-tight: -0.011em;
+  --tracking-wide: 0.02em;
+
+  // --- Spacing (ARCH.md 3.3) ----------------------------------------------
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  // --- Layout constants (ARCH.md 3.4 + PROJECT_SPEC) -----------------------
+  --section-max-width: 900px;
+  --content-max-width: 1600px;
+  --sidebar-nav-width: 280px;
+  --sidebar-collapsed-width: 72px;
+  --citation-panel-w: 340px;
+  --topnav-height: 64px;
+  --soa-cell-min-w: 80px;
+  --soa-header-h: 48px;
+  --page-padding: 24px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-card: 20px; // PROJECT_SPEC premium cards
+  --radius-input: 12px;
+  --radius-pill: 999px;
+
+  // --- Elevation (soft, premium) ------------------------------------------
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.06);
+  --shadow-xl: 0 24px 56px rgba(15, 23, 42, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.32);
+
+  // --- Motion --------------------------------------------------------------
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  // --- Z-index scale -------------------------------------------------------
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-sidebar: 200;
+  --z-topbar: 300;
+  --z-overlay: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+}

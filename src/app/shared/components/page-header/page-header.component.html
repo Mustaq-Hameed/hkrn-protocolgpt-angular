@@ -1,0 +1,21 @@
+<header class="pgpt-page-header">
+  @if (breadcrumbs(); as bc) {
+    <pgpt-breadcrumb [items]="bc" />
+  }
+
+  <div class="pgpt-page-header__row">
+    <div class="pgpt-page-header__titles">
+      @if (eyebrow(); as e) {
+        <p class="pgpt-page-header__eyebrow">{{ e }}</p>
+      }
+      <h1 class="pgpt-page-header__heading">{{ heading() }}</h1>
+      @if (description(); as d) {
+        <p class="pgpt-page-header__description">{{ d }}</p>
+      }
+    </div>
+
+    <div class="pgpt-page-header__actions">
+      <ng-content select="[actions]" />
+    </div>
+  </div>
+</header>

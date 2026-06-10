@@ -1,0 +1,4444 @@
+KARI PLATFORM
+ProtocolGPT
+Business Requirements Document
+AI-assisted Clinical Trial Protocol Authoring Platform
+Field
+Value
+Document Version
+2.0 — BRD
+Status
+For review — Enterprise Architecture & Business sign-off pending
+Date
+29 May 2026
+Prepared by
+Solution Architecture, Kari Platform
+Audience
+Business sponsors, Enterprise Architect, Product, Engineering leads, QA, Compliance
+Classification
+Confidential — Internal
+Database Platform
+Microsoft SQL Server 2022 (Azure SQL MI)
+Cloud Platform
+Microsoft Azure (East US 2 primary, West Europe secondary)
+Regulatory Scope
+21 CFR Part 11, GDPR, HIPAA-aligned, ICH E6(R3)
+Document Control
+Revision History
+Ver
+Date
+Author
+Summary of change
+0.1
+2026-05-28
+Solution Architecture
+Initial 3-database data model + Azure components (PostgreSQL draft).
+1.0
+2026-05-28
+Solution Architecture
+Enterprise-architect review pass; field-level catalogs added.
+2.0
+2026-05-29
+Solution Architecture
+Full BRD rewrite: MS SQL Server data model, NFRs, security model, AI generation layer, EPIC/Feature/Story breakdown, sequence flows, gap closure.
+Related Documents
+Reference
+Purpose
+ICH E6(R3) Appendix B (B.1–B.16)
+Regulatory content backbone the protocol structure aligns to.
+Corpus JSON contract (25-Heading flat schema)
+Data Engineering → AI/ML handoff format.
+Data Engineering backlog (EPIC-PG-DE-1)
+8 features / ~38 stories realised by Azure Data Factory.
+KARITHERA Platform Architecture v3.2
+Parent platform context; shared identity layer.
+FDA 21 CFR Part 11 Guidance
+Electronic records and signatures compliance.
+Standard protocol templates
+NIH-FDA 14-section, ICH M11, 15-section ICH seed templates.
+How to Read This Document
+Sections 1–3: Business context, scope, stakeholders — read for business framing.
+Sections 4–5: Functional requirements & user personas — read for product scope.
+Sections 6–7: Application & data architecture (MS SQL Server) — read for technical design.
+Section 8: Sequence flows — read to validate runtime behaviour.
+Sections 9–10: Non-functional requirements, security, compliance — read for governance.
+Section 11: AI generation layer & guardrails — read for AI/ML scope.
+Section 12: EPIC → Feature → User Story breakdown — read for delivery planning.
+Sections 13–15: Risks, assumptions, glossary — read for closure.
+1. Executive Summary
+1.1 Purpose
+ProtocolGPT is an AI-assisted authoring platform that drafts clinical trial protocols. A sponsor supplies three anchor inputs — disease (indication), development phase, and investigational drug — and an AI agent proposes content for each protocol section, grounded in a curated corpus of real, published protocols and aligned to the ICH E6(R3) Appendix B structure. ProtocolGPT is one agent on the broader Kari platform.
+1.2 Business Problem
+Drafting a clinical trial protocol takes 8–14 weeks of senior medical writer time and costs USD 80,000–200,000 per protocol. The work is repetitive: 60–70% of section content is structurally similar across protocols in the same indication and phase. Rare-disease protocols are especially painful — there are too few prior trials in the exact indication to learn from, so writers manually scan analogous diseases and drug classes.
+1.3 Proposed Solution
+ProtocolGPT reduces protocol authoring time from 8–14 weeks to 2–4 weeks by:
+Auto-drafting agent-suggest sections (Synopsis, Trial Design, Trial Population, Statistical Methods, Safety Reporting, Ethics) from a curated corpus of 30,000+ protocols.
+Expanding rare-disease searches across a 7-axis cousin graph (genetic, anatomical, mechanism, drug-class, endpoint, regulatory, demographic) to surface analogous trials when the exact indication has too few examples.
+Providing source citations for every AI-generated sentence so medical writers can audit and trust the output.
+Supporting concurrent multi-section editing via section-level locks, enabling 7–12 reviewers to work in parallel.
+Maintaining full 21 CFR Part 11 compliance: insert-only versioning, append-only audit, per-version e-signatures.
+1.4 Key Design Choices
+Three-database topology: shared identity (kari_platform), tenant-isolated authoring (kari_pgpt_authoring), global corpus (kari_pgpt_corpus). No physical cross-database foreign keys.
+Microsoft SQL Server 2022 on Azure SQL Managed Instance — chosen for enterprise pharma compatibility, Always Encrypted column support, and existing 
+MotivityLabs
+ operations 
+expertise
+.
+Metadata-driven UI form-builder — business users add controls without code changes or schema migrations.
+Insert-only section versioning with full JSON snapshots — satisfies 21 CFR Part 11 audit and restore.
+Edit-mutex locking model — one active lock per section enables SharePoint-style concurrent editing.
+Azure AI Search as derived index — system of record remains the corpus DB; the index can be rebuilt at any time.
+1.5 Success Metrics
+Metric
+Baseline
+Year 1 Target
+Year 2 Target
+Time to first complete draft (Phase 2/3 protocol)
+8–14 weeks
+4 weeks
+2 weeks
+AI-generated section acceptance rate (writer keeps ≥80% of content)
+N/A
+55%
+70%
+Citation coverage (% of AI sentences with ≥1 source)
+N/A
+95%
+99%
+Hallucinated numeric values (per 100 generated sections)
+N/A
+<2
+<0.5
+Active tenants
+0
+8
+25
+Concurrent reviewers per project
+1–2
+7–12
+15+
+Mean time to render section form (p95)
+N/A
+<800 ms
+<400 ms
+2. Scope
+2.1 In Scope (Release 1.0)
+Multi-tenant SaaS platform on Azure (East US 2 + West Europe regions).
+Three standard protocol templates: NIH-FDA 14-section, ICH M11, 15-section ICH (Excel-derived). 15-section ICH is the default-on-create.
+Disease coverage: rare diseases (orphan-designation) prioritised; oncology, neurology, ophthalmology, rare metabolic as launch indications.
+Corpus: CT.gov + EU-CTR public protocols, target 30,000+ documents by GA. PubMed and DailyMed integration deferred to Release 1.1.
+AI generation: Multi-agent system on Anthropic Claude (Opus 4.7 / Sonnet 4.7 / Haiku 4.5) routed by an internal Claude Model Hub; embeddings via Azure OpenAI text-embedding-3-large @1024 (kept Azure-native to match existing AI Search index).
+Authoring features: dynamic form-builder, section versioning, locking, approval e-signature, critique workflow, source citation.
+User personas: regulatory affairs, medical writer, clinical operations, sponsor PI, biostatistician (read-only initially).
+Integrations: Keycloak SSO (one realm per tenant); Azure Key Vault for secrets; Azure Monitor + Application Insights for observability.
+Export: protocol as DOCX (primary) and PDF (secondary). ICH M11 structured export (XML) deferred to Release 1.1.
+2.2 Out of Scope (Release 1.0)
+Real-time collaborative editing within a single section (Google-Docs-style cursors). Concurrent editing is at section granularity only.
+IND/NDA submission packaging — ProtocolGPT outputs the protocol document; separate eCTD tooling handles submission.
+Investigator Brochure, ICF, Case Report Form authoring — separate Kari agents.
+Clinical Trial Management System (CTMS) integration — Release 2.0.
+Direct EHR integration for SoA derivation — Release 2.0.
+On-premises deployment — cloud-only at GA.
+Mobile native apps — responsive web only at GA.
+2.3 Assumptions
+Sponsors will provide drug-specific content (Section 6 Study Intervention) — ProtocolGPT provides skeleton only.
+Sponsors accept Azure cloud residency in the contracted region (US/EU). Multi-region in-tenant replication is not provided in Release 1.0.
+Each tenant assigns one administrator who manages user roles and template customisations.
+Source corpus from CT.gov and EU-CTR is licensed for the platform under their open-data terms; no royalty obligations.
+Anthropic Claude API capacity is contracted via dedicated rate-limit allocation; AWS Bedrock kept as a secondary endpoint for redundancy.
+2.4 Constraints
+Regulatory: 21 CFR Part 11 (FDA), Annex 11 (EMA), GDPR (EU tenants), HIPAA-aligned controls for any PHI that incidentally enters via uploads.
+Retention: 15 years for all sponsor authoring data (DB2) per ICH GCP requirements.
+Performance: section-render p95 ≤ 800 ms; AI generation p95 ≤ 12 seconds per section.
+Availability: 99.9% monthly SLA for the authoring application; 99.5% for AI generation (degraded mode supported).
+Data residency: EU-tenant data must not leave EU Azure regions for storage, processing, or AI inference.
+3. Stakeholders & Personas
+3.1 Stakeholder Map
+Stakeholder
+Role
+Interest / Concern
+Kari Platform Sponsor (CEO/CPO)
+Decision
+GTM timing, revenue, competitive position vs Veeva, Faro Health.
+Regulatory Affairs Director (Customer)
+Approver / Power User
+Compliance, audit trail integrity, citation provenance.
+Medical Writer (Customer)
+Daily User
+Speed, draft quality, ability to edit AI output without friction.
+Clinical Operations Lead (Customer)
+Reviewer
+Schedule of Activities accuracy, feasibility flags.
+Sponsor IT / InfoSec (Customer)
+Gatekeeper
+SSO, data residency, encryption, SOC 2.
+FDA / EMA Inspector (External)
+Auditor
+Part 11 compliance, e-signature integrity.
+Enterprise Architect (Internal)
+Approver
+Scalability, total cost of ownership, technology fit.
+Data Engineering Lead (Internal)
+Builder
+Corpus ingestion reliability, extraction quality.
+AI/ML Lead (Internal)
+Builder
+Model selection, prompt design, eval framework.
+QA / Compliance Lead (Internal)
+Gatekeeper
+Validation evidence, CSV/CSA, test coverage.
+3.2 User Personas
+Persona 1 — Priya, Regulatory Affairs Director
+Background: 15 years pharma, oversees 12-protocol pipeline. PhD pharmacology.
+Goals: Submit IND-quality protocols on schedule; defend every claim to FDA in a Type B meeting.
+Pain points: Medical writers spend weeks on boilerplate sections; rare-disease protocols have no precedent.
+Success criteria: Citation panel shows source NCT for every clinical statement; audit trail exportable.
+Persona 2 — Marcus, Senior Medical Writer
+Background: 8 years CRO + sponsor. Writes 6–8 protocols/year, mostly oncology Phase 2.
+Goals: Get to first complete draft in 3 weeks instead of 10. Spend time on scientific argument, not formatting.
+Pain points: ICH M11 reformatting is mechanical; SoA tables are error-prone.
+Success criteria: ≥60% of AI draft survives first edit pass; SoA grid is editable.
+Persona 3 — Dr. Anika, Sponsor Principal Investigator
+Background: MD-PhD, clinical academic. Sponsor of two rare-disease IIT protocols.
+Goals: Run a protocol design that recruits — i.e., realistic inclusion/exclusion criteria.
+Pain points: Doesn't know what criteria peer trials in adjacent diseases used.
+Success criteria: Frequency-ranked criteria for ALS-like trials; cousin-disease evidence labelled clearly.
+Persona 4 — Sarah, Clinical Operations Lead
+Background: 12 years global trial ops, Phase 3 multi-region.
+Goals: Schedule of Activities is feasible at site level.
+Pain points: SoA tables drift between protocol versions; assessment burden is hard to estimate.
+Success criteria: SoA is a structured grid, not free text; visit burden auto-calculated.
+Persona 5 — Tenant Administrator
+Background: Sponsor IT operations.
+Goals: Onboard 30+ writers, configure SSO, manage template customisations, control license usage.
+Success criteria: Bulk user provisioning via SCIM; one-click template clone-and-customise.
+3.3 RACI Summary
+Activity
+Sponsor PM
+EA
+DevLead
+QA
+Functional requirements sign-off
+A
+C
+R
+C
+Architecture sign-off
+C
+A
+R
+I
+Data model sign-off
+I
+A
+R
+C
+Security & compliance sign-off
+C
+C
+R
+A
+Test strategy sign-off
+I
+I
+C
+A
+Production go-live decision
+A
+C
+C
+R
+Note: 
+R=Responsible, A=Accountable, C=Consulted, I=Informed.
+4. Functional Requirements
+Functional requirements are grouped into 12 capability domains. Each requirement has an ID (FR-<domain>-<n>), a priority (M=Must, S=Should, C=Could per MoSCoW), and a target release.
+4.1 FR-IDENT — Identity, Tenancy & Access
+ID
+Requirement
+Pri
+Release
+FR-IDENT-01
+The platform shall support multi-tenancy with logical isolation per tenant via tenant_id and SQL Server row-level security.
+M
+1.0
+FR-IDENT-02
+Tenant onboarding shall provision a dedicated Keycloak realm and an Azure AD B2C external identity provider link.
+M
+1.0
+FR-IDENT-03
+The platform shall support SAML 2.0 and OIDC SSO via the tenant's identity provider.
+M
+1.0
+FR-IDENT-04
+The platform shall support SCIM 2.0 for bulk user provisioning and deprovisioning.
+S
+1.0
+FR-IDENT-05
+Role-Based Access Control: viewer, contributor, approver, admin. Roles are assigned per tenant.
+M
+1.0
+FR-IDENT-06
+Project-level membership shall override tenant-level role (project member can be granted approver only on assigned projects).
+M
+1.0
+FR-IDENT-07
+Session timeout configurable per tenant (default 30 minutes idle, 8 hours absolute).
+M
+1.0
+FR-IDENT-08
+MFA shall be enforced for users with approver or admin role.
+M
+1.0
+FR-IDENT-09
+Platform admin (Kari operator) shall have a separate identity path with break-glass audit logging.
+M
+1.0
+4.2 FR-TPL — Templates & Form Builder
+ID
+Requirement
+Pri
+Release
+FR-TPL-01
+Three standard templates shall be pre-seeded: NIH-FDA 14-section, ICH M11, 15-section ICH (default).
+M
+1.0
+FR-TPL-02
+Standard templates shall be read-only and globally scoped (tenant_id NULL).
+M
+1.0
+FR-TPL-03
+A tenant shall clone a standard template into a tenant-scoped editable copy.
+M
+1.0
+FR-TPL-04
+A tenant admin shall add, reorder, soft-delete sections within a tenant-scoped template.
+M
+1.0
+FR-TPL-05
+A tenant admin shall add form controls (textbox, dropdown, radio, checkbox, date, datetime, number, integer, toggle, table_grid, file_upload, rich_text, repeater) to any section.
+M
+1.0
+FR-TPL-06
+Form controls added in the UI shall persist to the database and auto-render on next form load without code change or schema migration.
+M
+1.0
+FR-TPL-07
+Form controls shall support validation (min, max, regex, maxlength, required) configured via metadata.
+M
+1.0
+FR-TPL-08
+Project-level form controls shall be supported (control added for one project only).
+S
+1.0
+FR-TPL-09
+Section-level guidance text and banner messages shall be configurable per section.
+M
+1.0
+FR-TPL-10
+Standard template upgrades (e.g., ICH M11 v2 release) shall not break in-flight projects.
+M
+1.0
+4.3 FR-PROJ — Project Lifecycle
+ID
+Requirement
+Pri
+Release
+FR-PROJ-01
+A user with contributor+ role shall create a project by selecting a template and providing anchor inputs (drug, indication, phase).
+M
+1.0
+FR-PROJ-02
+A project shall progress through statuses: setup → active → in_review → completed → archived.
+M
+1.0
+FR-PROJ-03
+A project owner shall add/remove members and assign per-project roles.
+M
+1.0
+FR-PROJ-04
+A project shall have a visible progress meter showing % of sections in each status.
+S
+1.0
+FR-PROJ-05
+A project shall be exportable to DOCX, with section content assembled per template order.
+M
+1.0
+FR-PROJ-06
+A project shall be exportable to PDF (Section 508 / WCAG 2.1 AA compliant).
+M
+1.0
+FR-PROJ-07
+A project shall be archivable; archived projects are read-only and retained 15 years.
+M
+1.0
+FR-PROJ-08
+A project shall be clonable as a starting point for a new protocol.
+S
+1.0
+FR-PROJ-09
+Anchor inputs (indication, phase, drug) shall be editable until the first AI generation; after that, change requires admin approval and re-citation review.
+M
+1.0
+4.4 FR-EDIT — Section Editing, Versioning, Locking
+ID
+Requirement
+Pri
+Release
+FR-EDIT-01
+A contributor shall open a section for editing, which acquires a section lock.
+M
+1.0
+FR-EDIT-02
+Only one user shall hold an active lock on a given section at a time; others see the section as read-only with the lock holder's name.
+M
+1.0
+FR-EDIT-03
+Locks shall heartbeat every 60 seconds; locks expire after 30 minutes without heartbeat.
+M
+1.0
+FR-EDIT-04
+A user shall manually release a lock; locks shall auto-release on logout or session close.
+M
+1.0
+FR-EDIT-05
+On Save, every field value shall be upserted AND one immutable section version snapshot shall be inserted.
+M
+1.0
+FR-EDIT-06
+Section versions shall be immutable: no UPDATE or DELETE shall be permitted after insert (enforced by SQL triggers).
+M
+1.0
+FR-EDIT-07
+A user shall view full version history, diff any two versions, and restore any prior version (which creates a new version with source=restored).
+M
+1.0
+FR-EDIT-08
+Concurrent editing of different sections shall be supported without conflict (7+ users in parallel).
+M
+1.0
+FR-EDIT-09
+A draft auto-save shall fire every 90 seconds to local browser storage; explicit Save commits to database.
+S
+1.0
+FR-EDIT-10
+A section shall display a "stale" warning if the user's editor copy diverges from the latest version by another author.
+M
+1.0
+4.5 FR-AI — AI Generation & Citation
+ID
+Requirement
+Pri
+Release
+FR-AI-01
+A contributor shall trigger AI generation for one section or all agent-suggest sections in a project.
+M
+1.0
+FR-AI-02
+Every AI-generated sentence shall be backed by ≥1 source citation pointing to a corpus document.
+M
+1.0
+FR-AI-03
+The agent shall return numeric values verbatim from source documents only (no synthesised numbers).
+M
+1.0
+FR-AI-04
+The agent shall flag any claim with confidence < 0.7 for human review.
+M
+1.0
+FR-AI-05
+For rare diseases (<5 exact-match protocols in corpus), the agent shall expand search via the 7-axis cousin graph and label cousin-derived content.
+M
+1.0+6
+FR-AI-06
+The agent shall present 2–3 alternative phrasings for the user to choose from on Synopsis, Objectives, and Trial Design.
+S
+1.1
+FR-AI-07
+Generation requests shall be idempotent — re-running with same inputs returns the same content (cache-keyed by inputs + corpus version + model version).
+S
+1.0
+FR-AI-08
+Citation panel shall list every cited source NCT with extracted_quote and clickable link to source document JSON.
+M
+1.0
+FR-AI-09
+Frequency ranking (e.g., "most common inclusion criterion in ALS Phase 3") shall be computed via Azure AI Search facets, not LLM enumeration.
+M
+1.0
+FR-AI-10
+Generation shall be cancellable; in-progress generations shall be tracked with a job ID.
+M
+1.0
+FR-AI-11
+The agent shall enforce a content-block-type contract (prose | numbered_list | bullet_list | table | mixed) per section.
+M
+1.0
+FR-AI-12
+A re-generation shall create a new section_version, never overwrite.
+M
+1.0
+4.6 FR-COLLAB — Collaboration, Critique, Approval
+ID
+Requirement
+Pri
+Release
+FR-COLLAB-01
+A reviewer shall add critiques (issue, suggestion, question) anchored to a section version.
+M
+1.0
+FR-COLLAB-02
+A contributor shall resolve a critique with a resolution note; resolution is timestamped.
+M
+1.0
+FR-COLLAB-03
+Unresolved blocking critiques (severity=issue) shall prevent section approval.
+M
+1.0
+FR-COLLAB-04
+A section approval shall be a per-version e-signature (21 CFR Part 11 §11.50, §11.70).
+M
+1.0
+FR-COLLAB-05
+E-signature shall capture printed name, sign meaning, timestamp, IP address, and re-authentication via password.
+M
+1.0
+FR-COLLAB-06
+Approval shall be revocable with reason; revocation is auditable.
+M
+1.0
+FR-COLLAB-07
+A new section_version on a previously approved section shall auto-revoke the approval and notify approvers.
+M
+1.0
+FR-COLLAB-08
+@mention notifications shall be supported in critique text; users receive in-app and email notifications.
+S
+1.0
+FR-COLLAB-09
+A project shall have a "review round" status grouping multiple critiques across sections.
+C
+1.1
+4.7 FR-CORPUS — Corpus Management
+ID
+Requirement
+Pri
+Release
+FR-CORPUS-01
+The platform shall ingest CT.gov and EU-CTR protocol documents on a nightly schedule.
+M
+1.0
+FR-CORPUS-02
+A platform admin shall upload a custom protocol PDF for extraction (subject to a 50 MB cap per file).
+M
+1.0
+FR-CORPUS-03
+Extracted protocols shall conform to the 25-Heading JSON contract.
+M
+1.0
+FR-CORPUS-04
+Documents with extraction_confidence < 0.60 shall be quarantined for manual review.
+M
+1.0
+FR-CORPUS-05
+Amendment chains shall be preserved via supersedes_document_id.
+M
+1.0
+FR-CORPUS-06
+Personnel names shall be redacted at extraction time with placeholder labels.
+M
+1.0
+FR-CORPUS-07
+Each corpus document shall record source_url, source_sha256, page_count, and fetched_at for provenance.
+M
+1.0
+FR-CORPUS-08
+A platform admin shall trigger a full corpus re-index (rebuild Azure AI Search from corpus DB).
+M
+1.0
+FR-CORPUS-09
+Disease cousin graph shall be editable by a curator role with audit trail.
+S
+1.0
+4.8 FR-SEARCH — Search & Retrieval
+ID
+Requirement
+Pri
+Release
+FR-SEARCH-01
+A user shall search the corpus by free text, with filters for disease, phase, drug class, therapeutic area, source.
+M
+1.0
+FR-SEARCH-02
+Search results shall be ranked by hybrid (BM25 + vector + semantic reranker).
+M
+1.0
+FR-SEARCH-03
+A user shall view the full source JSON of any result by drilling into a result card.
+M
+1.0
+FR-SEARCH-04
+US-001 relevant-protocol finder shall present cousin-disease results with axis labels (genetic, anatomical, mechanism, drug-class, endpoint, regulatory, demographic).
+M
+1.0
+FR-SEARCH-05
+Search facets shall display counts and support multi-select drill-down.
+M
+1.0
+FR-SEARCH-06
+A user shall save a search query for re-use.
+C
+1.1
+4.9 FR-SOA — Schedule of Activities
+ID
+Requirement
+Pri
+Release
+FR-SOA-01
+SoA shall be edited as a structured grid (visits × assessments), not free text.
+M
+1.0
+FR-SOA-02
+A user shall add/remove visits and assessments dynamically.
+M
+1.0
+FR-SOA-03
+Visit burden (count of assessments per visit) shall be auto-calculated and displayed.
+S
+1.0
+FR-SOA-04
+SoA shall export to DOCX as a formatted table.
+M
+1.0
+FR-SOA-05
+Cross-protocol SoA analytics (most common visit cadence for Phase 2 oncology) shall be deferred to Release 1.1.
+C
+1.1
+4.10 FR-AUDIT — Audit & Compliance
+ID
+Requirement
+Pri
+Release
+FR-AUDIT-01
+Every state-changing action shall write an append-only audit log row with actor, action, entity, old/new JSON, IP, timestamp.
+M
+1.0
+FR-AUDIT-02
+Audit logs shall be immutable: no UPDATE or DELETE shall be permitted (enforced by triggers and at db_owner level).
+M
+1.0
+FR-AUDIT-03
+A tenant admin shall export audit log for a project as CSV for any time window.
+M
+1.0
+FR-AUDIT-04
+Audit log shall be searchable by actor, entity, action type, date range.
+M
+1.0
+FR-AUDIT-05
+Failed login attempts shall be logged with source IP and locked after 5 consecutive failures within 15 minutes.
+M
+1.0
+FR-AUDIT-06
+E-signature events shall include reason for signing as required by 21 CFR Part 11 §11.50.
+M
+1.0
+4.11 FR-NOTIF — Notifications
+ID
+Requirement
+Pri
+Release
+FR-NOTIF-01
+In-app notifications shall be raised on: critique assignment, approval request, lock taken, AI generation complete.
+M
+1.0
+FR-NOTIF-02
+Email notifications shall be sent for: approval request, project assignment, password reset.
+M
+1.0
+FR-NOTIF-03
+Notification preferences shall be configurable per user (digest daily, immediate, off).
+S
+1.0
+4.12 FR-ADMIN — Platform Admin
+ID
+Requirement
+Pri
+Release
+FR-ADMIN-01
+Platform admin shall onboard a tenant: create tenant, provision Keycloak realm, assign subscription plan.
+M
+1.0
+FR-ADMIN-02
+Platform admin shall view per-tenant usage: active users, projects, AI generation token consumption.
+M
+1.0
+FR-ADMIN-03
+Platform admin shall suspend or terminate a tenant subscription with data export option.
+M
+1.0
+FR-ADMIN-04
+Platform admin shall configure global feature flags (e.g., enable cousin graph, enable critique).
+M
+1.0
+FR-ADMIN-05
+Platform admin shall monitor ADF pipeline runs and trigger reruns.
+M
+1.0
+5. Application Architecture
+5.1 Architecture Principles
+Separation of concerns: identity, authoring, and reference corpus are three independent lifecycles in three databases.
+Tenant isolation by default: SQL Server Row-Level Security (RLS) on every authoring table; service-account access uses explicit BYPASS RLS with audit.
+No physical cross-database foreign keys: cross-DB references are by mirrored UUID or string pointer to enable independent scaling and migration.
+Derived, rebuildable search: corpus DB is the source of truth; Azure AI Search is regenerated from the corpus.
+Immutability where it matters: section_version is insert-only, audit logs are append-only, e-signatures are immutable post-sign.
+Metadata-driven UI: form structure lives in data, not code. Adding a control is a data change, not a release.
+Async by default for long operations: AI generation, corpus ingest, exports run on background workers via Azure Service Bus.
+Defence in depth: WAF, network segmentation, Managed Identity, Key Vault, Always Encrypted columns for PII.
+5.2 Logical Architecture (Layered View)
+The platform is structured as eight layers, top-down. The diagram below shows the full Azure service mapping including the Claude Model Hub and nine specialised ProtocolGPT agents that perform protocol design work.
+Zv 
+Figure 5.2.1 — ProtocolGPT eight-layer logical architecture.
+Textual reference (for accessibility and search):
+ 
++--------------------------------------------------------------------+
+| 1. PRESENTATION   Angular 17 SPA  |  Responsive Web  |  WCAG 2.1 AA |
++--------------------------------------------------------------------+
+| 2. EDGE           Azure Front Door + WAF  |  TLS 1.3  |  OWASP CRS  |
++--------------------------------------------------------------------+
+| 3. API GATEWAY    Azure API Management (AAD-protected, rate-limit) |
++--------------------------------------------------------------------+
+| 4. APPLICATION    .NET 8 Web API (auth, project, template, edit)   |
+|                   Python 3.12 FastAPI Agent Service (AI generation)|
+|                   Both deployed on Azure App Service / Container   |
+|                   Apps with Managed Identity.                       |
++--------------------------------------------------------------------+
+| 5. MESSAGING      Azure Service Bus (generation jobs, notifications)|
+|                   Azure Event Grid (audit events, lock expiry)     |
++--------------------------------------------------------------------+
+| 6. AI / SEARCH    Claude Model Hub (Opus 4.7 / Sonnet 4.7 / Haiku) |
+|                   Nine specialised ProtocolGPT agents              |
+|                   Azure OpenAI Embeddings (text-embed-3-large@1024)|
+|                   Azure AI Search (hybrid retrieval)               |
+|                   Azure Document Intelligence (PDF extraction)     |
++--------------------------------------------------------------------+
+| 7. DATA           SQL Server 2022 / Azure SQL MI                   |
+|                   - kari_platform (identity)                        |
+|                   - kari_pgpt_authoring (tenant-scoped)            |
+|                   - kari_pgpt_corpus (global reference)            |
+|                   Azure Blob Storage (PDFs, exports, snapshots)    |
+|                   Azure Key Vault (secrets, encryption keys)       |
++--------------------------------------------------------------------+
+| 8. INGESTION      Azure Data Factory (nightly CT.gov/EU-CTR pull)  |
+|                   Azure Functions (custom upload extraction)       |
++--------------------------------------------------------------------+
+                       Cross-cutting:
+       Azure Monitor + Application Insights (logs, metrics, traces)
+       Azure Defender for SQL + Cloud (threat detection)
+       Azure Backup (PITR + LTR for SQL MI, geo-redundant blob)
+5.3 Component Inventory
+Component
+Technology
+Responsibility
+Web SPA
+Angular 17, TypeScript 5.4, Tailwind, NgRx
+Renders all UI: dashboard, project workspace, editor, citation panel, admin console.
+API Gateway
+Azure API Management
+Authentication enforcement, rate limiting (100 req/min/user), API versioning, request/response logging.
+Auth Service
+.NET 8 Web API + Keycloak
+Token validation, tenant context injection (sets SESSION_CONTEXT), MFA enforcement.
+Project Service
+.NET 8 Web API + EF Core 8
+Project CRUD, membership, status workflow, anchor inputs management.
+Template Service
+.NET 8 Web API + EF Core 8
+Template/section/control CRUD, form-builder API, dynamic form schema endpoint.
+Editor Service
+.NET 8 Web API + EF Core 8
+Section field value upsert, version insert, lock acquire/release/heartbeat.
+Citation Service
+.NET 8 Web API
+Source citation read/write, corpus document fetch by ID/NCT.
+Critique Service
+.NET 8 Web API
+Critique CRUD, resolution, severity rules, blocking-approval enforcement.
+Approval Service
+.NET 8 Web API + Key Vault
+E-signature capture, re-authentication, revocation, audit linkage.
+Notification Service
+.NET 8 Worker + Azure Communication Services
+In-app & email notifications via Service Bus.
+Agent Service + Model Hub
+Python 3.12 FastAPI
+Hosts 9 specialised agents (disease resolver, retrieval, drafting, citation grounding, verbatim validator, frequency ranker, critique reviewer, SoA builder, assembler) plus the Claude Model Hub that routes each call to Opus 4.7 / Sonnet 4.7 / Haiku 4.5 by task complexity.
+Export Service
+.NET 8 + Open XML SDK + QuestPDF
+DOCX and PDF assembly from version snapshots.
+Ingestion Pipeline
+Azure Data Factory + Azure Functions
+Pulls CT.gov AACT + EU-CTR, runs extraction, loads corpus DB and AI Search.
+Search Index
+Azure AI Search S2 tier
+Hybrid retrieval (BM25 + vector + semantic). 4 partitions, 3 replicas.
+Document Store
+Azure SQL Managed Instance Business Critical 8 vCore
+Hosts all three databases on a single MI to start; data files on premium SSD.
+Blob Storage
+Azure Storage RA-GRS Hot
+Source PDFs, generated DOCX/PDF exports, audit log archives.
+Secrets
+Azure Key Vault Premium (HSM-backed)
+API keys, connection strings, e-signature signing keys.
+SSO
+Keycloak 24 on AKS
+One realm per tenant; SAML2/OIDC inbound, OIDC outbound to .NET APIs.
+Observability
+Azure Monitor + App Insights + Log Analytics
+Distributed tracing, log aggregation, custom metrics, alerts.
+5.4 System Context Diagram
+The system context diagram below shows the end-to-end flow of a sponsor request from browser through edge, application, AI, and data tiers, plus the corpus ingestion pipeline that feeds the system from public sources.
+Figure 5.4.1 — ProtocolGPT system context with the Claude Model Hub and nine specialised agents.
+Textual reference (for accessibility and search):
+ 
+                     +-------------------------+
+                     |  Sponsor User (Browser) |
+                     |  (Marcus, Priya, Anika) |
+                     +-----------+-------------+
+                                 | HTTPS / TLS 1.3
+                                 v
+                     +-------------------------+
+                     | Azure Front Door + WAF  |
+                     +-----------+-------------+
+                                 |
+                                 v
+                     +-------------------------+        +---------------------+
+                     | Azure API Management    |<------>| Keycloak (per-tenant|
+                     | (OIDC token validate)   |        |  realm) + MFA       |
+                     +-----+-------------+-----+        +---------------------+
+                           |             |
+            +--------------+             +---------------+
+            v                                            v
+   +------------------+                       +----------------------+
+   | .NET 8 Web APIs  |                       | Python FastAPI Agent |
+   | (Project, Tpl,   |                       | (AI Generation)      |
+   |  Editor, Cite,   |                       +---+--------------+---+
+   |  Critique,       |                           |              |
+   |  Approval,       |                           v              v
+   |  Notif, Export)  |                  +-----------------+ +-----------+
+   +---+----------+---+                  | Claude Model Hub| | Azure AI  |
+       |          |                       | Opus/Sonnet/Hku | | Search    |
+       |          +----------+            +-----------------+ +-----+-----+
+       v                     v                                       |
++------+-----------+ +-------+--------+                              |
+| Azure Service Bus| | Azure Key Vault|                              |
+| (Gen jobs, Notif)| | (Secrets)      |                              |
++------+-----------+ +----------------+                              |
+       |                                                              |
+       v                                                              |
++------+--------------------------------------------------+           |
+|              Azure SQL Managed Instance                  |<---------+
+|  +-------------+ +---------------------+ +-------------+|
+|  | kari_       | | kari_pgpt_          | | kari_pgpt_  ||
+|  | platform    | | authoring           | | corpus      ||
+|  | (identity)  | | (tenant, RLS)       | | (global)    ||
+|  +-------------+ +---------------------+ +-------------+|
++----------------------------------------------------------+
+       ^                                              ^
+       |                                              |
++------+------+                              +--------+---------+
+| Azure Blob  |                              | Azure Data       |
+| (PDFs, exp.)|                              | Factory          |
++-------------+                              | (Nightly Ingest) |
+                                             +---+--------------+
+                                                 |
+                                                 v
+                                        +--------+---------+
+                                        | CT.gov AACT      |
+                                        | EU-CTR           |
+                                        | (Public sources) |
+                                        +------------------+
+5.5 Deployment Topology
+Tier
+Azure Service & SKU
+Sizing (Year 1)
+CDN / Edge
+Azure Front Door Premium
+99.99% SLA, global anycast.
+WAF
+Front Door WAF Premium
+OWASP CRS 3.2 + custom rules.
+API Mgmt
+APIM Premium (1 unit/region)
+2 units (multi-region).
+.NET APIs
+App Service Premium v3 P2v3
+4 instances per service, auto-scale to 10.
+Agent Service
+Container Apps consumption + dedicated
+2–10 replicas, 4 vCPU / 8 GB each.
+Notification Worker
+App Service P1v3
+2 instances.
+Service Bus
+Premium 1 MU
+Single namespace, partitioned queues.
+Event Grid
+Standard
+System + custom topics.
+Anthropic Claude API
+Contracted rate-limit allocation (Opus + Sonnet + Haiku)
+Bedrock as secondary endpoint. Embedding via Azure OpenAI text-embedding-3-large @1024.
+AI Search
+S2 tier, 4 partitions × 3 replicas
+~120 GB index capacity, 12 search units.
+Doc Intelligence
+S0 tier, pay-per-page
+~2 M pages/year forecast.
+SQL Server
+Azure SQL MI Business Critical 8 vCore
+In-region zone-redundant, 1 TB data, PITR 35d, LTR 15y.
+Blob Storage
+RA-GRS Hot, 5 TB
+Geo-redundant; lifecycle policy archives >2y.
+Key Vault
+Premium (HSM)
+BYOK; managed identity access.
+Keycloak
+AKS 3-node Standard D4s_v5
+Multi-tenant realm hosting.
+Monitoring
+Log Analytics 100 GB/day + App Insights
+90-day retention hot, 2y archive.
+Backups
+Azure Backup
+Daily PITR, weekly LTR with 15-year retention for compliance.
+5.6 Environment Strategy
+Environment
+Purpose
+Configuration
+DEV
+Engineering inner loop
+Single-region East US 2, lower SKUs, synthetic data, no real PII.
+QA
+System & integration test
+Production-like topology at 25% scale; synthetic corpus subset (5,000 docs).
+UAT
+Customer acceptance, validation runs
+Production-equivalent; one pilot tenant; frozen corpus snapshot.
+PRE-PROD
+Performance, security, DR drills
+Full production parity; runs nightly load tests.
+PROD
+Live customer workloads
+East US 2 (primary) + West Europe (EU tenants). Active-passive DR.
+5.7 Integration Patterns
+5.7.1 Inbound integrations
+SSO: SAML 2.0 / OIDC from sponsor IdP → Keycloak federated identity.
+SCIM 2.0: bulk user provisioning from sponsor HR system → Keycloak.
+CT.gov AACT: nightly PostgreSQL replica pull via Data Factory linked service.
+EU-CTR: REST API + HTML scraping fallback via Azure Functions.
+Manual PDF upload: SAS-token-protected blob upload, queued for extraction.
+5.7.2 Outbound integrations
+Email: Azure Communication Services (transactional) for approval/critique notifications.
+Webhook: tenant-configurable outbound webhook for approval events (Release 1.1).
+Audit export: CSV/JSON to tenant-provided SFTP or Azure Blob (Release 1.1).
+5.8 Resilience & Disaster Recovery
+Failure Mode
+Detection
+Recovery
+Single API instance crash
+App Service health probe
+Auto-restart in <30s; load balancer routes around.
+Region failure
+Front Door health probes
+Manual failover to West Europe (RTO 4h, RPO 15m via geo-replication).
+SQL MI primary failure
+Auto-failover group
+Auto-failover to secondary replica (RTO <60s, RPO 0).
+Claude API throttling
+Model Hub 429 monitoring per tier
+Fallback within tier (Opus→Sonnet→Haiku graceful degrade) or to AWS Bedrock; circuit breaker disables generation if all paths fail.
+Azure AI Search index corruption
+Query error rate alert
+Rebuild from corpus DB (RTO ~6h for full corpus).
+Service Bus outage
+Producer retry exhaustion
+Local-disk fallback queue with replay on recovery.
+Blob storage soft delete trigger
+Storage account metric
+Restore within 14-day soft-delete window.
+5.9 Observability Strategy
+Distributed tracing: every request carries a correlation ID propagated across .NET APIs, FastAPI agent, Claude Model Hub calls (with model identity attribution), and SQL queries via Application Insights.
+Custom metrics: ai_generation_duration_seconds, ai_generation_token_usage, citation_coverage_ratio, hallucinated_value_flag_count, lock_contention_count.
+Synthetic monitoring: Azure Monitor synthetic tests hit a canary tenant every 5 minutes (login, render section, save).
+Alerts: P1 page on >1% error rate sustained 5m, >5s p95 latency sustained 10m, any RLS violation, any audit-log INSERT failure.
+Cost monitoring: per-tenant token consumption tracked daily; alert on >2x normal usage.
+6. Data Model (Microsoft SQL Server 2022)
+6.1 Database Topology
+Three logical databases hosted on a single Azure SQL Managed Instance at launch; can be split to dedicated instances as scale demands. No physical cross-database foreign keys exist by design.
+Figure 6.1.1 — Database topology: three SQL Server databases on Azure SQL Managed Instance.
+Textual reference (for accessibility and search):
+ 
++-----------------------------+     +-----------------------------+     +-----------------------------+
+| DB1: kari_platform          |sync | DB2: kari_pgpt_authoring    |     | DB3: kari_pgpt_corpus       |
+| (identity, shared)          |====>| (tenant-scoped, RLS)        |     | (global reference)          |
+|                             |     |                             |     |                             |
+| dbo.Tenant                  |UUID | sync.TenantRef              |     | ref.TherapeuticArea         |
+| dbo.KeycloakRealm           |     | sync.UserRef                |     | ref.DrugClass               |
+| dbo.SubscriptionPlan        |     | def.Template                |     | ref.Gene                    |
+| dbo.TenantSubscription      |     | def.TemplateSection         |     | ref.DataSource              |
+| dbo.AppUser                 |     | def.ControlType             |     | ref.HeadingDefinition       |
+| dbo.UserTenantRole          |     | def.TemplateControl         |     | ref.AxisTerm                |
+| dbo.Agent                   |     | def.ControlOption           |     | dis.Disease                 |
+| dbo.TenantAgentLicense      |     | inst.Project                |     | dis.DiseaseSynonym          |
+| dbo.PlatformAuditLog        |     | inst.ProjectConfiguration   |     | dis.DiseaseCousin (7-axis)  |
+| dbo.Notification            |     | inst.ProjectMember          |     | corp.ProtocolDocument       |
+|                             |     | inst.ProjectSection         |     | corp.ProtocolCondition      |
+| RLS: ON                     |     | inst.SectionFieldValue      |     | corp.ProtocolIntervention   |
+| Always Encrypted: ON for PII|     | inst.SectionVersion         |     | corp.MinedCriterion         |
++-----------------------------+     | inst.SectionLock            |     | corp.MinedEndpoint          |
+                                    | inst.SectionStatusHistory   |     | corp.CorpusIngestRun        |
+                                    | inst.SectionApproval        |     |                             |
+                                    | inst.Critique               |     | RLS: OFF (no tenant data)   |
+                                    | inst.CritiqueResolution     |     | Read replicas: ON           |
+                                    | inst.SourceCitation         |     +-----------------------------+
+                                    | inst.AiGenerationJob        |
+                                    | inst.AiGenerationResult     |
+                                    | inst.ProtocolAuditLog       |
+                                    |                             |
+                                    | RLS: ON (per tenant)        |
+                                    | Always Encrypted: ON for PII|
+                                    +-----------------------------+
+6.2 Naming, Conventions & Standards
+Schema names group concerns: dbo (default), sync (mirror tables), def (definition layer), inst (instance layer), ref (lookups), corp (corpus), dis (disease graph).
+Table names PascalCase singular. Column names PascalCase. Primary keys named after table (e.g., TenantId).
+All surrogate keys are UNIQUEIDENTIFIER (uniqueidentifier) with DEFAULT NEWSEQUENTIALID() for index locality.
+Timestamps are DATETIME2(3) (millisecond precision). UTC stored; tenant-local rendering happens in UI.
+Soft delete: IsActive BIT NOT NULL DEFAULT 1. Filtered indexes use WHERE IsActive = 1.
+All tenant-scoped tables in DB2 include TenantId column with RLS policy filtering on SESSION_CONTEXT(N'TenantId').
+Immutability enforced by AFTER UPDATE, DELETE triggers raising errors on protected tables (SectionVersion, audit logs, SectionApproval).
+JSON content stored in NVARCHAR(MAX) with ISJSON CHECK constraint. SQL Server JSON_VALUE / OPENJSON used for queries; full JSON indexed via computed columns where needed.
+Encryption: Always Encrypted with secure enclaves for PII columns (email, full_name, signer_name). Column Master Key in Azure Key Vault Premium HSM.
+6.3 ENUM Strategy in SQL Server
+SQL Server does not natively support ENUM types as PostgreSQL does. We implement enums via lookup tables with CHECK constraints on the natural code column, joined back to the parent via the code (not surrogate). This preserves human-readable values in queries and avoids opaque integer codes.
+ 
+-- Example: SectionStatus lookup
+CREATE TABLE def.SectionStatus (
+    Code NVARCHAR(30) NOT NULL PRIMARY KEY,
+    DisplayName NVARCHAR(100) NOT NULL,
+    SortOrder INT NOT NULL,
+    IsTerminal BIT NOT NULL DEFAULT 0
+);
+INSERT INTO def.SectionStatus (Code, DisplayName, SortOrder, IsTerminal) VALUES
+ ('draft',        'Draft',        10, 0),
+ ('in_progress',  'In Progress',  20, 0),
+ ('locked',       'Locked',       30, 0),
+ ('in_review',    'In Review',    40, 0),
+ ('finalized',    'Finalized',    50, 0),
+ ('approved',     'Approved',     60, 1);
+ 
+-- Usage: ProjectSection.Status NVARCHAR(30) NOT NULL
+--        REFERENCES def.SectionStatus(Code)
+6.4 DB1 — kari_platform (Multi-Tenant Identity)
+6.4.1 dbo.Tenant — master tenant identity
+Column
+Type
+Constraint
+Notes
+TenantId
+UNIQUEIDENTIFIER
+PK, NEWSEQUENTIALID()
+Platform-wide tenant identity.
+Name
+NVARCHAR(200)
+NOT NULL
+Display name.
+Slug
+NVARCHAR(100)
+NOT NULL, UNIQUE
+URL/realm-safe key.
+Region
+NVARCHAR(20)
+NOT NULL
+us-east-2 | eu-west-1 — data residency anchor.
+IsActive
+BIT
+NOT NULL DEFAULT 1
+Soft-disable.
+CreatedAt
+DATETIME2(3)
+NOT NULL DEFAULT SYSUTCDATETIME()
+UpdatedAt
+DATETIME2(3)
+NOT NULL
+Trigger-maintained.
+6.4.2 dbo.KeycloakRealm — one per tenant
+Column
+Type
+Constraint
+Notes
+RealmId
+UNIQUEIDENTIFIER
+PK
+TenantId
+UNIQUEIDENTIFIER
+FK→Tenant, UNIQUE
+One realm per tenant.
+RealmName
+NVARCHAR(100)
+NOT NULL
+ClientId
+NVARCHAR(200)
+NOT NULL
+OIDC client.
+IssuerUrl
+NVARCHAR(500)
+NOT NULL
+IdpType
+NVARCHAR(20)
+CHECK IN (saml,oidc)
+External IdP protocol.
+6.4.3 dbo.SubscriptionPlan / dbo.TenantSubscription
+Column
+Type
+Constraint
+Notes
+PlanId
+UNIQUEIDENTIFIER
+PK
+SubscriptionPlan
+PlanCode
+NVARCHAR(40)
+UNIQUE
+STARTER, PROFESSIONAL, ENTERPRISE
+PlanName
+NVARCHAR(100)
+NOT NULL
+MaxUsers
+INT
+NOT NULL
+MaxProjects
+INT
+NOT NULL
+MaxStorageGb
+INT
+NOT NULL
+MaxAiTokensPerMonth
+BIGINT
+NOT NULL
+Token quota per tenant.
+SubscriptionId
+UNIQUEIDENTIFIER
+PK
+TenantSubscription
+TenantId
+UNIQUEIDENTIFIER
+FK→Tenant
+PlanId
+UNIQUEIDENTIFIER
+FK→SubscriptionPlan
+ValidFrom / ValidTo
+DATE
+NOT NULL / NULL
+Term.
+Status
+NVARCHAR(20)
+CHECK IN (active,trial,expired,cancelled)
+6.4.4 dbo.AppUser / dbo.UserTenantRole
+Column
+Type
+Constraint
+Notes
+UserId
+UNIQUEIDENTIFIER
+PK
+Platform-wide user identity.
+KeycloakUserId
+NVARCHAR(100)
+UNIQUE
+Link to Keycloak subject.
+HomeTenantId
+UNIQUEIDENTIFIER
+FK→Tenant
+Default tenant.
+Email
+NVARCHAR(320)
+Always Encrypted (deterministic)
+PII; unique within tenant via filtered idx.
+FullName
+NVARCHAR(300)
+Always Encrypted (randomized)
+PII.
+IsActive
+BIT
+NOT NULL DEFAULT 1
+CreatedAt
+DATETIME2(3)
+NOT NULL
+RoleId
+UNIQUEIDENTIFIER
+PK
+UserTenantRole
+UserId / TenantId
+UNIQUEIDENTIFIER
+FK, UNIQUE (UserId, TenantId)
+One role per user per tenant.
+RoleName
+NVARCHAR(20)
+CHECK IN (viewer,contributor,approver,admin)
+6.4.5 dbo.Agent / dbo.TenantAgentLicense
+Column
+Type
+Constraint
+Notes
+AgentId
+UNIQUEIDENTIFIER
+PK
+A Kari agent.
+Code
+NVARCHAR(20)
+UNIQUE
+ProtocolGPT='PGPT', IndBuilder='IND', etc.
+Name
+NVARCHAR(100)
+NOT NULL
+LicenseId
+UNIQUEIDENTIFIER
+PK
+TenantAgentLicense
+TenantId / AgentId
+UNIQUEIDENTIFIER
+FK, UNIQUE
+LicensedFrom / LicensedTo
+DATE
+Term.
+6.4.6 dbo.PlatformAuditLog (append-only) / dbo.Notification
+Column
+Type
+Constraint
+Notes
+LogId
+BIGINT IDENTITY
+PK
+PlatformAuditLog
+TenantId / UserId
+UNIQUEIDENTIFIER
+FK
+Actor.
+ActionType
+NVARCHAR(80)
+NOT NULL
+e.g., tenant.create, user.deactivate.
+EntityType / EntityId
+NVARCHAR(80) / UNIQUEIDENTIFIER
+OldValue / NewValue
+NVARCHAR(MAX)
+ISJSON CHECK
+IpAddress
+NVARCHAR(45)
+IPv6-ready.
+LoggedAt
+DATETIME2(3)
+NOT NULL DEFAULT SYSUTCDATETIME()
+NotifId
+UNIQUEIDENTIFIER
+PK
+Notification
+UserId / TenantId
+UNIQUEIDENTIFIER
+FK
+Type / Title / Message / IsRead
+NVARCHAR / NVARCHAR / NVARCHAR(MAX) / BIT
+In-app notifications.
+Note: 
+PlatformAuditLog enforces immutability via AFTER UPDATE, DELETE triggers that RAISERROR. Only db_owner can bypass (logged separately).
+6.5 DB2 — kari_pgpt_authoring (Protocol Authoring)
+6.5.1 Sync mirror tables (read-only, refreshed from DB1)
+Column
+Type
+Constraint
+Notes
+sync.TenantRef.TenantId
+UNIQUEIDENTIFIER
+PK
+Same UUID as kari_platform.Tenant.
+sync.TenantRef.Slug / Name / Region / IsActive
+NVARCHAR / BIT
+Mirrored attributes.
+sync.TenantRef.SyncedAt
+DATETIME2(3)
+NOT NULL
+Last sync timestamp.
+sync.UserRef.UserId
+UNIQUEIDENTIFIER
+PK
+Same UUID as kari_platform.AppUser.
+sync.UserRef.TenantId
+UNIQUEIDENTIFIER
+FK→TenantRef
+sync.UserRef.FullName / Email / IsActive
+NVARCHAR / BIT
+Email encrypted
+Mirrored.
+sync.UserRef.SyncedAt
+DATETIME2(3)
+NOT NULL
+Note: 
+All tenant_id columns in DB2 FK to sync.TenantRef; all user_id columns FK to sync.UserRef. RLS filters on sync.TenantRef-anchored TenantId.
+6.5.2 Definition layer — Template, sections, controls
+def.Template
+Column
+Type
+Constraint
+Notes
+TemplateId
+UNIQUEIDENTIFIER
+PK
+TenantId
+UNIQUEIDENTIFIER
+FK→TenantRef, NULL
+NULL = global STANDARD template.
+Code
+NVARCHAR(60)
+UNIQUE (TenantId,Code,Version)
+Name
+NVARCHAR(200)
+NOT NULL
+StandardRef
+NVARCHAR(100)
+'NIH-FDA 2017', 'ICH M11 2025', 'ICH E6(R3) 15-section'.
+Version
+NVARCHAR(20)
+NOT NULL
+'1.0'
+IsStandard / IsDefault
+BIT
+Locked baseline / default-on-create.
+Status
+NVARCHAR(20)
+CHECK IN (draft,published,archived)
+ClonedFromTemplateId
+UNIQUEIDENTIFIER
+self-FK
+Tenant clones a standard.
+IsActive
+BIT
+NOT NULL DEFAULT 1
+SOFT DELETE.
+CreatedBy
+UNIQUEIDENTIFIER
+FK→UserRef
+def.TemplateSection
+Column
+Type
+Constraint
+Notes
+SectionId
+UNIQUEIDENTIFIER
+PK
+TemplateId
+UNIQUEIDENTIFIER
+FK ON DELETE CASCADE
+ParentSectionId
+UNIQUEIDENTIFIER
+self-FK
+CHECK SectionId<>ParentSectionId.
+SectionCode
+NVARCHAR(40)
+UNIQUE (TemplateId,SectionCode)
+'4', '4.1', '4.1.1'.
+SectionPath
+NVARCHAR(100)
+Materialized hierarchical path.
+Title
+NVARCHAR(300)
+NOT NULL
+Level
+TINYINT
+NOT NULL
+DisplayOrder
+INT
+NOT NULL
+IsRequired / IsRepeatable
+BIT
+IchRef
+NVARCHAR(50)
+'B.5.1' E6(R3) cross-reference.
+FillBucket
+NVARCHAR(20)
+CHECK IN (user_mandatory,agent_auto,agent_suggest)
+GuidanceText / BannerText
+NVARCHAR(MAX)
+Per-section guidance.
+IsActive
+BIT
+NOT NULL DEFAULT 1
+def.ControlType (lookup of UI control kinds)
+Seed values: text, textarea, rich_text, dropdown_single, dropdown_multi, radio, checkbox, date, datetime, number, integer, bool_toggle, table_grid, file_upload, static_label, repeater.
+Column
+Type
+Constraint
+Notes
+ControlTypeId
+UNIQUEIDENTIFIER
+PK
+Code
+NVARCHAR(40)
+UNIQUE
+DisplayName
+NVARCHAR(100)
+NOT NULL
+ValueKind
+NVARCHAR(20)
+CHECK IN (text,number,date,datetime,bool,json)
+Which Value column the answer goes in.
+HasOptions
+BIT
+NOT NULL
+true ⇒ uses ControlOption.
+ConfigSchema
+NVARCHAR(MAX)
+ISJSON CHECK
+JSON-schema for ConfigJson keys.
+def.TemplateControl (the dynamic form-builder)
+Column
+Type
+Constraint
+Notes
+ControlId
+UNIQUEIDENTIFIER
+PK
+SectionId
+UNIQUEIDENTIFIER
+FK→TemplateSection
+ControlTypeId
+UNIQUEIDENTIFIER
+FK→ControlType
+ProjectId
+UNIQUEIDENTIFIER
+FK NULL
+NULL = all projects; SET = one-project UI-added.
+FieldKey
+NVARCHAR(100)
+UNIQUE (SectionId,FieldKey,ProjectId)
+'inclusion_min_age'.
+Label
+NVARCHAR(300)
+NOT NULL
+DisplayOrder
+INT
+NOT NULL
+IsRequired
+BIT
+NOT NULL
+Placeholder / HelpText
+NVARCHAR / NVARCHAR(MAX)
+DefaultValue
+NVARCHAR(MAX)
+ValidationJson
+NVARCHAR(MAX)
+ISJSON
+{min,max,regex,maxlength}.
+ConfigJson
+NVARCHAR(MAX)
+ISJSON
+Type-specific: table_grid {columns:[…]}.
+IsActive
+BIT
+NOT NULL DEFAULT 1
+def.ControlOption
+Column
+Type
+Constraint
+Notes
+OptionId
+UNIQUEIDENTIFIER
+PK
+ControlId
+UNIQUEIDENTIFIER
+FK→TemplateControl
+ProjectId
+UNIQUEIDENTIFIER
+FK NULL
+NULL = template-wide.
+OptionValue / OptionLabel
+NVARCHAR(200) / NVARCHAR(300)
+UNIQUE (ControlId,OptionValue,ProjectId)
+DisplayOrder
+INT
+NOT NULL
+IsActive
+BIT
+NOT NULL DEFAULT 1
+6.5.3 Instance layer — Project, sections, values, versions
+inst.Project / inst.ProjectConfiguration / inst.ProjectMember
+Column
+Type
+Constraint
+Notes
+ProjectId
+UNIQUEIDENTIFIER
+PK
+TenantId
+UNIQUEIDENTIFIER
+FK→TenantRef, NOT NULL
+RLS anchor.
+TemplateId
+UNIQUEIDENTIFIER
+FK→Template
+Name
+NVARCHAR(300)
+NOT NULL
+Status
+NVARCHAR(30)
+CHECK IN (setup,active,in_review,completed,archived)
+CreatedBy / CreatedAt / UpdatedAt
+UNIQUEIDENTIFIER / DATETIME2(3)
+ConfigId
+UNIQUEIDENTIFIER
+PK, UNIQUE(ProjectId)
+ProjectConfiguration
+DrugName
+NVARCHAR(200)
+NOT NULL
+Anchor input.
+Indication
+NVARCHAR(300)
+NOT NULL
+Anchor input.
+DevelopmentPhase
+NVARCHAR(20)
+CHECK IN (PHASE1,PHASE2,PHASE3,PHASE4,PHASE1_2,PHASE2_3)
+MechanismOfAction
+NVARCHAR(MAX)
+SponsorName
+NVARCHAR(300)
+HasApprovedDrugs
+BIT
+NOT NULL
+Phase-aware logic.
+CorpusDiseaseId
+UNIQUEIDENTIFIER
+Resolved disease in corpus (string pointer to dis.Disease).
+MembershipId
+UNIQUEIDENTIFIER
+PK, UNIQUE(ProjectId,UserId)
+ProjectMember
+Role
+NVARCHAR(20)
+CHECK IN (viewer,contributor,approver,admin)
+inst.ProjectSection
+Column
+Type
+Constraint
+Notes
+ProjectSectionId
+UNIQUEIDENTIFIER
+PK
+ProjectId
+UNIQUEIDENTIFIER
+FK→Project
+TenantId
+UNIQUEIDENTIFIER
+FK, NOT NULL
+Denormalized for RLS.
+TemplateSectionId
+UNIQUEIDENTIFIER
+FK, UNIQUE(ProjectId,TemplateSectionId)
+ParentProjectSectionId
+UNIQUEIDENTIFIER
+self-FK
+Mirrors template nesting.
+IsEnabled / DisplayOrder
+BIT / INT
+CustomTitle / IsCustom
+NVARCHAR(300) / BIT
+Status
+NVARCHAR(30)
+FK→SectionStatus.Code
+ActiveVersionId
+UNIQUEIDENTIFIER
+FK→SectionVersion (deferred)
+Currently shown version.
+inst.SectionFieldValue (live editable value)
+Column
+Type
+Constraint
+Notes
+ValueId
+UNIQUEIDENTIFIER
+PK
+ProjectSectionId
+UNIQUEIDENTIFIER
+FK, UNIQUE(ProjectSectionId,ControlId)
+ControlId
+UNIQUEIDENTIFIER
+FK→TemplateControl
+TenantId
+UNIQUEIDENTIFIER
+FK, NOT NULL
+Denormalized for RLS.
+ValueText
+NVARCHAR(MAX)
+One of these is populated…
+ValueNumber
+DECIMAL(28,8)
+…per ControlType.ValueKind.
+ValueDate
+DATE
+ValueDateTime
+DATETIME2(3)
+ValueBool
+BIT
+ValueJson
+NVARCHAR(MAX)
+ISJSON
+For table_grid, repeater.
+UpdatedBy / UpdatedAt
+UNIQUEIDENTIFIER / DATETIME2(3)
+inst.SectionVersion (INSERT-ONLY snapshot — 21 CFR Part 11)
+Column
+Type
+Constraint
+Notes
+VersionId
+UNIQUEIDENTIFIER
+PK
+ProjectSectionId
+UNIQUEIDENTIFIER
+FK, UNIQUE(ProjectSectionId,VersionNumber)
+TenantId
+UNIQUEIDENTIFIER
+FK, NOT NULL
+Denormalized for RLS.
+VersionNumber
+INT
+NOT NULL
+Auto-set by INSTEAD OF INSERT trigger.
+VersionLabel
+NVARCHAR(20)
+'v1','v2'.
+SnapshotJson
+NVARCHAR(MAX)
+ISJSON, NOT NULL
+{FieldKey: Value} of ALL controls at save.
+RenderedContent
+NVARCHAR(MAX)
+Assembled prose for preview/export.
+AiRationale / ChangeSummary
+NVARCHAR(MAX) / NVARCHAR(500)
+Why AI proposed / save note.
+Source
+NVARCHAR(20)
+CHECK IN (ai_generated,manual_edit,imported,restored)
+ParentVersionId
+UNIQUEIDENTIFIER
+self-FK
+Lineage.
+AuthorId
+UNIQUEIDENTIFIER
+FK→UserRef
+CreatedAt
+DATETIME2(3)
+NOT NULL
+Note: 
+Trigger trg_SectionVersion_Immutable raises error on UPDATE or DELETE. Trigger trg_SectionVersion_AutoNumber computes the next VersionNumber atomically within the transaction.
+inst.SectionLock (one active lock per section)
+Column
+Type
+Constraint
+Notes
+LockId
+UNIQUEIDENTIFIER
+PK
+ProjectSectionId
+UNIQUEIDENTIFIER
+FK
+TenantId
+UNIQUEIDENTIFIER
+FK, NOT NULL
+RLS.
+LockedBy
+UNIQUEIDENTIFIER
+FK→UserRef
+LockToken
+UNIQUEIDENTIFIER
+NOT NULL
+Optimistic edit token.
+LockedAt / ExpiresAt / ReleasedAt
+DATETIME2(3)
+Heartbeat-renewed.
+IsActive
+BIT
+NOT NULL
+Filtered unique idx on (ProjectSectionId) WHERE IsActive=1.
+SQL: CREATE UNIQUE INDEX UX_SectionLock_OneActive ON inst.SectionLock(ProjectSectionId) WHERE IsActive = 1;
+inst.SectionStatusHistory / inst.SectionApproval
+Column
+Type
+Constraint
+Notes
+HistoryId
+BIGINT IDENTITY
+PK
+SectionStatusHistory
+ProjectSectionId / TenantId
+UNIQUEIDENTIFIER
+FK
+FromStatus / ToStatus / ChangedBy / Reason
+NVARCHAR / UNIQUEIDENTIFIER / NVARCHAR
+Immutable.
+ChangedAt
+DATETIME2(3)
+NOT NULL
+ApprovalId
+UNIQUEIDENTIFIER
+PK
+SectionApproval
+VersionId
+UNIQUEIDENTIFIER
+FK, UNIQUE(VersionId)
+Per-version.
+ProjectSectionId / TenantId / ApproverUserId
+UNIQUEIDENTIFIER
+FK
+ApproverNameSigned
+NVARCHAR(300)
+NOT NULL, Always Encrypted
+Immutable after insert.
+SignMeaning
+NVARCHAR(300)
+NOT NULL
+21 CFR Part 11 §11.50 reason.
+SignatureHash
+VARBINARY(256)
+NOT NULL
+SHA-512 of (VersionId, ApproverUserId, ApprovedAt, ApproverNameSigned).
+ApprovedAt
+DATETIME2(3)
+NOT NULL
+IsRevoked / RevokedAt / RevokedReason
+BIT / DATETIME2(3) / NVARCHAR(500)
+Sign / revoke.
+IpAddress
+NVARCHAR(45)
+inst.Critique / inst.CritiqueResolution
+Column
+Type
+Constraint
+Notes
+CritiqueId
+UNIQUEIDENTIFIER
+PK
+ProjectSectionId / VersionId / TenantId
+UNIQUEIDENTIFIER
+FK
+Type
+NVARCHAR(20)
+CHECK IN (issue,suggestion,question)
+Severity
+NVARCHAR(20)
+CHECK IN (blocking,major,minor)
+Blocking prevents approval.
+Content
+NVARCHAR(MAX)
+NOT NULL
+SubmittedBy / SubmittedAt
+UNIQUEIDENTIFIER / DATETIME2(3)
+IsResolved
+BIT
+NOT NULL DEFAULT 0
+ResolutionId
+UNIQUEIDENTIFIER
+PK, UNIQUE(CritiqueId)
+CritiqueResolution
+ResolvedBy / ResolutionNote / ResolvedAt
+UNIQUEIDENTIFIER / NVARCHAR(MAX) / DATETIME2(3)
+inst.SourceCitation (the DB2↔DB3 string-pointer bridge)
+Column
+Type
+Constraint
+Notes
+CitationId
+UNIQUEIDENTIFIER
+PK
+SectionVersionId
+UNIQUEIDENTIFIER
+FK→SectionVersion
+TenantId
+UNIQUEIDENTIFIER
+FK
+CorpusDocumentId
+UNIQUEIDENTIFIER
+Logical pointer to corp.ProtocolDocument (no FK).
+NctNumber
+NVARCHAR(20)
+Human-readable backup pointer.
+HeadingCode
+NVARCHAR(20)
+Which of the 25 Headings was cited.
+PriorityLevel
+TINYINT
+CHECK BETWEEN 1 AND 4
+Source-tier weighting.
+ReferenceLabel
+NVARCHAR(300)
+ExtractedQuote
+NVARCHAR(2000)
+Verbatim snippet, length-capped.
+ConfidenceScore
+DECIMAL(5,4)
+inst.AiGenerationJob / inst.AiGenerationResult
+Column
+Type
+Constraint
+Notes
+JobId
+UNIQUEIDENTIFIER
+PK
+AiGenerationJob
+ProjectSectionId / TenantId / RequestedBy
+UNIQUEIDENTIFIER
+FK
+RequestedAt / StartedAt / CompletedAt
+DATETIME2(3)
+Status
+NVARCHAR(20)
+CHECK IN (queued,running,succeeded,failed,cancelled)
+ModelName
+NVARCHAR(80)
+NOT NULL
+'claude-opus-4-7', 'claude-sonnet-4-7', 'claude-haiku-4-5'. Recorded as routed by Claude Model Hub.
+ModelVersion
+NVARCHAR(40)
+NOT NULL
+PromptTemplateVersion
+NVARCHAR(20)
+NOT NULL
+For reproducibility.
+CorpusVersion
+NVARCHAR(40)
+NOT NULL
+Snapshot of corpus pointer at run time.
+InputTokens / OutputTokens
+INT
+Cost & telemetry.
+ErrorJson
+NVARCHAR(MAX)
+ISJSON
+ResultId
+UNIQUEIDENTIFIER
+PK
+AiGenerationResult
+JobId
+UNIQUEIDENTIFIER
+FK
+VersionId
+UNIQUEIDENTIFIER
+FK→SectionVersion
+Generated version.
+ConfidenceOverall / HallucinationFlags
+DECIMAL(5,4) / INT
+Eval outputs.
+RetrievedChunkCount
+INT
+How many corpus chunks were retrieved.
+GroundedSentenceRatio
+DECIMAL(5,4)
+% sentences with a citation.
+inst.ProtocolAuditLog (append-only)
+Column
+Type
+Constraint
+Notes
+LogId
+BIGINT IDENTITY
+PK
+TenantId / UserId / ProjectId
+UNIQUEIDENTIFIER
+FK
+ActionType
+NVARCHAR(80)
+NOT NULL
+section.lock, version.create, approval.sign, etc.
+EntityType / EntityId
+NVARCHAR / UNIQUEIDENTIFIER
+OldValue / NewValue
+NVARCHAR(MAX)
+ISJSON
+CorrelationId
+UNIQUEIDENTIFIER
+For distributed-trace linkage.
+IpAddress
+NVARCHAR(45)
+LoggedAt
+DATETIME2(3)
+NOT NULL DEFAULT SYSUTCDATETIME()
+Partitioned monthly.
+6.6 DB3 — kari_pgpt_corpus (Reference Protocol Corpus)
+No tenant_id, no RLS. Global, shared, rebuildable. Stores the final 25-Heading JSON per protocol plus the disease 7-axis cousin graph.
+6.6.1 Reference / lookup tables
+Table
+Key Columns
+Cardinality
+Notes
+ref.TherapeuticArea
+AreaCode UNIQUE
+~20 rows
+Neurology, Ophthalmology, …
+ref.DrugClass
+ClassCode UNIQUE + AtcCode
+~500 rows
+'visual_cycle_modulator','aso','anti_c5_mab'.
+ref.Gene
+Symbol UNIQUE
+~25,000
+'ABCA4' + FullName.
+ref.DataSource
+SourceCode UNIQUE
+~10
+'AACT','EUCTR','PUBMED','DAILYMED' + DefaultPriorityLevel.
+ref.HeadingDefinition
+HeadingCode UNIQUE
+25
+The 25 canonical Headings + DisplayOrder + IchRef.
+ref.AxisTerm
+UNIQUE(Axis,TermCode)
+~2000
+Anatomy/mechanism/endpoint/regulatory.
+6.6.2 Disease knowledge graph (7-axis cousin expansion)
+Column
+Type
+Constraint
+Notes
+DiseaseId
+UNIQUEIDENTIFIER
+PK
+dis.Disease
+MeshCode
+NVARCHAR(40)
+UNIQUE
+'D000080362'.
+CanonicalName
+NVARCHAR(300)
+NOT NULL
+Icd10Code / OrphanetCode
+NVARCHAR(20)
+TherapeuticAreaId
+UNIQUEIDENTIFIER
+FK
+IsOrphan / IsPediatricRelevant
+BIT
+Rare-disease + phase logic.
+TypicalOnset / ProgressionRate / MetadataSource
+NVARCHAR
+'MeSH + GeneReviews + LLM'.
+dis.DiseaseSynonym
+UNIQUE(DiseaseId,Synonym)
+~3 per disease
+1NF: synonyms as rows.
+dis.DiseaseGene
+PK(DiseaseId,GeneId)
+M:N
+4NF junction.
+dis.DiseaseDrugClass
+PK(DiseaseId,DrugClassId)
+M:N
+4NF junction.
+dis.DiseaseAxisTerm
+PK(DiseaseId,AxisTermId)
+M:N
+4NF junction.
+dis.DiseaseCousin.CousinId
+PK
+Concentric-ring expansion graph (directed, weighted).
+DiseaseId / CousinDiseaseId
+FK, UNIQUE(d,cousin,axis)
+CHECK DiseaseId<>CousinDiseaseId.
+Axis
+NVARCHAR(20)
+CHECK IN (genetic,anatomical,mechanism,drug_class,endpoint,regulatory,demographic)
+Weight
+DECIMAL(4,3)
+CHECK BETWEEN 0 AND 1
+Tier/closeness; default 0.5.
+CuratedBy / CuratedAt / Source
+UNIQUEIDENTIFIER / DATETIME / NVARCHAR
+'curator', 'llm_proposed_curator_approved'.
+6.6.3 Protocol corpus (extracted 25-Heading documents)
+Column
+Type
+Constraint
+Notes
+DocumentId
+UNIQUEIDENTIFIER
+PK
+corp.ProtocolDocument
+NctNumber / EudractNumber / IndNumber
+NVARCHAR(40)
+UNIQUE(NctNumber,ProtocolVersion)
+SponsorProtocolNumber / Title / StudyUrl / StudyStatus
+NVARCHAR / NVARCHAR(MAX)
+PrimaryDiseaseId / TherapeuticAreaId / DrugClassId
+UNIQUEIDENTIFIER
+FK
+Phase / Enrollment / StudyDesign
+NVARCHAR(20) / INT / NVARCHAR(MAX)
+ProtocolVersion / ProtocolDate
+NVARCHAR(20) / DATE
+SupersedesDocumentId
+UNIQUEIDENTIFIER
+self-FK
+Amendment chain.
+DataSourceId
+UNIQUEIDENTIFIER
+FK→ref.DataSource
+SourceUrl / SourceSha256 / SourcePageCount
+NVARCHAR / CHAR(64) / INT
+Provenance.
+ParseStatus
+NVARCHAR(20)
+CHECK IN (pending,processing,completed,failed,quarantined)
+ExtractionConfidence
+DECIMAL(5,4)
+ExtractedAt
+DATETIME2(3)
+DocumentJson
+NVARCHAR(MAX)
+ISJSON, NOT NULL
+THE FINAL 25-Heading JSON.
+AzureSearchDocKey
+NVARCHAR(100)
+Prefix used for targeted reindex/delete.
+IsActive
+BIT
+NOT NULL DEFAULT 1
+6.6.4 Mined facts (frequency-ranking inputs)
+Optional materialized copy of facts already in Azure AI Search facets. Kept only if relational frequency reporting is required.
+Table
+Key Columns
+Notes
+corp.MinedCriterion
+DocumentId, DiseaseId, Kind, NormalizedConcept
+Kind IN (inclusion,exclusion); NormalizedConcept like 'min_age','svc_threshold'.
+corp.MinedEndpoint
+DocumentId, DiseaseId, Role, NormalizedMeasure
+Role IN (primary,secondary,exploratory,safety); Measure like 'ALSFRS-R','SVC','BCVA'.
+corp.ProtocolCondition
+UNIQUE(DocumentId,Condition)
+1NF: Conditions pipe-list → rows.
+corp.ProtocolIntervention
+DocumentId, Type, Route, DrugClassId
+1NF: Interventions pipe-list → rows.
+6.6.5 corp.CorpusIngestRun (ingest run telemetry)
+Column
+Type
+Constraint
+Notes
+IngestRunId
+UNIQUEIDENTIFIER
+PK
+DataSourceId
+UNIQUEIDENTIFIER
+FK
+StartedAt / CompletedAt
+DATETIME2(3)
+DocumentsNew / Updated / Failed / Quarantined
+INT
+Status
+NVARCHAR(30)
+CHECK IN (running,completed,failed,partial)
+AdfPipelineRunId
+NVARCHAR(100)
+For ADF correlation.
+6.7 Row-Level Security Implementation
+SQL Server RLS is enforced on every tenant-scoped table in DB2 via SECURITY POLICY referencing a predicate function that compares the row's TenantId to SESSION_CONTEXT(N'TenantId').
+ 
+-- 1. Predicate function
+CREATE FUNCTION sec.fn_TenantPredicate (@TenantId UNIQUEIDENTIFIER)
+RETURNS TABLE
+WITH SCHEMABINDING
+AS RETURN
+  SELECT 1 AS fn_result
+  WHERE @TenantId = CAST(SESSION_CONTEXT(N'TenantId') AS UNIQUEIDENTIFIER)
+     OR IS_MEMBER('db_owner') = 1
+     OR DATABASE_PRINCIPAL_ID() = USER_ID('svc_corpus_ingestion'); -- service bypass
+ 
+-- 2. Security policy across all tenant tables
+CREATE SECURITY POLICY sec.TenantIsolationPolicy
+  ADD FILTER PREDICATE sec.fn_TenantPredicate(TenantId) ON inst.Project,
+  ADD FILTER PREDICATE sec.fn_TenantPredicate(TenantId) ON inst.ProjectSection,
+  ADD FILTER PREDICATE sec.fn_TenantPredicate(TenantId) ON inst.SectionFieldValue,
+  ADD FILTER PREDICATE sec.fn_TenantPredicate(TenantId) ON inst.SectionVersion,
+  ADD FILTER PREDICATE sec.fn_TenantPredicate(TenantId) ON inst.SectionLock,
+  -- … all 18 tenant tables …
+  WITH (STATE = ON, SCHEMABINDING = ON);
+ 
+-- 3. Tenant context set by middleware at connection acquisition
+EXEC sp_set_session_context @key = N'TenantId', @value = @TenantId, @read_only = 1;
+Connection pooling considerations: the .NET API uses session-level context with read_only=1 to prevent in-transaction tampering. Connection-string pooling is segmented by tenant where strict isolation is required for Enterprise SKUs; Professional SKUs share a pool and rely on SESSION_CONTEXT being reset at acquisition.
+6.8 Triggers — 21 CFR Part 11 Integrity
+ 
+-- T1: Auto-number SectionVersion (INSTEAD OF INSERT)
+CREATE TRIGGER trg_SectionVersion_AutoNumber ON inst.SectionVersion
+INSTEAD OF INSERT AS
+BEGIN
+  SET NOCOUNT ON;
+  WITH NextNumbers AS (
+    SELECT i.ProjectSectionId,
+           ROW_NUMBER() OVER (PARTITION BY i.ProjectSectionId ORDER BY (SELECT NULL)) +
+           ISNULL((SELECT MAX(VersionNumber) FROM inst.SectionVersion v
+                    WHERE v.ProjectSectionId = i.ProjectSectionId), 0) AS NextNum
+    FROM inserted i)
+  INSERT INTO inst.SectionVersion (VersionId, ProjectSectionId, TenantId, VersionNumber,
+    VersionLabel, SnapshotJson, RenderedContent, AiRationale, ChangeSummary,
+    Source, ParentVersionId, AuthorId, CreatedAt)
+  SELECT i.VersionId, i.ProjectSectionId, i.TenantId, n.NextNum,
+    CONCAT('v', n.NextNum), i.SnapshotJson, i.RenderedContent, i.AiRationale,
+    i.ChangeSummary, i.Source, i.ParentVersionId, i.AuthorId,
+    ISNULL(i.CreatedAt, SYSUTCDATETIME())
+  FROM inserted i JOIN NextNumbers n ON n.ProjectSectionId = i.ProjectSectionId;
+END;
+ 
+-- T2: Block any UPDATE or DELETE on SectionVersion
+CREATE TRIGGER trg_SectionVersion_Immutable ON inst.SectionVersion
+AFTER UPDATE, DELETE AS
+BEGIN
+  RAISERROR ('SectionVersion is immutable (21 CFR Part 11 §11.10). Use restore to roll back.', 16, 1);
+  ROLLBACK TRANSACTION;
+END;
+ 
+-- T3: Append-only ProtocolAuditLog
+CREATE TRIGGER trg_ProtocolAuditLog_Immutable ON inst.ProtocolAuditLog
+AFTER UPDATE, DELETE AS
+BEGIN
+  RAISERROR ('ProtocolAuditLog is append-only (21 CFR Part 11 §11.10(e)).', 16, 1);
+  ROLLBACK TRANSACTION;
+END;
+ 
+-- T4: SectionApproval immutable identity (allow only IsRevoked toggle)
+CREATE TRIGGER trg_SectionApproval_Immutable ON inst.SectionApproval
+AFTER UPDATE AS
+BEGIN
+  IF UPDATE(ApproverNameSigned) OR UPDATE(SignMeaning) OR UPDATE(SignatureHash)
+     OR UPDATE(ApproverUserId) OR UPDATE(VersionId) OR UPDATE(ApprovedAt)
+  BEGIN
+    RAISERROR ('Approval signer identity is immutable.', 16, 1);
+    ROLLBACK TRANSACTION;
+  END;
+END;
+ 
+-- T5: Auto-record status change in history
+CREATE TRIGGER trg_ProjectSection_StatusHistory ON inst.ProjectSection
+AFTER UPDATE AS
+BEGIN
+  IF UPDATE(Status)
+    INSERT INTO inst.SectionStatusHistory (ProjectSectionId, TenantId,
+      FromStatus, ToStatus, ChangedBy, Reason, ChangedAt)
+    SELECT i.ProjectSectionId, i.TenantId, d.Status, i.Status,
+           CAST(SESSION_CONTEXT(N'UserId') AS UNIQUEIDENTIFIER),
+           CAST(SESSION_CONTEXT(N'StatusChangeReason') AS NVARCHAR(500)),
+           SYSUTCDATETIME()
+    FROM inserted i JOIN deleted d ON i.ProjectSectionId = d.ProjectSectionId
+    WHERE i.Status <> d.Status;
+END;
+ 
+-- T6: Auto-revoke approval when a new version is inserted on an approved section
+CREATE TRIGGER trg_SectionVersion_RevokeApproval ON inst.SectionVersion
+AFTER INSERT AS
+BEGIN
+  UPDATE a SET IsRevoked = 1,
+               RevokedAt = SYSUTCDATETIME(),
+               RevokedReason = 'New version inserted after approval'
+  FROM inst.SectionApproval a
+  JOIN inserted i ON i.ProjectSectionId =
+    (SELECT ProjectSectionId FROM inst.SectionVersion WHERE VersionId = a.VersionId)
+  WHERE a.IsRevoked = 0
+    AND a.VersionId <> i.VersionId;
+END;
+6.9 Indexing Strategy
+Table
+Index
+Justification
+inst.SectionFieldValue
+IX_SFV_ProjectSection_Control INCLUDE (ValueText, ValueNumber, ValueJson)
+Form-render covering index.
+inst.SectionVersion
+IX_SV_ProjectSection_VersionDesc (ProjectSectionId, VersionNumber DESC) INCLUDE (CreatedAt, AuthorId)
+Version history listing.
+inst.SectionLock
+UX_SectionLock_OneActive (ProjectSectionId) WHERE IsActive=1
+Enforces one-active-lock invariant.
+inst.SourceCitation
+IX_SC_SectionVersion + IX_SC_CorpusDocument (CorpusDocumentId, NctNumber)
+Citation panel + reverse lookup.
+inst.ProtocolAuditLog
+CLUSTERED on (LoggedAt, LogId) + partitioned monthly
+Time-series append-only pattern.
+inst.Project
+IX_Project_Tenant_Status (TenantId, Status) INCLUDE (Name, UpdatedAt)
+Dashboard listing.
+inst.AiGenerationJob
+IX_Job_Status_Queued (Status, RequestedAt) WHERE Status IN ('queued','running')
+Worker pickup.
+corp.ProtocolDocument
+IX_PD_Disease_Phase (PrimaryDiseaseId, Phase), IX_PD_DrugClass_Phase, IX_PD_Ta_Phase
+Retrieval pre-filter.
+corp.ProtocolDocument
+IX_PD_DocumentJson_Computed on JSON_VALUE(DocumentJson, '$.Drug_Class')
+JSON-property query acceleration.
+dis.DiseaseCousin
+IX_DC_Disease_Axis (DiseaseId, Axis) INCLUDE (CousinDiseaseId, Weight)
+Cousin expansion query.
+6.10 Normalization Rationale
+Decision
+Normal Form / Rationale
+ControlType as lookup (not a varchar per control)
+3NF — type attributes depend on the type, not the control.
+ControlOption as a separate table (no CSV of options)
+1NF — no repeating groups.
+Self-referencing TemplateSection
+One definition, arbitrary depth.
+Typed value columns in SectionFieldValue
+1NF + BCNF — (ProjectSectionId, ControlId) is the key.
+SectionVersion insert-only snapshot
+Temporal integrity / 21 CFR Part 11.
+UserTenantRole / ProjectMember junctions
+4NF — M:N resolved.
+DiseaseSynonym / DiseaseGene / DiseaseDrugClass / DiseaseAxisTerm
+1NF + 4NF for disease graph.
+ProtocolCondition / ProtocolIntervention
+1NF — normalize JSON pipe-lists.
+sync.TenantRef / sync.UserRef mirror tables
+Cross-DB normalization: single source of truth in DB1, FK-able copy in DB2.
+JSON columns only for snapshot, config, validation
+Deliberate denormalization where structure varies or is a point-in-time snapshot.
+6.11 Data Volume Forecast (Year 1)
+Table
+Year-1 Rows
+Avg Row Size
+Total Size
+inst.SectionVersion
+~3.6 M
+~25 KB (JSON snapshot)
+~90 GB
+inst.SectionFieldValue
+~9 M
+~2 KB
+~18 GB
+inst.ProtocolAuditLog
+~36 M
+~1.5 KB
+~54 GB (partitioned)
+inst.SourceCitation
+~12 M
+~0.8 KB
+~10 GB
+corp.ProtocolDocument
+~30 K
+~80 KB JSON
+~2.4 GB
+dis.DiseaseCousin
+~200 K
+~0.2 KB
+~40 MB
+sync.TenantRef + UserRef
+~5 K + 50 K
+~0.5 KB
+~25 MB
+Other (lookups, instance)
+misc
+misc
+~5 GB
+Note: 
+Total Year-1 footprint ≈ 180 GB. Azure SQL MI Business Critical 8 vCore supports up to 4 TB; PITR retains 35 days, LTR retains 15 years.
+7. Sequence Flow Diagrams
+Seven runtime flows are documented below. Each is rendered as a visual sequence diagram with participants at the top, lifelines descending, and messages flowing between participants in chronological order. Solid arrows are synchronous calls; dashed arrows are responses; colour-coded labels indicate the role (navy = control flow, pink = data, purple = AI inference, amber = async/messaging, green = success, red = error).
+7.1 Flow 1 — User Login & Tenant Context Establishment
+Figure 7.1.1 — User login, MFA, JWT issue, and tenant SESSION_CONTEXT set with read_only=1.
+Textual reference (for accessibility and search):
+ 
+User      Browser    Front Door   APIM       Keycloak    .NET API    SQL MI
+ |          |           |          |           |            |          |
+ | Click login          |          |           |            |          |
+ |--------->|           |          |           |            |          |
+ |          | GET /auth |          |           |            |          |
+ |          |---------->|--------->|---------->|            |          |
+ |          |           |          |           | (OIDC flow)|          |
+ |          |           |          |           |--MFA prompt|          |
+ |          |           |          |           |<--MFA ok---|          |
+ |          |           |          |           | Issue JWT  |          |
+ |          |           |          |<----------|            |          |
+ |          | Set cookie|<---------|           |            |          |
+ |          |<----------|          |           |            |          |
+ |          |                                                          |
+ | Open dashboard                                                      |
+ |--------->|                                                          |
+ |          | GET /api/projects (Authorization: Bearer JWT)            |
+ |          |------------------>|----------->|                         |
+ |          |                   |            | Validate JWT            |
+ |          |                   |            | Extract tenant_id claim |
+ |          |                   |            | Acquire pooled conn     |
+ |          |                   |            |------------------------>|
+ |          |                   |            | EXEC sp_set_session_    |
+ |          |                   |            |   context @TenantId,    |
+ |          |                   |            |   @UserId, read_only=1  |
+ |          |                   |            |------------------------>|
+ |          |                   |            | SELECT * FROM Project   |
+ |          |                   |            | (RLS filters to tenant) |
+ |          |                   |            |<------------------------|
+ |          |                   |            | (audit log async)       |
+ |          |                   |<-----------|                         |
+ |          | 200 OK + projects |            |                         |
+ |          |<------------------|            |                         |
+ |<---------|                                                          |
+7.2 Flow 2 — Render Dynamic Section Form
+Figure 7.2.1 — Dynamic form render: controls + options + values composed without code change.
+Textual reference (for accessibility and search):
+ 
+Browser     APIM        TemplateSvc    SQL MI
+ |           |             |            |
+ | GET /api/projects/{pid}/sections/{tsId}/form
+ |---------->|------------>|            |
+ |           |             | Acquire conn + set tenant context
+ |           |             |----------->|
+ |           |             | SELECT c.*, ct.code, ct.value_kind
+ |           |             |   FROM def.TemplateControl c
+ |           |             |   JOIN def.ControlType ct ON …
+ |           |             |  WHERE c.SectionId = @SectionId
+ |           |             |    AND (c.ProjectId IS NULL OR c.ProjectId = @ProjectId)
+ |           |             |    AND c.IsActive = 1
+ |           |             |  ORDER BY c.DisplayOrder
+ |           |             |----------->|
+ |           |             |<-----------|  (controls[])
+ |           |             |
+ |           |             | SELECT o.* FROM def.ControlOption o
+ |           |             |  WHERE o.ControlId IN (...)
+ |           |             |    AND (o.ProjectId IS NULL OR o.ProjectId = @ProjectId)
+ |           |             |    AND o.IsActive = 1
+ |           |             |----------->|
+ |           |             |<-----------|  (options[])
+ |           |             |
+ |           |             | SELECT * FROM inst.SectionFieldValue
+ |           |             |  WHERE ProjectSectionId = @PsId
+ |           |             |----------->|
+ |           |             |<-----------|  (values[])
+ |           |             |
+ |           |             | Assemble form schema JSON
+ |           |<------------|
+ | 200 OK    |
+ |<----------|
+ |
+ | Render form (Angular dynamic-form module)
+Note: 
+The render query is identical whether a control belongs to the template (ProjectId IS NULL) or was added in the UI for this one project (ProjectId = @ProjectId). Adding a control = one INSERT into def.TemplateControl; next form load picks it up automatically.
+7.3 Flow 3 — Save Section (Versioning + Audit)
+Figure 7.3.1 — Atomic save: field upsert + immutable SectionVersion + audit, single transaction.
+Textual reference (for accessibility and search):
+ 
+Browser     EditorSvc    SQL MI                Service Bus   AuditLog
+ |           |              |                       |            |
+ | POST /api/projects/{pid}/sections/{psId}/save
+ | { lock_token, fields:{...}, change_summary }
+ |---------->|              |                       |            |
+ |           | BEGIN TRANSACTION                                  |
+ |           |------------->|                       |            |
+ |           | 1. Verify lock & token
+ |           |    SELECT * FROM inst.SectionLock
+ |           |     WHERE ProjectSectionId = @psId
+ |           |       AND IsActive = 1 AND LockToken = @token
+ |           |       AND LockedBy = @userId
+ |           |------------->|                       |            |
+ |           |<------------ |  (lock OK)            |            |
+ |           |
+ |           | 2. UPSERT field values (MERGE)
+ |           |    MERGE inst.SectionFieldValue …
+ |           |------------->|                       |            |
+ |           |
+ |           | 3. INSERT inst.SectionVersion (snapshot_json = all fields)
+ |           |    Trigger trg_SectionVersion_AutoNumber sets VersionNumber
+ |           |------------->|                       |            |
+ |           |<-------------|  (versionId, v3)      |            |
+ |           |
+ |           | 4. UPDATE inst.ProjectSection SET ActiveVersionId = @newVersionId
+ |           |------------->|                       |            |
+ |           |
+ |           | 5. UPDATE inst.ProjectSection SET Status = 'in_progress' (if changed)
+ |           |    Trigger trg_ProjectSection_StatusHistory logs change
+ |           |------------->|                       |            |
+ |           |
+ |           | 6. INSERT inst.ProtocolAuditLog
+ |           |    (ActionType='version.create', OldValue=prevSnap, NewValue=newSnap)
+ |           |------------->|                       |            |
+ |           | COMMIT
+ |           |------------->|                       |            |
+ |           |
+ |           | Publish event (async)
+ |           |----------------------------------->|             |
+ | 200 OK + {versionId, versionLabel:'v3'}                      |
+ |<----------|                                     |            |
+                                                   | NotifyWorker picks up
+                                                   |   - notify section watchers
+                                                   |   - update project progress
+7.4 Flow 4 — Concurrent Section Locking
+Figure 7.4.1 — Section locking: one-active-lock invariant via filtered UNIQUE index.
+Textual reference (for accessibility and search):
+ 
+User A      User B      EditorSvc       SQL MI
+ |           |             |               |
+ | Open §4 for edit
+ |---------->|             |               |
+ |           |             | POST /api/sections/{ps_id}/lock
+ |---------->|             |               |
+ |           |             | INSERT inst.SectionLock
+ |           |             |   (ProjectSectionId=PS4, LockedBy=A,
+ |           |             |    LockToken=newToken, IsActive=1,
+ |           |             |    ExpiresAt = NOW()+30min)
+ |           |             |-------------->|
+ |           |             |<-- OK (UX_SectionLock_OneActive allows)
+ |           |             |
+ | Edit form
+ |---------->|             |
+ |           |             | Heartbeat every 60s:
+ |           |             | UPDATE inst.SectionLock
+ |           |             |   SET ExpiresAt = NOW()+30min
+ |           |             | WHERE LockId=@L AND LockToken=@T AND IsActive=1
+ |           |             |-------------->|
+ |           |             |
+ |           | Open §4 for edit
+ |           |------------>|               |
+ |           |             | POST /api/sections/{ps_id}/lock
+ |           |             | INSERT inst.SectionLock (ProjectSectionId=PS4)
+ |           |             |-------------->|
+ |           |             |<-- 409 Conflict: UX_SectionLock_OneActive violated
+ |           |             | Return "Locked by User A until <ExpiresAt>"
+ |           |<------------|
+ |           |
+ |           | Open §8 for edit (different section)
+ |           |------------>|
+ |           |             | INSERT inst.SectionLock (ProjectSectionId=PS8)
+ |           |             |-------------->|
+ |           |             |<-- OK (different ProjectSectionId, no conflict)
+ |           |
+ | (parallel editing of §4 and §8 by A and B)
+ |
+ | Click Release Lock
+ |---------->|             |
+ |           |             | UPDATE inst.SectionLock
+ |           |             |   SET IsActive=0, ReleasedAt = NOW()
+ |           |             | WHERE LockId=@L
+ |           |             |-------------->|
+ |           |             |<-- OK
+ |           |
+ (Background job runs every 5 min)
+ |           |             | Auto-release expired locks:
+ |           |             | UPDATE inst.SectionLock SET IsActive=0
+ |           |             | WHERE IsActive=1 AND ExpiresAt < NOW()
+ |           |             |-------------->|
+7.5 Flow 5 — AI Generation with Citation Grounding
+Figure 7.5.1 — Multi-agent AI generation through the Claude Model Hub (Opus/Sonnet/Haiku).
+Textual reference (for accessibility and search):
+ 
+Browser  EditorSvc  ServiceBus  AgentSvc      AzureAISearch    CorpusDB    Claude(via Hub) EditorSvc/DB
+ |         |          |           |              |               |             |              |
+ | POST /api/sections/{psId}/generate
+ |-------->|          |           |              |               |             |              |
+ |         | INSERT inst.AiGenerationJob (Status='queued', JobId=J)
+ |         |---------------------->|
+ |         | Publish JobQueued msg                                                              |
+ |         |--------->|            |                                                            |
+ | 202 Accepted + {jobId: J, status: queued}                                                    |
+ |<--------|          |            |                                                            |
+ |         |          | (Agent worker picks up)
+ |         |          |--------->|                                                              |
+ |         |          |          | UPDATE Job SET Status='running', StartedAt=NOW()             |
+ |         |          |          |--------------------------------------->|                     |
+ |         |          |          |                                                              |
+ |         |          |          | 1. Load config:                                              |
+ |         |          |          |    SELECT pc.DrugName, pc.Indication, pc.DevelopmentPhase    |
+ |         |          |          |    FROM inst.ProjectConfiguration pc … (RLS)                 |
+ |         |          |          |--------------------------------------->|                     |
+ |         |          |          |<---------------------------------------|                     |
+ |         |          |          |                                                              |
+ |         |          |          | 2. Resolve disease + expand cousins (corpus DB):
+ |         |          |          |    SELECT d.DiseaseId FROM dis.Disease d
+ |         |          |          |    WHERE d.CanonicalName = @indication;
+ |         |          |          |    SELECT dc.CousinDiseaseId, dc.Axis, dc.Weight
+ |         |          |          |    FROM dis.DiseaseCousin dc
+ |         |          |          |    WHERE dc.DiseaseId = @diseaseId
+ |         |          |          |    ORDER BY dc.Weight DESC;
+ |         |          |          |-------------------------------------------->|
+ |         |          |          |<--------------------------------------------|
+ |         |          |          |                                                              |
+ |         |          |          | 3. Build AI Search filter & query:
+ |         |          |          |    filter: disease_mesh in (D1, D2, …) and phase eq 'PHASE2'
+ |         |          |          |             and heading_code eq '4'
+ |         |          |          |    query (hybrid: BM25 + vector + semantic):
+ |         |          |          |    "inclusion criteria"
+ |         |          |          |---------->|                                                  |
+ |         |          |          |<----------| ranked chunks + facets                           |
+ |         |          |          |                                                              |
+ |         |          |          | 4. (Optional) Fetch full source JSON for top-N:
+ |         |          |          |    SELECT DocumentJson FROM corp.ProtocolDocument
+ |         |          |          |    WHERE DocumentId IN (@d1, @d2, @d3);
+ |         |          |          |-------------------------------------------->|
+ |         |          |          |<--------------------------------------------|
+ |         |          |          |                                                              |
+ |         |          |          | 5. Construct grounded prompt:
+ |         |          |          |    - System: rules (verbatim numbers, must cite, 25-Heading)
+ |         |          |          |    - Retrieved evidence (chunks + NCT IDs)
+ |         |          |          |    - User intent (anchor inputs, target heading)
+ |         |          |          |--------------------------------------------------->|         |
+ |         |          |          |                                                              |
+ |         |          |          | 6. Claude completion (Hub routes to Opus/Sonnet by task,
+ |         |          |          |    Returns JSON: { content_blocks: [{text, citations:[{nct,heading}]}], …}
+ |         |          |          |<---------------------------------------------------|         |
+ |         |          |          |                                                              |
+ |         |          |          | 7. Run guardrails:
+ |         |          |          |    - Verbatim numeric check (regex extract → match source)
+ |         |          |          |    - Grounded-sentence ratio (% sentences with ≥1 citation)
+ |         |          |          |    - Banned-phrase filter (no "studies have shown" w/o cite)
+ |         |          |          |    If grounded_ratio < 0.95: regenerate up to 2 times
+ |         |          |          |    If hallucinated_numeric_count > 0: flag for review
+ |         |          |          |                                                              |
+ |         |          |          | 8. Persist results:
+ |         |          |          |    BEGIN TRANSACTION
+ |         |          |          |    INSERT inst.SectionVersion (Source='ai_generated',
+ |         |          |          |       SnapshotJson, RenderedContent, AiRationale)
+ |         |          |          |    INSERT inst.SourceCitation (one per cited NCT)
+ |         |          |          |    UPDATE inst.AiGenerationJob SET Status='succeeded'
+ |         |          |          |    INSERT inst.AiGenerationResult (ConfidenceOverall, …)
+ |         |          |          |    INSERT inst.ProtocolAuditLog ('ai.generate')
+ |         |          |          |    COMMIT
+ |         |          |          |---------------------------------------------------->|        |
+ |         |          |          |                                                              |
+ |         |          |          | Publish JobCompleted msg
+ |         |          |<---------|                                                              |
+ (Browser polls or SignalR pushes)
+ | GET /api/jobs/{J}                                                                            |
+ |-------->|          |
+ |         | SELECT Status, ResultId FROM inst.AiGenerationJob WHERE JobId=J
+ |         | + JOIN inst.SectionVersion + SourceCitation
+ | 200 + generated content + citations
+ |<--------|
+7.6 Flow 6 — Section Approval with E-Signature
+Figure 7.6.1 — 21 CFR Part 11 e-signature flow with re-authentication and HSM-signed payload.
+Textual reference (for accessibility and search):
+ 
+Approver  Browser   ApprovalSvc      Keycloak      KeyVault       SQL MI
+ |          |           |              |             |              |
+ | Click "Approve Section v3"
+ |--------->|           |              |             |              |
+ |          | POST /api/approval/{versionId}/initiate
+ |          |---------->|              |             |              |
+ |          |           | Check unresolved blocking critiques
+ |          |           |---------------------------->|              |
+ |          |           |<----------------------------|              |
+ |          |           |                                            |
+ |          |           | (If blocking critiques exist: 422 "Resolve critiques first")
+ |          |           |
+ |          | Show e-sign dialog (name, meaning, password)
+ |          |<----------|
+ |          |
+ | Type password + meaning + confirm
+ |--------->|           |              |             |              |
+ |          | POST /api/approval/{versionId}/sign
+ |          | { password, sign_meaning }
+ |          |---------->|              |             |              |
+ |          |           | Re-authenticate user
+ |          |           |------------->|             |              |
+ |          |           |<----------- 200 OK         |              |
+ |          |           |                                            |
+ |          |           | Compute signature payload =
+ |          |           |   SHA-512(VersionId || ApproverUserId
+ |          |           |             || ApprovedAt || SignerName)
+ |          |           |
+ |          |           | (Optional) HSM sign with KeyVault key
+ |          |           |------------------------->|                 |
+ |          |           |<-------------------------|                 |
+ |          |           |
+ |          |           | BEGIN TRANSACTION
+ |          |           |
+ |          |           | INSERT inst.SectionApproval (
+ |          |           |   VersionId, ProjectSectionId, ApproverUserId,
+ |          |           |   ApproverNameSigned (encrypted),
+ |          |           |   SignMeaning, SignatureHash,
+ |          |           |   ApprovedAt = SYSUTCDATETIME(), IpAddress)
+ |          |           |---------------------------------------->|
+ |          |           | (Trigger trg_SectionApproval_Immutable applies post-insert)
+ |          |           |
+ |          |           | UPDATE inst.ProjectSection SET Status = 'approved'
+ |          |           |   WHERE ProjectSectionId = @psId
+ |          |           | (Trigger trg_ProjectSection_StatusHistory logs)
+ |          |           |---------------------------------------->|
+ |          |           |
+ |          |           | INSERT inst.ProtocolAuditLog ('approval.sign', NewValue=signature)
+ |          |           |---------------------------------------->|
+ |          |           | COMMIT
+ |          |           |
+ |          | 200 + approval certificate ID
+ |          |<----------|
+ |<---------|
+7.7 Flow 7 — Corpus Ingestion (Nightly ADF Pipeline)
+Figure 7.7.1 — Nightly ADF ingestion pipeline: 8 activities from public sources to corpus DB and AI Search.
+Textual reference (for accessibility and search):
+ 
+ADF Trigger  ADF Pipeline   DocIntel   CT.gov/EU-CTR  AzureBlob   CorpusDB   AzureAISearch
+ |             |              |          |              |           |            |
+ | Schedule fires 02:00 UTC
+ |------------>|              |          |              |           |            |
+ |             |
+ |             | Activity 1: Ingest (F1)
+ |             | Pull CT.gov AACT delta (since last_run timestamp)
+ |             | + EU-CTR delta via REST API
+ |             |--------------------------|              |           |            |
+ |             |<---------- PDF/JSON ----|               |           |            |
+ |             | Write raw PDFs to blob (with sha256, fetched_at)
+ |             |---------------------------------------->|           |            |
+ |             |
+ |             | INSERT corp.CorpusIngestRun (Status='running', StartedAt=NOW())
+ |             |--------------------------------------------------->|             |
+ |             |
+ |             | Activity 2: Extract (F2)
+ |             | For each PDF, call Azure Document Intelligence
+ |             |------------->|           |              |           |            |
+ |             |<-------------|  structured text + tables                          |
+ |             |
+ |             | Activity 3: Classify (F3)
+ |             | Map source sections → 25 canonical Headings
+ |             |   - Rule-based first pass
+ |             |   - LLM fallback for ambiguous sections (Claude Haiku 4.5 via Hub)
+ |             | Compute extraction_confidence per heading
+ |             |
+ |             | Activity 4: Metadata (F4)
+ |             | Extract NCT, sponsor, phase, drug_class, therapeutic_area
+ |             | Map condition → corp.Disease (fuzzy match)
+ |             |
+ |             | Activity 5: Assemble + Validate (F5)
+ |             | Emit 25-Heading JSON; redact personnel names
+ |             | If confidence < 0.60 → mark ParseStatus = 'quarantined'
+ |             |
+ |             | Activity 6a: Load Corpus DB
+ |             | BEGIN TRANSACTION
+ |             | MERGE corp.ProtocolDocument USING (extracted) …
+ |             |   (handles new + updated; sets SupersedesDocumentId for amendments)
+ |             | DELETE + INSERT corp.ProtocolCondition, corp.ProtocolIntervention
+ |             | INSERT corp.MinedCriterion, corp.MinedEndpoint
+ |             | UPDATE corp.ProtocolDocument SET AzureSearchDocKey = @key
+ |             | COMMIT
+ |             |--------------------------------------------------->|             |
+ |             |
+ |             | Activity 6b: Load AI Search (parallel)
+ |             | For each new/updated document:
+ |             |   - Delete existing chunks via AzureSearchDocKey prefix
+ |             |   - Generate embeddings via Azure OpenAI text-embedding-3-large @1024
+ |             |   - Index chunks (one per heading-content block)
+ |             |------------------------------------------------------->|         |
+ |             |
+ |             | Activity 7: Telemetry
+ |             | UPDATE corp.CorpusIngestRun SET Status='completed',
+ |             |   DocumentsNew=N, DocumentsUpdated=U, DocumentsQuarantined=Q
+ |             |--------------------------------------------------->|             |
+ |             |
+ |             | If failures > 5% → page on-call data engineer
+ |             | Emit metric to Azure Monitor
+7.8 Flow Summary Table
+Flow
+Trigger
+Key Integrity Guarantees
+1. Login
+User action
+OIDC validation, MFA for approvers, session context set with read_only=1.
+2. Form Render
+Page nav
+RLS-filtered control + value join; sub-1s p95 target.
+3. Save
+User click
+Atomic upsert + version insert + status change in one transaction; lock token verified.
+4. Lock
+Edit intent
+One-active-lock invariant enforced by filtered unique index; heartbeat-renewed.
+5. AI Generation
+User click / batch
+Async via Service Bus; verbatim-numeric guardrail; grounded-sentence ratio threshold.
+6. Approval
+User click
+Re-auth required; HSM signature; blocking critiques enforced; auto-revoke on new version.
+7. Corpus Ingest
+Nightly schedule
+Idempotent MERGE; amendment chain via SupersedesDocumentId; quarantine on low confidence.
+8. Non-Functional Requirements
+8.1 Performance
+ID
+Requirement
+Target
+Measurement
+NFR-PERF-01
+Page load (dashboard, project workspace)
+p95 ≤ 2.0s, p99 ≤ 3.5s
+App Insights browser timing.
+NFR-PERF-02
+Section form render (read + render)
+p95 ≤ 800ms, p99 ≤ 1.5s
+Custom metric form_render_duration.
+NFR-PERF-03
+Section save (commit + version)
+p95 ≤ 1.2s, p99 ≤ 2.5s
+API server-timing header.
+NFR-PERF-04
+AI generation per section
+p95 ≤ 12s, p99 ≤ 25s
+AiGenerationJob duration.
+NFR-PERF-05
+Corpus search query
+p95 ≤ 400ms, p99 ≤ 1s
+Azure AI Search query latency.
+NFR-PERF-06
+Project export to DOCX
+p95 ≤ 30s (150-page protocol)
+Export job duration.
+NFR-PERF-07
+Concurrent users per tenant
+200 active, 50 editing simultaneously
+Load test.
+NFR-PERF-08
+Concurrent projects across platform
+5,000 active
+Load test.
+NFR-PERF-09
+DB writes (section saves)
+100/s sustained, 500/s peak
+SQL MI DMV throughput.
+NFR-PERF-10
+AI generation throughput
+50 sections/min platform-wide
+Claude API rate-limit allocation across 3 model tiers.
+8.2 Availability & Reliability
+ID
+Requirement
+Target
+Notes
+NFR-AVAIL-01
+Authoring application uptime
+99.9% monthly (≤43m downtime/mo)
+Excludes scheduled maintenance.
+NFR-AVAIL-02
+AI generation availability
+99.5% monthly (degraded mode supported)
+Manual writing always possible.
+NFR-AVAIL-03
+Search availability
+99.9% monthly
+Multi-replica AI Search.
+NFR-AVAIL-04
+RPO (data loss tolerance) — DB2
+15 minutes
+Geo-replication.
+NFR-AVAIL-05
+RTO (recovery time) — region failover
+4 hours
+Active-passive cross-region.
+NFR-AVAIL-06
+RTO — single AZ failure
+<60 seconds
+SQL MI auto-failover group.
+NFR-AVAIL-07
+Backup retention (DB2)
+PITR 35d, LTR weekly 15 years
+21 CFR Part 11 §11.10(c).
+NFR-AVAIL-08
+Backup test cadence
+Quarterly restore drill
+Tracked in compliance log.
+8.3 Scalability
+Horizontal: API tier scales by App Service autoscale rules (CPU > 65% sustained 5m → +1 instance, max 10).
+Vertical: SQL MI scales vCore in <10 minutes with zero downtime (Business Critical tier).
+Storage: SQL MI tier supports up to 4 TB on 8 vCore; storage auto-grows.
+AI throughput: Claude API rate limits are negotiated per tier (Opus / Sonnet / Haiku); the Model Hub load-shifts between tiers under burst.
+Search: AI Search S2 supports up to 12 partitions × 12 replicas (144 search units); add replicas for QPS, partitions for index size.
+Multi-tenant capacity at GA: 25 tenants × 30 active users × 5 active projects = budget; current sizing supports 4x that.
+8.4 Security
+ID
+Requirement
+Implementation
+NFR-SEC-01
+All traffic TLS 1.3
+Front Door min TLS = 1.2 (1.3 preferred); cert via Azure Front Door managed cert.
+NFR-SEC-02
+Tenant data isolation
+SQL Server RLS on every DB2 table; SESSION_CONTEXT read-only.
+NFR-SEC-03
+PII encryption at rest
+Always Encrypted (deterministic for email, randomized for full_name, signer_name).
+NFR-SEC-04
+Database TDE
+Transparent Data Encryption with customer-managed key (BYOK).
+NFR-SEC-05
+Secrets management
+Azure Key Vault Premium (HSM); no secrets in code or config files.
+NFR-SEC-06
+Service auth
+Managed Identity (system-assigned) for all Azure-to-Azure calls; no client secrets.
+NFR-SEC-07
+API rate limiting
+100 req/min/user via APIM policy; 10 AI generations/min/user.
+NFR-SEC-08
+MFA enforcement
+Required for roles approver, admin, platform_admin.
+NFR-SEC-09
+Password policy
+Min 14 chars, 1 upper, 1 number, 1 symbol; rotated every 180d for admins.
+NFR-SEC-10
+Audit log integrity
+Append-only triggers; LogId monotonic; daily integrity hash chain stored separately.
+NFR-SEC-11
+WAF
+OWASP CRS 3.2 on Front Door; bot management; custom rules for known patterns.
+NFR-SEC-12
+Penetration testing
+Annual third-party pentest; report shared with enterprise customers under NDA.
+NFR-SEC-13
+Vulnerability scanning
+Defender for Cloud Standard; Defender for SQL.
+NFR-SEC-14
+SAST/DAST
+GitHub Advanced Security in CI; OWASP ZAP in pre-prod nightly.
+NFR-SEC-15
+Dependency scanning
+Dependabot + Snyk; SLA P1 vulns 24h, P2 7d.
+NFR-SEC-16
+Service account model
+svc_corpus_ingestion has BYPASS RLS on DB3 only; all DB2 access through tenant context.
+NFR-SEC-17
+Break-glass admin
+Platform-admin emergency access requires dual approval + 24h post-action review.
+NFR-SEC-18
+Session security
+HttpOnly + Secure + SameSite=Lax cookies; 30m idle, 8h absolute timeout.
+8.5 Compliance
+8.5.1 21 CFR Part 11 (FDA Electronic Records & Signatures)
+CFR §
+Requirement
+Implementation
+§11.10(a)
+Validation
+Computer System Validation (CSV) lifecycle: IQ, OQ, PQ documented per release; CSA-aligned.
+§11.10(b)
+Generate accurate copies
+DOCX/PDF export reproduces approved version verbatim; SHA-256 attached.
+§11.10(c)
+Protection of records
+15-year retention; geo-redundant backups; LTR policy.
+§11.10(d)
+Authorized access
+RBAC + RLS + MFA for approvers; Keycloak-managed.
+§11.10(e)
+Audit trails (secure, computer-generated, time-stamped)
+ProtocolAuditLog + PlatformAuditLog with immutability triggers; UTC timestamps.
+§11.10(g)
+Authority checks
+Every state transition validates RBAC + project membership before commit.
+§11.10(k)
+Documentation control
+Section versioning + diff + restore; full lineage via ParentVersionId.
+§11.50
+Signature manifestations
+ApproverNameSigned (encrypted), SignMeaning, ApprovedAt all captured and rendered on export.
+§11.70
+Signature/record linking
+SignatureHash = SHA-512 of (VersionId, UserId, Time, SignerName); stored on SectionApproval.
+§11.100
+General requirements
+Unique e-signatures per user; cannot reuse; re-authentication required.
+§11.200
+E-sig components
+Two-factor (password + biometric or password + SMS) for first sign of session; password thereafter.
+§11.300
+Controls for identification codes
+Keycloak credential policies; account lockout; periodic password rotation.
+8.5.2 GDPR
+Lawful basis: contract (sponsor contract) for sponsor user data; legitimate interest for corpus document metadata.
+Data subject rights: SAR fulfillment via tenant admin tools (Release 1.0); right to erasure via 30-day SLA process.
+Data residency: EU tenants pinned to West Europe Azure region for all storage AND embeddings inference. Claude inference for EU tenants is routed via Anthropic API EU endpoint (or AWS Bedrock eu-central-1) per the executed DPA.
+DPA: Anthropic-style DPA executed with each EU tenant; subprocessor list maintained.
+Privacy by design: personnel-name redaction in corpus extraction; pseudonymization of audit log user references in exports.
+Breach notification: 72-hour notification to DPO; tenant admin notified via secure channel.
+8.5.3 ICH GCP & E6(R3)
+Protocol structure aligned to ICH E6(R3) Appendix B (B.1–B.16).
+Audit retention: 15 years post-trial-completion per ICH GCP §4.9.5.
+Sponsor responsibility: ProtocolGPT is a tool; the sponsor remains responsible for protocol scientific content and regulatory submission.
+8.6 Maintainability
+Code coverage: unit tests ≥80% on .NET services, ≥75% on Angular components, ≥70% on Python agent service.
+Documentation: every API endpoint has OpenAPI 3.1 spec; every database object has MS_Description extended property.
+Database migrations: EF Core Migrations for application schema; FlywayDB for cross-DB ref data and seed scripts.
+Feature flags: Azure App Configuration with per-tenant overrides; flags removed within 2 releases of full rollout.
+Branch strategy: GitFlow with main, develop, feature/*, release/*, hotfix/*; mandatory PR review (2 approvals).
+Release cadence: 2-week sprints; production release every 4 weeks; emergency hotfix path within 24h.
+8.7 Usability
+Accessibility: WCAG 2.1 Level AA conformance; axe-core in CI to prevent regression.
+Browser support: latest 2 versions of Chrome, Edge, Firefox, Safari. IE11 not supported.
+Responsive: optimised for 1366×768 and above; tablet-friendly read-only.
+Localisation: English (US) at GA; EN-UK, French, German, Japanese in Release 1.2 (corpus content remains English).
+Onboarding: in-app guided tour for new users; admin walkthrough for tenant setup; help centre with searchable docs.
+8.8 Cost Targets (Year 1)
+Cost Category
+Monthly Estimate (USD)
+Notes
+Azure SQL MI Business Critical 8 vCore
+$3,800
+In-region zone-redundant.
+Anthropic Claude API (Opus + Sonnet + Haiku mixed via Hub)
+$8,500
+Routed by complexity; Hub caching ~30% saving.
+Azure AI Search S2 (4 partitions × 3 replicas)
+$2,800
+12 SU total.
+App Service Premium v3 (8 instances avg)
+$1,200
+Auto-scaled.
+Azure Container Apps (Agent service)
+$700
+4 replicas avg.
+Azure Data Factory
+$400
+~1,500 activity runs/mo.
+Document Intelligence
+$1,200
+~2 M pages/year.
+Storage + Backups + Bandwidth
+$600
+5 TB + GRS + egress.
+Key Vault, Service Bus, Monitor, App Insights
+$400
+Front Door + APIM Premium
+$1,200
+Total
+$22,800/mo (~$275K/yr)
+Year 1 forecast; scales with tenant count.
+9. AI Generation Layer
+This section addresses the AI generation flow in detail: the Claude Model Hub routing pattern, the nine specialised agents that perform protocol design work, retrieval strategy, guardrails, evaluation, and cost control. ProtocolGPT is built as a multi-agent system on Anthropic Claude — there is no single LLM call; every section is produced by an orchestrated pipeline of purpose-built agents.
+9.1 Claude Model Hub — Dynamic Routing
+At the heart of the AI layer is the Claude Model Hub, a router service that selects the right Claude model per task based on three signals: (a) task complexity (classification vs reasoning vs synthesis), (b) cost budget (per-tenant token quota and per-job cap), and (c) latency target (interactive vs batch). The Hub keeps the agent code model-agnostic; agents declare what they need (`task_class`, `max_input_tokens`, `latency_ms`, `quality_floor`) and the Hub picks the model.
+Tier
+Model
+Use cases
+Top — complex reasoning
+Claude Opus 4.7
+Citation grounding, critique review, final protocol assembly. Highest cost; reserved for steps where a single mistake propagates downstream.
+Mid — balanced
+Claude Sonnet 4.7
+Section drafting, retrieval planning, verbatim-numeric validation, SoA building. The default tier for ~70% of AI calls.
+Light — fast / cheap
+Claude Haiku 4.5
+Disease resolution, frequency ranking, heading classification, simple metadata enrichment. ~10x cheaper than Opus; sub-second responses.
+The Hub also handles: idempotent caching (key = SHA256 of inputs + prompt version + model version + corpus snapshot), automatic retry on rate-limit, structured-output validation, token accounting per tenant/project/agent, and circuit-breaking. The Hub itself runs as a Python 3.12 FastAPI service alongside the agents on Azure Container Apps with Managed Identity.
+Note: 
+Hub-and-spoke decision rationale: clinical protocol authoring spans tasks with very different reasoning needs. Sending every call through Opus is wasteful; sending every call through Haiku is dangerous on citation grounding. The Hub makes the right call per task and the spend follows the value.
+9.2 Agent Topology — Nine Specialised Agents
+Protocol design is decomposed into nine cooperating agents. Each agent owns one well-bounded task, exposes a typed input/output contract, and is independently testable. The orchestration is sequenced by the FastAPI Agent Service per the generation flow (see §7.5).
+Agent
+Default Model
+Responsibility
+Disease Resolver
+Haiku 4.5
+Map free-text indication to MeSH/Orphanet code; query dis.Disease and dis.DiseaseCousin; return resolved disease plus the 7-axis cousin set with axis labels and weights.
+Retrieval Agent
+Sonnet 4.7
+Plan and execute the hybrid query against Azure AI Search (BM25 + vector + semantic rerank). Diversify across distinct NCTs; return top-30 ranked chunks with provenance.
+Section Drafting Agent
+Sonnet 4.7
+Generate prose for one of the 25 canonical headings, constrained by retrieved evidence, the heading's ICH §B.x scope, and the fill bucket (auto / suggest / exemplar / skeleton).
+Citation Grounding Agent
+Opus 4.7
+Map every sentence in the draft to one or more cited corpus chunks. Flag ungrounded sentences. This is the single most important agent for medical credibility — hence Opus.
+Verbatim-Numeric Validator
+Sonnet 4.7
+Extract every number from the draft (doses, durations, percentages, thresholds) and verify each appears verbatim (with 10% tolerance for rounded values) in at least one cited chunk. Trigger regeneration on fail.
+Frequency Ranker
+Haiku 4.5
+For criteria/endpoints, compute facet counts from Azure AI Search (e.g., "most common inclusion criterion for ALS Phase 3") and normalize concept labels.
+Critique Reviewer
+Opus 4.7
+LLM-as-judge: heading-scope check, banned-phrase filter, scientific consistency check, internal contradiction detection. Issues blocking / major / minor findings.
+SoA Builder Agent
+Sonnet 4.7
+Propose a Schedule of Activities grid (visits × procedures) from precedent trials in the same phase/indication; emits the table_grid value for the SoA section.
+Protocol Assembler
+Opus 4.7
+Final pass over all 25 sections: dedupe cross-references, harmonise terminology, validate the full protocol against ICH E6(R3) Appendix B structure. Runs only when all sections are drafted.
+All nine agents run on Azure Container Apps with horizontal autoscale (2–10 replicas, 4 vCPU / 8 GB each). They share the Claude Model Hub for all LLM calls, ensuring consistent token accounting, caching, and observability.
+9.3 Model Selection Reference (Full)
+Role
+Service
+Justification & Fallback
+Agent reasoning & generation
+Anthropic Claude (via Claude Model Hub)
+Opus 4.7 / Sonnet 4.7 / Haiku 4.5 selected dynamically per task. Strong long-context handling for 100K+ token corpus prompts. Anthropic API direct + AWS Bedrock as secondary endpoint for redundancy.
+Embeddings
+Azure OpenAI text-embedding-3-large @1024-dim
+Matches the existing hkrn-aisearch-clinicaltrials-fulldata-prod index; 1024 chosen to cap vector storage. No Anthropic-native embeddings yet — kept Azure-native by decision.
+Hybrid search & reranking
+Azure AI Search S2
+BM25 + vector + semantic reranker built-in; no separate model call.
+PDF / table extraction
+Azure Document Intelligence (Layout v4)
+Native PDF + scanned PDF support; structured table extraction for corpus ingestion.
+Heading classification (corpus ingest)
+Claude Haiku 4.5
+Lightweight model for the "is this source section X of the 25 canonical headings" task in the ingestion pipeline. Cheap and fast.
+9.4 Retrieval Strategy (RAG)
+Every generation is grounded in retrieved evidence from the corpus. The pipeline is:
+Step 1 — Resolve disease: lookup dis.Disease by canonical name or synonym.
+Step 2 — Expand cousins (only if exact-match document count < 5 OR explicitly requested): query dis.DiseaseCousin ordered by Weight DESC, take top-N cousin diseases with their axis labels.
+Step 3 — Build AI Search filter: disease MeSH codes ∈ {primary + cousins}, phase = anchor phase, heading_code = target heading.
+Step 4 — Hybrid search: BM25 + vector + semantic reranker. Return top-30 chunks.
+Step 5 — Diversify: ensure ≥5 distinct source NCTs in the top-30 (penalize chunks from the same NCT after first 3).
+Step 6 — Frequency facets: for criteria/endpoints, fetch facet counts on normalized_concept / normalized_measure within the filtered set.
+Step 7 — Optional: full source JSON fetch for top-5 NCTs from corp.ProtocolDocument for richer context.
+Step 8 — Assemble grounded prompt (see §9.5).
+9.5 Prompt Architecture
+Each of the nine agents has its own versioned prompt template (PromptTemplateVersion stored on AiGenerationJob). Below is the Section Drafting Agent prompt — the central one — shown in Claude messages format. Other agents follow the same structure with task-specific system rules.
+ 
+// Claude messages API — Section Drafting Agent
+{
+  "model": "<routed by Claude Model Hub: opus-4-7 | sonnet-4-7 | haiku-4-5>",
+  "system": [
+    "You are ProtocolGPT, an AI assistant that drafts sections of clinical-trial",
+    "protocols aligned to ICH E6(R3) Appendix B. You MUST follow these rules:",
+    "",
+    "1. CITE EVERYTHING. Every sentence with a factual claim must be backed by",
+    "   >=1 citation in the form [NCT########] where NCT######## is from evidence.",
+    "",
+    "2. NEVER FABRICATE NUMBERS. All numeric values (counts, percentages, durations,",
+    "   thresholds) must appear VERBATIM in evidence. If no source supports a",
+    "   number, write \"[to be specified]\" instead.",
+    "",
+    "3. RESPECT THE HEADING. You are drafting Heading \"{heading_title}\" of a",
+    "   {protocol_phase} protocol in {indication}. Stay strictly within the",
+    "   ICH §{ich_ref} content scope.",
+    "",
+    "4. STRUCTURED OUTPUT. Return valid JSON matching the response_schema.",
+    "   Use content_block types: prose | numbered_list | bullet_list | table | mixed.",
+    "",
+    "5. UNCERTAINTY. For any claim with confidence < 0.7, add \"confidence\":\"low\"",
+    "   to that content block."
+  ],
+  "messages": [
+    { "role": "user", "content": [
+      {
+        "type": "text",
+        "text": "Anchor inputs:\n  - Drug: {drug_name}\n  - Indication: {indication} (resolved: {mesh_code})\n  - Phase: {phase}\n  - Mechanism of action: {moa}\n  - Sponsor: {sponsor}\n  - Disease cousin axes used: {axes}  [if cousin expansion]\n\nTarget heading: {heading_code} — \"{heading_title}\"\n\nEvidence (top {N} chunks):\n  --- NCT04494256, Heading 4, chunk a/c ---\n  {chunk_1_text}\n  --- NCT03764852, Heading 4, chunk a/c ---\n  {chunk_2_text}\n  ...\n\nFrequency facets:\n  inclusion_min_age: 18 (n=42), 12 (n=8), 0 (n=2)\n  exclusion_concurrent_steroid: True (n=51)\n\nReturn JSON matching:\n{\n  \"content_blocks\": [\n    { \"block_type\": \"prose\", \"text\": \"...\",\n      \"citations\": [\"NCTxxx\"], \"confidence\": \"high|low\" },\n    ...\n  ],\n  \"rationale\": \"Brief explanation of choices.\"\n}"
+      }
+    ]}
+  ],
+  "max_tokens": 8000,
+  "temperature": 0.2
+}
+Each agent's prompt is committed under version control with a PromptTemplateVersion identifier. AiGenerationJob records ModelName (from the Hub's routing decision), PromptTemplateVersion, and CorpusVersion so any generation is fully reproducible. Temperature is 0.2 for grounded agents (drafting, validator); 0.5 for the Critique Reviewer where divergent thinking helps surface issues.
+9.6 Guardrails
+Every generation passes through a guardrail pipeline before persisting. Failures trigger either a regeneration or a quarantine flag.
+Guardrail
+Rule
+Action on Fail
+Verbatim numeric check
+Every numeric token in output must appear in at least one cited chunk (within 10% tolerance for rounded values).
+Flag content block; regenerate once; if still failing, mark block confidence=low and surface for review.
+Grounded sentence ratio
+≥95% of sentences must have ≥1 citation.
+Regenerate up to 2 times; if still failing, fail the job.
+Banned-phrase filter
+Phrases like "studies have shown" or "it is well known" without a citation are blocked.
+Auto-rewrite if possible; otherwise regenerate.
+Heading-scope check
+Output content must not include text targeted at other Headings (e.g., statistics in §4 Population).
+LLM-as-judge classifier; regenerate if scope-violating.
+Toxicity / PHI filter
+Azure AI Content Safety: profanity, hate, PHI patterns (SSN, MRN).
+Block; fail job; alert.
+JSON schema validation
+Output must parse against the expected JSON schema.
+Regenerate up to 3 times with explicit schema error message.
+Token budget
+Single section generation must stay under 32K input + 8K output tokens.
+Truncate evidence chunks by score; fail if cannot fit.
+Confidence threshold
+AiGenerationResult.ConfidenceOverall < 0.7 → flag for mandatory human review.
+Persist with warning banner; do NOT auto-promote to ActiveVersionId.
+9.7 Reproducibility & Caching
+Every generation job records: ModelName, ModelVersion, PromptTemplateVersion, CorpusVersion (snapshot pointer), retrieved chunk IDs.
+A cache key = SHA256(anchor_inputs + heading_code + corpus_version + prompt_version + model_version). Identical re-requests return the cached result for 24h.
+Cache is bypassed when the user explicitly clicks "Regenerate with variations" — this sets temperature to 0.7 instead of the default 0.2.
+9.8 Evaluation Harness
+A continuous evaluation framework runs in pre-production and on a 1% production sample to detect regression.
+Golden set: 200 hand-curated (input, expected output) pairs across 5 therapeutic areas × 4 phases.
+Metrics tracked per release: citation precision, citation recall, hallucinated-numeric rate, expert agreement (Likert 1–5) on 50-sample weekly review by medical writers.
+Regression gate: a release is blocked if any of (citation precision drop > 3%, hallucinated rate > 0.5%, expert agreement drop > 0.3) compared to the previous release.
+Red-team prompts: a curated set of adversarial inputs (rare diseases with no precedent, contradictory evidence, conflicting phases) run before every release.
+9.9 Cost Control
+Control
+Mechanism
+Effect
+Rate-limit contract
+Negotiated allocation per Claude tier; embeddings on Azure OpenAI PTU (20 PTU)
+Predictable monthly cost; no surprise bills.
+Per-tenant token quota
+MaxAiTokensPerMonth on subscription plan; tracked daily
+Prevent runaway usage by a single tenant.
+Result caching
+24h cache on (inputs, corpus version, prompt version, model version)
+~30–40% token saving for repeat requests.
+Evidence pruning
+Only top-30 chunks; truncate at 32K token budget
+Bounds per-request cost at ~$0.15.
+Tiered model use via Hub
+Haiku 4.5 for classification & lookup; Sonnet 4.7 for drafting; Opus 4.7 only for grounding, critique, assembly
+Reduces total spend ~60% vs all-Opus baseline.
+Off-hours batch generation
+Schedule "generate all sections" runs to off-peak hours when the Hub has rate-limit headroom
+Smooths capacity demand.
+10. Corpus JSON Contract (25-Heading Schema)
+Every source protocol is extracted into one JSON document of this shape. This is stored in corp.ProtocolDocument.DocumentJson and is the Data Engineering → AI/ML handoff contract.
+10.1 The 25 Canonical Headings
+#
+Title
+ICH E6(R3)
+Default Fill Bucket
+1
+Title Page
+—
+User Mandatory
+2
+Amendment History
+—
+User Mandatory
+3
+Sponsor Approval
+—
+User Mandatory
+4
+Investigator's Agreement
+—
+User Mandatory
+5
+Emergency Contacts
+—
+User Mandatory
+6
+Abbreviations
+—
+Agent Auto (run last)
+7
+Synopsis
+B.1
+Agent Auto (run last)
+8
+Schedule of Activities
+B.8.1
+Agent Suggest (structural merge)
+9
+1. Introduction
+B.2
+Agent Suggest
+10
+2. Objectives and Endpoints
+B.3
+Agent Suggest
+11
+3. Trial Design
+B.4
+Agent Suggest
+12
+4. Trial Population
+B.5
+Agent Suggest
+13
+5. Enrollment and Randomization
+B.5.3–B.5.6
+Agent Suggest
+14
+6. Study Intervention
+B.6
+Skeleton only (drug-specific)
+15
+7. Concomitant Therapy & Prior Tx
+B.6.6
+Agent Suggest
+16
+8. Study Assessments & Procedures
+B.8
+Agent Suggest
+17
+9. Safety: AE/SAE Definitions & Reporting
+B.10.3
+Exemplar pick (ICH boilerplate)
+18
+10. Statistical Methods
+B.9
+Agent Suggest
+19
+11. Ethics, Informed Consent, Data Protection
+B.10.1–B.10.5
+Exemplar pick
+20
+12. Data Handling and Records
+B.10.4
+Exemplar pick
+21
+13. Quality Control and Monitoring
+B.11–B.12
+Exemplar pick
+22
+14. Administrative
+B.13–B.15
+User + Exemplar
+23
+15. References
+B.16
+Agent Auto
+24
+Appendices
+—
+Reference only
+25
+Amendment Change Log
+—
+Reference only
+10.2 JSON Shape Example
+{
+  "id": "uuid-v4-matching-protocoldocument-documentid",
+  "NCT_Number": "NCT04494256",
+  "Sponsor_Protocol_Number": "275AS101",
+  "Conditions": "Amyotrophic Lateral Sclerosis | ALS with ATXN2 polyCAG expansion",
+  "Phases": "PHASE1 | PHASE2",
+  "Therapeutic_Area": "Neurology",
+  "Drug_Class": "Antisense oligonucleotide",
+  "Protocol_Version": "5.0",
+  "Protocol_Date": "2023-09-07",
+  "Extraction_Confidence": 0.93,
+  "Source_Url": "https://clinicaltrials.gov/...",
+  "Source_Sha256": "abc123...",
+  "Headings": [
+    {
+      "Title": "1. Introduction",
+      "Content": [
+        "## 1.1 Disease Background\nALS is a rare neurodegenerative disease ...",
+        "## 1.2 Investigational Product Background\nBIIB105 is a novel ASO ..."
+      ]
+    },
+    {
+      "Title": "4. Trial Population",
+      "Content": [
+        "## 4.1 Inclusion Criteria\n1. ...\n2. ...",
+        "## 4.2 Exclusion Criteria\n1. ...\n2. ..."
+      ]
+    }
+  ]
+}
+10.3 Conventions
+Subsections each become one string beginning with "## X.Y Title"; queries split on "\n##".
+Tables are pipe-delimited (header row, then data rows, footnotes after "---").
+Lists are line-delimited ("1. …" numbered, "- …" bulleted).
+Missing headings use Content:[""] — never drop a heading; the fixed 25-shape is the contract.
+Personnel names are replaced with placeholders (Mr. Brown / Mrs. Green / Dr. X) at extraction time.
+id field MUST equal corp.ProtocolDocument.DocumentId for traceability.
+11. Development Roadmap — EPIC / Feature / User Story
+This section decomposes the BRD into a hierarchical, sprint-ready backlog. The hierarchy is EPIC → FEATURE → USER STORY. EPICs are aligned 1:1 to functional requirement domains (FR-IDENT through FR-ADMIN) plus two cross-cutting EPICs for observability and AI evaluation. Each USER STORY is sized in story points (Fibonacci 1/2/3/5/8/13), carries explicit acceptance criteria, and is mapped to at least one functional requirement ID for traceability.
+Estimation basis. Story points are calibrated to a single Scrum team velocity of ~30 points per 2-week sprint. The total backlog (≈412 points) is sized for delivery across 4 squads over 14 sprints (~7 months) for v1.0 GA, followed by a hardening sprint and a regulatory-readiness sprint.
+11.1 Roadmap summary
+Twelve EPICs are sequenced across three releases: Foundation (R1, sprints 1–4), Authoring Core (R2, sprints 5–10), and AI & Compliance (R3, sprints 11–14). R1 delivers an internal usable thin slice; R2 delivers a beta-ready product for design-partner sponsors; R3 delivers the GA product with 21 CFR Part 11 compliance and the AI generation layer fully wired in.
+EPIC
+Title
+FR Domain
+Release
+Squad
+Points
+EPIC-01
+Identity & Tenant Foundation
+FR-IDENT
+R1 — Foundation
+Platform
+34
+EPIC-02
+Template & Dynamic Form Builder
+FR-TPL
+R1 — Foundation
+Authoring
+42
+EPIC-03
+Project Authoring Workspace
+FR-PROJ, FR-EDIT
+R2 — Authoring Core
+Authoring
+55
+EPIC-04
+AI Generation & Citation Engine
+FR-AI
+R3 — AI & Compliance
+AI/ML
+63
+EPIC-05
+Collaboration, Approval & e-Signature
+FR-COLLAB
+R2 — Authoring Core
+Authoring
+37
+EPIC-06
+Corpus Ingestion Pipeline
+FR-CORPUS
+R1 — Foundation
+Data Eng
+44
+EPIC-07
+Search & Discovery
+FR-SEARCH
+R2 — Authoring Core
+AI/ML
+28
+EPIC-08
+Schedule of Activities Builder
+FR-SOA
+R3 — AI & Compliance
+Authoring
+24
+EPIC-09
+Audit, Compliance & Export
+FR-AUDIT
+R3 — AI & Compliance
+Platform
+29
+EPIC-10
+Notifications & Alerts
+FR-NOTIF
+R2 — Authoring Core
+Platform
+13
+EPIC-11
+Platform Administration
+FR-ADMIN
+R2 — Authoring Core
+Platform
+21
+EPIC-12
+Observability & SRE
+NFR cross-cutting
+R1 → R3
+Platform
+22
+TOTAL
+12 EPICs / 78 Features / ~210 Stories
+—
+—
+—
+412
+11.1.1 Release timeline
+R1 Foundation (Sprints 1–4, 8 weeks): EPIC-01, EPIC-02, EPIC-06, EPIC-12 (initial). Exit criteria: internal users can log in, define a template, ingest 100 corpus protocols, and view in AI Search.
+R2 Authoring Core (Sprints 5–10, 12 weeks): EPIC-03, EPIC-05, EPIC-07, EPIC-10, EPIC-11. Exit criteria: design-partner sponsors can author a complete protocol manually, with collaboration, locking, and basic search.
+R3 AI & Compliance (Sprints 11–14, 8 weeks): EPIC-04, EPIC-08, EPIC-09, EPIC-12 (complete). Exit criteria: AI generation with citations, SoA editor, full 21 CFR Part 11 compliance, DOCX/PDF export, GA-ready.
+11.2 EPIC-01: Identity & Tenant Foundation
+Goal. Establish multi-tenant identity, authentication, authorisation, and tenant-scoped data isolation for the entire Kari platform — not just ProtocolGPT. Every downstream EPIC depends on a working tenant context and Keycloak-issued JWT.
+Business value. Without secure tenant isolation, no sponsor will sign a contract. This EPIC is the gate to design-partner pilot.
+Functional requirements covered. FR-IDENT-01 through FR-IDENT-09.
+Acceptance at EPIC level. (1) A user from Tenant A cannot read any row scoped to Tenant B even with a forged tenant_id header. (2) Login round-trip from Angular through Keycloak to first API call returns in p95 ≤ 1.5s. (3) Penetration test by external firm passes with zero critical findings on identity layer.
+11.2.1 Features and stories
+ID
+Feature / Story
+Acceptance Criteria (Given / When / Then)
+FR
+SP
+F-01.1
+Keycloak per-tenant realm provisioning
+US-01.1.1
+As a Tenant Admin I want a Keycloak realm auto-created when my tenant is provisioned so that my users have an isolated identity store.
+GIVEN a new tenant onboarding record / WHEN Tenant Admin clicks "Provision" / THEN a new Keycloak realm is created within 60s with the configured client, issuer URL is stored in KeycloakRealm table, and admin receives setup-complete email.
+FR-IDENT-01
+5
+US-01.1.2
+As a Tenant Admin I want to configure my realm’s IdP federation (Azure AD, Okta, Google) so my users use corporate SSO.
+GIVEN realm provisioned / WHEN admin uploads SAML/OIDC metadata / THEN federation is active within 5 min, test login succeeds, audit row written.
+FR-IDENT-02
+8
+F-01.2
+JWT validation and tenant context resolution
+US-01.2.1
+As any authenticated user I want my JWT validated on every API call so that unauthenticated requests are rejected.
+GIVEN a request to any non-public endpoint / WHEN Authorization header is missing/invalid/expired / THEN API returns 401 with WWW-Authenticate header; valid token populates HttpContext.User.
+FR-IDENT-03
+3
+US-01.2.2
+As a backend developer I want SESSION_CONTEXT(N'TenantId') automatically set on the SQL connection so that RLS policies fire transparently.
+GIVEN authenticated request / WHEN any DbContext is opened / THEN session context is set before first query; verified by SELECT SESSION_CONTEXT(N'TenantId') returning the JWT’s tenant claim.
+FR-IDENT-04
+5
+US-01.2.3
+As a security engineer I want service accounts (ADF, AI agent) to use a dedicated read_only=0 RLS bypass identity so their cross-tenant pipelines work without leaking tenant data into wrong contexts.
+GIVEN service account credential / WHEN service connects / THEN it impersonates app principal with explicit SET SESSION_CONTEXT per work-unit; bypass role grants are audited.
+FR-IDENT-05
+5
+F-01.3
+User-tenant-role management (RBAC)
+US-01.3.1
+As a Tenant Admin I want to invite users via email and assign one of four roles so that I control access without provisioning Keycloak myself.
+GIVEN admin invites email+role / WHEN invitee accepts via email link / THEN AppUser, UserTenantRole rows exist, Keycloak account created, user lands on home page with role-appropriate menu.
+FR-IDENT-06
+5
+US-01.3.2
+As a Tenant Admin I want to deactivate a user so they immediately lose access while their audit history is preserved.
+GIVEN active user / WHEN admin clicks Deactivate / THEN within 60s active sessions are revoked, login attempts fail, all rows authored by user remain queryable.
+FR-IDENT-07
+3
+F-01.4
+Subscription & licence enforcement
+US-01.4.1
+As a Tenant Admin I want my plan’s max_users / max_projects enforced so I cannot exceed contracted limits without an upsell prompt.
+GIVEN plan limit reached / WHEN admin attempts to add another user/project / THEN UI shows upsell modal, API returns 402 with link to billing portal.
+FR-IDENT-08
+3
+US-01.4.2
+As an Anthropic-side ops engineer I want subscription status transitions (active→expired) to disable login the next morning so we enforce commercial terms.
+GIVEN subscription valid_to passes / WHEN nightly job runs / THEN status=expired, tenant users get read-only banner; data is retained for 90 days then archived per retention policy.
+FR-IDENT-09
+5
+11.3 EPIC-02: Template & Dynamic Form Builder
+Goal. Deliver the metadata-driven form-builder that lets business users (not developers) define, clone, and customise protocol templates without code change or schema migration.
+Business value. Each new regulatory template (ICH M11 revisions, region-specific variants) must be deliverable in days, not a release cycle. This EPIC removes the engineering bottleneck for template evolution.
+Functional requirements covered. FR-TPL-01 through FR-TPL-10.
+Acceptance at EPIC level. (1) Tenant Admin can clone an ICH M11 standard template, add 3 new controls (a date range, a dropdown, a table grid), publish it, and have the new controls appear on the next project create — with zero deployment. (2) Standard templates (NIH-FDA, ICH M11, ICH 15-section) are seeded and read-only to tenants.
+11.3.1 Features and stories
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-02.1
+Standard template seeding
+US-02.1.1
+As a platform admin I want NIH-FDA 14-section, ICH M11, and ICH 15-section templates seeded on database init so every tenant has a baseline.
+GIVEN fresh tenant / WHEN tenant lands on Templates page / THEN three is_standard=true templates visible, read-only, with full section/control definitions.
+FR-TPL-01
+8
+US-02.1.2
+As a platform admin I want template versioning so seeding a new ICH M11 revision does not break tenants on the prior version.
+GIVEN ICH M11 v1 in use / WHEN v2 seeded / THEN v2 appears as separate template; existing projects continue on v1; admins can opt-in to v2 for new projects.
+FR-TPL-02
+5
+F-02.2
+Tenant clone & customisation
+US-02.2.1
+As a Tenant Admin I want to clone a standard template into an editable tenant copy so I can add tenant-specific sections.
+GIVEN standard template / WHEN admin clicks Clone / THEN new template with cloned_from_template_id, tenant_id=me, status=draft is created within 5s with all sections/controls deep-copied.
+FR-TPL-03
+5
+US-02.2.2
+As a Tenant Admin I want to add, reorder, or soft-delete sections in my cloned template via drag-and-drop UI.
+GIVEN editable template / WHEN admin saves changes / THEN TemplateSection rows updated with new DisplayOrder, IsActive flags; in-flight projects unaffected.
+FR-TPL-04
+8
+US-02.2.3
+As a Tenant Admin I want to publish my draft template so users can select it on project create.
+GIVEN template in draft / WHEN admin clicks Publish / THEN status=published, audit row written, template appears in project-create dropdown within 30s.
+FR-TPL-05
+3
+F-02.3
+Control type catalog & form-builder UI
+US-02.3.1
+As a Tenant Admin I want a palette of 17 control types (textbox, date, dropdown_single, dropdown_multi, table_grid, file_upload, repeater, etc.) so I can build any form I need.
+GIVEN form builder open / WHEN admin drags a control onto a section / THEN TemplateControl row created with chosen ControlTypeId, default config_json populated from ControlType.config_schema.
+FR-TPL-06
+8
+US-02.3.2
+As a Tenant Admin I want to configure validation per control (min, max, regex, required) without writing code.
+GIVEN selected control / WHEN admin sets validation in UI / THEN validation_json updated; on next form render the rules fire client-side and server-side.
+FR-TPL-07
+5
+US-02.3.3
+As a Tenant Admin I want to define options for dropdown / radio / checkbox controls with display_order so users see them sorted.
+GIVEN option-based control / WHEN admin adds options / THEN ControlOption rows created; render query returns them ordered by DisplayOrder.
+FR-TPL-08
+3
+F-02.4
+Per-project control addition
+US-02.4.1
+As a Medical Writer I want to add a one-off field to a single project section without modifying the template so I can capture project-specific data.
+GIVEN project section open / WHEN writer adds a control with scope=Project / THEN TemplateControl row inserted with ProjectId=me; only this project renders it; template remains unchanged.
+FR-TPL-09
+5
+F-02.5
+Template export / import
+US-02.5.1
+As a Tenant Admin I want to export my custom template as JSON and re-import to another environment.
+GIVEN published template / WHEN admin clicks Export / THEN JSON file with template + sections + controls + options downloads; reimport in target env recreates schema identically.
+FR-TPL-10
+5
+11.4 EPIC-03: Project Authoring Workspace
+Goal. Deliver the day-to-day authoring surface: the Project create wizard, the section-by-section editor, save-with-versioning, soft-delete, restore, and the project dashboard.
+Business value. This is where Medical Writers and Regulatory Affairs Directors spend 80% of their working time. Friction here is the single biggest determinant of adoption.
+Functional requirements covered. FR-PROJ-01..09, FR-EDIT-01..10.
+Acceptance at EPIC level. (1) A Medical Writer can create a project, fill 25 sections with mixed control types, save 50+ times, restore any prior version, and export — without a single 500 error in a 2-day soak test. (2) p95 form-render latency ≤ 1.2s, p95 save latency ≤ 800ms.
+11.4.1 Features and stories
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-03.1
+Project create wizard
+US-03.1.1
+As a Medical Writer I want a 4-step wizard (Template → Anchor Inputs → Members → Confirm) so project creation is guided and error-resistant.
+GIVEN wizard open / WHEN writer completes 4 steps / THEN Project, ProjectConfiguration, ProjectMember, and 25 ProjectSection rows created in a single transaction within 3s; writer lands on the project dashboard.
+FR-PROJ-01
+8
+US-03.1.2
+As a Medical Writer I want anchor inputs (drug name, indication, development phase) validated against the disease graph so I cannot proceed with an unrecognised indication.
+GIVEN indication field / WHEN writer types / THEN typeahead from Disease table; submit blocked if no match; "Add new disease" workflow requires Tenant Admin approval.
+FR-PROJ-02
+5
+F-03.2
+Project dashboard
+US-03.2.1
+As a Medical Writer I want a section-status board showing each of 25 sections coloured by status so I can see at a glance what is in progress.
+GIVEN open project / WHEN writer lands on dashboard / THEN 25 tiles render with status colour, last-modified timestamp, % complete, in p95 ≤ 1s.
+FR-PROJ-03
+5
+US-03.2.2
+As a Sponsor PI I want a read-only dashboard view so I can monitor progress without editing risk.
+GIVEN role=Viewer / WHEN PI opens dashboard / THEN all sections read-only, no Edit buttons, but read counts logged in audit.
+FR-PROJ-04
+3
+F-03.3
+Dynamic section render & save
+US-03.3.1
+As a Medical Writer I want a section to render with all controls (template-wide + project-specific) auto-populated from the latest SectionFieldValue rows.
+GIVEN open section / WHEN page loads / THEN render query (per §5.3 algorithm) returns controls + values in p95 ≤ 1.2s; control_type drives input widget; values prefilled.
+FR-EDIT-01
+8
+US-03.3.2
+As a Medical Writer I want every Save to write to SectionFieldValue and insert one SectionVersion row so I have full version history.
+GIVEN edits in progress / WHEN writer clicks Save / THEN field values upserted, new SectionVersion row inserted with snapshot_json of ALL controls in the section, version_number trigger-incremented, audit row written; total p95 ≤ 800ms.
+FR-EDIT-02
+8
+US-03.3.3
+As a Medical Writer I want Auto-save every 30s while idle so I do not lose work to browser crashes.
+GIVEN unsaved changes / WHEN 30s elapse with no further edits / THEN auto-save fires; SectionVersion row written with source=auto_save; UI shows discreet "Saved at HH:MM" indicator.
+FR-EDIT-03
+5
+F-03.4
+Version history & diff viewer
+US-03.4.1
+As a Medical Writer I want to view the full version history of any section with author, timestamp, change summary, and source.
+GIVEN open section / WHEN writer clicks History / THEN paginated list of SectionVersion rows with author full_name, version_label, source (manual/ai/auto/restored), change_summary; click row to view detail.
+FR-EDIT-04
+5
+US-03.4.2
+As a Medical Writer I want word-level diff between any two versions of a section so I can review changes precisely.
+GIVEN two versions selected / WHEN writer clicks Compare / THEN side-by-side diff with insertions in green, deletions in red, modifications in amber, line-anchored; renders in p95 ≤ 1.5s for sections ≤ 50KB.
+FR-EDIT-05
+8
+US-03.4.3
+As a Medical Writer I want to restore any prior version so I can recover from errors.
+GIVEN version in history / WHEN writer clicks Restore / THEN a new SectionVersion row inserted with source=restored, parent_version_id pointing at restored version; active_version_id updated; current values overwritten.
+FR-EDIT-06
+5
+F-03.5
+Section status transitions
+US-03.5.1
+As a Medical Writer I want to transition my section from draft → in_progress → in_review when I am ready for review.
+GIVEN section status / WHEN writer clicks Submit-for-Review / THEN SectionStatusHistory row inserted, status updated, watchers notified per FR-NOTIF rules.
+FR-EDIT-07
+3
+F-03.6
+Project soft-delete & archival
+US-03.6.1
+As a Tenant Admin I want to soft-delete a project so it is hidden from default views but recoverable for 90 days.
+GIVEN project / WHEN admin clicks Archive / THEN IsActive=false, project disappears from active project list, accessible via Archived tab; audit row written.
+FR-EDIT-08
+3
+US-03.6.2
+As a Tenant Admin I want to permanently delete archived projects after 90 days to comply with retention preferences.
+GIVEN archived project older than 90d / WHEN nightly job runs / THEN soft-deleted rows kept; hard delete only after explicit admin confirmation; export-before-delete option offered.
+FR-EDIT-09
+5
+F-03.7
+Section field validation
+US-03.7.1
+As a Medical Writer I want client-side AND server-side validation on every control so I cannot submit invalid data even via the API.
+GIVEN validation_json defined / WHEN writer types invalid value / THEN client shows inline error in real time; API rejects with 400 + field-level error list.
+FR-EDIT-10
+5
+11.5 EPIC-04: AI Generation & Citation Engine
+Goal. Deliver the differentiating capability of ProtocolGPT: an AI agent that drafts protocol sections grounded in the curated corpus, with verifiable citations for every claim, and explicit guardrails against hallucination.
+Business value. Without trustworthy AI generation, ProtocolGPT is just a form-builder. With it, ProtocolGPT competes with FDA-internal tools like Elsa 4.0 on citation grounding and section validation.
+Functional requirements covered. FR-AI-01 through FR-AI-12.
+Acceptance at EPIC level. (1) Generated sections cite at least 3 corpus documents with extracted_quote ≤ 200 chars per citation. (2) Hallucination rate on the 200-protocol golden set ≤ 2% as judged by SME reviewers. (3) p95 generation latency ≤ 25s for a single section. (4) Every generation creates an AiGenerationJob row + AiGenerationResult row + SourceCitation rows in the same DB transaction.
+11.5.1 Features and stories
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-04.1
+Generation job lifecycle
+US-04.1.1
+As a Medical Writer I want to click "Generate" on a section and receive a drafted output within 30s.
+GIVEN configured project / WHEN writer clicks Generate / THEN AiGenerationJob row inserted with status=queued, returned 202+jobId; job picked up within 5s; section_version inserted on completion with source=ai_generated; UI polls and renders within p95 ≤ 25s.
+FR-AI-01
+8
+US-04.1.2
+As a Medical Writer I want to cancel an in-flight generation so I am not blocked.
+GIVEN running job / WHEN writer clicks Cancel / THEN job status=cancelled, partial output discarded, no SectionVersion written, audit row recorded.
+FR-AI-02
+3
+F-04.2
+Retrieval & cousin-graph expansion
+US-04.2.1
+As an AI agent I want to expand the project indication via DiseaseCousin so rare-disease projects retrieve analogous-trial evidence.
+GIVEN indication with ≤5 exact-match corpus protocols / WHEN agent runs retrieval / THEN cousin graph expanded across 7 axes within configured weight threshold; final candidate set ≥30 documents (where corpus allows); expansion path logged in AiGenerationJob.retrieval_trace.
+FR-AI-03
+8
+US-04.2.2
+As an AI agent I want hybrid (BM25 + vector + semantic-rerank) search over filtered candidates so retrieval precision is maximised.
+GIVEN query + filters / WHEN agent calls Azure AI Search / THEN top-K (K=20) chunks returned with rerank score ≥ 1.5; chunks below threshold pruned; query parameters recorded.
+FR-AI-04
+5
+F-04.3
+Prompt orchestration & model abstraction
+US-04.3.1
+As an AI/ML engineer I want a prompt template per heading bucket (auto-fill / suggest / exemplar-pick / skeleton) so each heading uses its optimal pattern.
+GIVEN heading_definition.fill_bucket / WHEN agent prepares prompt / THEN bucket-specific template loaded from PromptTemplate table; variables substituted from project_configuration + retrieved chunks; total prompt token count ≤ model context limit.
+FR-AI-05
+8
+US-04.3.2
+As an AI/ML engineer I want the Claude Model Hub to route each agent call to the right tier (Opus 4.7 / Sonnet 4.7 / Haiku 4.5) and to AWS Bedrock as secondary endpoint so we are not single-endpoint-dependent.
+GIVEN primary endpoint 5xx for 3 consecutive calls per tier / WHEN circuit breaker opens / THEN traffic routes to Bedrock equivalent within 30s; alert raised; circuit closes after 5 min success on canary call.
+FR-AI-06
+8
+F-04.4
+Citation grounding (anti-hallucination)
+US-04.4.1
+As a Medical Writer I want every factual claim in generated content backed by at least one corpus citation so I can verify provenance.
+GIVEN generated paragraph / WHEN post-generation citation-extraction runs / THEN every sentence containing a numeric value, an endpoint name, an eligibility criterion, or a regulatory reference is mapped to a SourceCitation row; uncited factual sentences trigger Critique row of type=missing_citation.
+FR-AI-07
+13
+US-04.4.2
+As a Medical Writer I want to hover any cited statement and see the source quote + NCT number + click-through to the corpus protocol view.
+GIVEN rendered generated section / WHEN writer hovers a citation marker / THEN tooltip shows extracted_quote (≤200 chars), nct_number, reference_label; click opens corpus protocol view in side panel.
+FR-AI-08
+5
+US-04.4.3
+As an AI/ML engineer I want a verbatim-extraction validator that rejects generated content whose key entities (drug, dose, endpoint values) cannot be matched back to a citation, blocking hallucinated numbers.
+GIVEN draft generated output / WHEN validator runs / THEN entities extracted (drugs, doses, endpoint names, numeric thresholds); each must be present verbatim in at least one cited chunk; failures block job completion and surface to reviewer queue.
+FR-AI-09
+13
+F-04.5
+Cost & reproducibility
+US-04.5.1
+As a Tenant Admin I want per-tenant monthly token spend visible in admin console so I can budget.
+GIVEN AI usage / WHEN admin opens Usage page / THEN charts show tokens-in, tokens-out, calls, $ estimated, per project and per user, refreshed every 5 min.
+FR-AI-10
+5
+US-04.5.2
+As an AI/ML engineer I want generation seeds + model_version + prompt_hash recorded so a generation can be replayed and audited.
+GIVEN any AiGenerationResult / WHEN engineer clicks Reproduce / THEN replay creates new job with same seed/model/prompt; output equality within configured tolerance; difference logged for regression analysis.
+FR-AI-11
+5
+F-04.6
+Evaluation harness
+US-04.6.1
+As an AI/ML engineer I want a 200-protocol golden set with SME-graded outputs so I can run nightly regression evaluation.
+GIVEN nightly schedule / WHEN harness runs / THEN BLEU/ROUGE + citation-precision + hallucination-rate scores computed; results stored; alert if hallucination rate >2% or citation precision drops >5% from baseline.
+FR-AI-12
+8
+11.6 EPIC-05: Collaboration, Approval & e-Signature
+Goal. Enable concurrent multi-user authoring of a single protocol (across different sections), reviewer critique cycles, and 21 CFR Part 11–compliant e-signature for finalised sections.
+Business value. Real-world protocols involve 7–12 reviewers across regulatory, medical, clinical operations, statistics, and pharmacovigilance. Without robust collaboration, the tool is unusable for serious projects.
+Functional requirements covered. FR-COLLAB-01 through FR-COLLAB-09.
+Acceptance at EPIC level. (1) Two users editing different sections of the same project never block each other. (2) Two users attempting to edit the same section see clear "Locked by X" message; the second can take over after configured timeout or explicit takeover-with-reason. (3) E-signature meets 21 CFR Part 11 §11.50/11.70/11.100 (unique identity, immutable, dual-factor, signed manifestation).
+11.6.1 Features and stories
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-05.1
+Section locking
+US-05.1.1
+As a Medical Writer I want to acquire a lock on a section when I click Edit so no one else can save concurrently.
+GIVEN unlocked section / WHEN writer clicks Edit / THEN SectionLock row inserted, lock_token generated, expires_at=now+30min; conflicting attempt receives 409 with current holder name.
+FR-COLLAB-01
+5
+US-05.1.2
+As a Medical Writer I want my lock heartbeat-renewed every 5 min while I edit so it does not expire under me.
+GIVEN active edit session / WHEN heartbeat ping fires / THEN expires_at extended to now+30min; if ping fails 3x consecutively, UI shows "Connection lost, please save" banner.
+FR-COLLAB-02
+3
+US-05.1.3
+As a Tenant Admin I want to force-release a stale lock after 60 min idle so abandoned sessions don’t block the team.
+GIVEN lock idle >60min / WHEN admin clicks Release-lock / THEN lock IsActive=false, released_at=now, reason captured, audit row written, original holder notified by email.
+FR-COLLAB-03
+3
+F-05.2
+Critique cycle
+US-05.2.1
+As a Reviewer I want to add a critique (issue / suggestion / question) to any section version so my feedback is captured.
+GIVEN section in_review status / WHEN reviewer submits critique / THEN Critique row inserted with section_version_id, content, type; author notified per FR-NOTIF; UI shows pending count badge.
+FR-COLLAB-04
+5
+US-05.2.2
+As a Medical Writer I want to resolve a critique with a note + reference to a new section_version so I close feedback loops cleanly.
+GIVEN open critique / WHEN writer clicks Resolve / THEN CritiqueResolution row inserted, critique.is_resolved=true, reviewer notified.
+FR-COLLAB-05
+3
+US-05.2.3
+As a Sponsor PI I want a critique dashboard showing all open critiques across all sections so I can drive completion.
+GIVEN PI role / WHEN PI opens Critiques page / THEN open/resolved counts per section, per reviewer, with overdue flags; export to CSV.
+FR-COLLAB-06
+5
+F-05.3
+21 CFR Part 11 e-signature
+US-05.3.1
+As an Approver I want to approve a section_version with my e-signature (re-auth + signed manifestation), creating an immutable approval record.
+GIVEN section in_review / WHEN approver clicks Approve / THEN re-auth modal (password + 2FA) appears; on success, SectionApproval row inserted with HSM-signed digest, approver_name_signed, approved_at, ip_address; trigger blocks future UPDATE on identity columns.
+FR-COLLAB-07
+13
+US-05.3.2
+As an Approver I want to revoke my approval with a documented reason if I discover an error post-signature, preserving the original record.
+GIVEN approval exists / WHEN approver clicks Revoke / THEN is_revoked=true, revoked_at=now, revoke_reason stored; original signature data immutable; audit chain preserved.
+FR-COLLAB-08
+5
+US-05.3.3
+As a system I want to auto-revoke approval when a new SectionVersion is inserted post-approval so we never have stale signed versions.
+GIVEN approved section_version / WHEN new SectionVersion inserted on same project_section / THEN trigger sets prior approval.is_revoked=true with auto-reason "Superseded by version N"; notify approver.
+FR-COLLAB-09
+5
+11.7 EPIC-06: Corpus Ingestion Pipeline
+Goal. Stand up the Azure Data Factory pipeline that ingests, extracts, classifies, validates, and loads source protocols from CT.gov, EU-CTR, DailyMed, and user uploads into the corpus database and the AI Search index.
+Business value. The corpus is the moat. Coverage breadth, extraction quality, and update freshness directly determine AI generation quality.
+Functional requirements covered. FR-CORPUS-01 through FR-CORPUS-09.
+Acceptance at EPIC level. (1) Nightly delta ingest of CT.gov new/updated trials runs in ≤4 hours. (2) Extraction confidence ≥0.85 average across 25 headings on a 100-protocol blind validation set. (3) Failed extractions visible in admin console with replay button.
+11.7.1 Features and stories
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-06.1
+Source ingestion (F1)
+US-06.1.1
+As a data engineer I want to pull new/updated CT.gov trials nightly via AACT into landing storage.
+GIVEN scheduled ADF pipeline / WHEN nightly trigger fires at 02:00 UTC / THEN delta from AACT v2 API persisted to ADLS with provenance (url, sha256, fetched_at); CorpusIngestRun row inserted; success metric ≥99% of expected deltas captured.
+FR-CORPUS-01
+8
+US-06.1.2
+As a data engineer I want to ingest EU-CTR XML dumps weekly so we cover EU trials.
+GIVEN weekly schedule / WHEN trigger fires / THEN EU-CTR dump downloaded, validated against schema, landed; failures isolated to specific record without aborting the run.
+FR-CORPUS-02
+5
+US-06.1.3
+As a Tenant Admin I want to upload PDF protocols manually so my private corpus is searchable alongside public corpus.
+GIVEN authenticated upload / WHEN admin uploads PDF / THEN ADF pipeline triggered, parse_status=processing, status visible in admin UI; on completion, corpus document available only to uploading tenant via tenant-scoped filter on AI Search.
+FR-CORPUS-03
+5
+F-06.2
+Extraction & classification (F2/F3)
+US-06.2.1
+As a data engineer I want Azure Document Intelligence to convert PDF → structured JSON with text + tables.
+GIVEN raw PDF / WHEN Doc Intel runs / THEN structured output with page-numbered blocks; OCR quality threshold ≥0.85 average per page; sub-threshold pages flagged for manual review.
+FR-CORPUS-04
+8
+US-06.2.2
+As an AI/ML engineer I want source sections classified to the 25 canonical headings using a rules + LLM hybrid so coverage is consistent.
+GIVEN extracted blocks / WHEN classifier runs / THEN each block tagged with heading_code + confidence; ambiguous cases flagged; cross-validation against 100 hand-labelled protocols: precision ≥0.92, recall ≥0.88.
+FR-CORPUS-05
+13
+F-06.3
+Validation & redaction (F5)
+US-06.3.1
+As a compliance officer I want personnel names redacted at extraction time so we do not store unnecessary PII.
+GIVEN extracted text / WHEN redactor runs / THEN personnel names (PI, sub-I, coordinator) replaced with placeholders (Mr. Brown / Dr. X); recall ≥0.95 on benchmark set; rate of false positives ≤2%.
+FR-CORPUS-06
+8
+US-06.3.2
+As a data engineer I want documents with extraction_confidence <0.7 quarantined for human review.
+GIVEN low-confidence doc / WHEN ADF completes / THEN parse_status=quarantined; document NOT loaded to AI Search; appears in Quarantine queue UI with one-click "Reprocess" or "Discard".
+FR-CORPUS-07
+5
+F-06.4
+Load & search-index publish (F6)
+US-06.4.1
+As a data engineer I want a single ADF activity to upsert ProtocolDocument and push chunks to AI Search atomically.
+GIVEN validated JSON / WHEN load activity runs / THEN ProtocolDocument upserted, chunks generated per heading-content block, embeddings computed, AI Search documents pushed; consistency check confirms count(corpus) == count(search) for non-suppressed docs.
+FR-CORPUS-08
+8
+F-06.5
+Amendment chains
+US-06.5.1
+As a data engineer I want amendment chains preserved via supersedes_document_id so historical versions remain queryable.
+GIVEN newer protocol version detected / WHEN load runs / THEN new ProtocolDocument row inserted (not update), supersedes_document_id set; old version IsActive=true but flagged superseded; search relevance boost applied to newest in chain.
+FR-CORPUS-09
+5
+11.8 EPIC-07: Search & Discovery
+Goal. Deliver the user-facing search UI for the corpus, including US-001 (relevant-protocol finder for rare diseases).
+Functional requirements covered. FR-SEARCH-01 through FR-SEARCH-06.
+Acceptance at EPIC level. p95 search latency ≤ 800ms; US-001 returns ≥10 ranked, axis-labelled cousin-disease protocols even for ultra-rare diseases (e.g., Stargardt with 1 exact match).
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-07.1
+Hybrid search UI
+US-07.1.1
+As a Medical Writer I want a search bar with facet filters (disease, phase, drug class, therapeutic area) to find precedent protocols.
+GIVEN search page / WHEN writer types query + sets facets / THEN top-20 results with title, NCT, phase, sponsor; result snippet highlights match; p95 ≤ 800ms.
+FR-SEARCH-01
+5
+US-07.1.2
+As a Medical Writer I want to open a protocol from results and see all 25 headings with click-through to source.
+GIVEN result clicked / WHEN protocol view opens / THEN headings rendered from document_json with source-link button; page render p95 ≤ 1.2s.
+FR-SEARCH-02
+5
+F-07.2
+US-001 Relevant-Protocol Finder
+US-07.2.1
+As a Medical Writer in a rare-disease project I want the system to suggest analogous protocols across 7 cousin axes when exact-match results are sparse.
+GIVEN indication+phase with <5 exact / WHEN finder runs / THEN result list expanded via cousin graph; each result labelled with axis used (genetic / anatomical / etc.) and weight; ≥10 results returned where corpus permits.
+FR-SEARCH-03
+13
+US-07.2.2
+As a Medical Writer I want to provide feedback (thumbs up/down + reason) on cousin suggestions so weights improve over time.
+GIVEN suggestion / WHEN writer rates / THEN CousinFeedback row inserted; quarterly job re-weights DiseaseCousin entries; explainability preserved.
+FR-SEARCH-04
+5
+11.9 EPIC-08: Schedule of Activities (SoA) Builder
+Goal. Deliver the structured SoA editor — a grid of visits × procedures with conditional cell values — that is editable in the UI and exports correctly to DOCX.
+Functional requirements covered. FR-SOA-01 through FR-SOA-05.
+Acceptance at EPIC level. SoA up to 40 visits × 60 procedures renders and edits with p95 ≤ 1.5s; round-trip export to DOCX preserves all cells, footnotes, and conditional rules.
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-08.1
+Grid editor
+US-08.1.1
+As a Clinical Operations Lead I want to add/remove visits (columns) and procedures (rows) with drag-handles.
+GIVEN SoA section / WHEN lead adds a visit / THEN new column inserted at chosen position; existing data preserved; auto-save fires; rendered in p95 ≤ 800ms.
+FR-SOA-01
+8
+US-08.1.2
+As a Clinical Operations Lead I want to mark a cell as required / conditional / optional with a footnote reference.
+GIVEN cell / WHEN lead sets state / THEN colour-coded indicator + superscript footnote number; footnote text editable in panel below grid.
+FR-SOA-02
+5
+F-08.2
+AI-assisted SoA suggestion
+US-08.2.1
+As a Clinical Operations Lead I want the AI to suggest a starter SoA based on phase + indication + similar-trial precedent.
+GIVEN configuration / WHEN lead clicks Suggest SoA / THEN starter grid populated from cousin protocols; each cell carries a SourceCitation; lead can accept all / edit / reject.
+FR-SOA-03
+8
+F-08.3
+Export
+US-08.3.1
+As a Medical Writer I want SoA exported to DOCX as a landscape table that matches sponsor template formatting.
+GIVEN finalised SoA / WHEN writer clicks Export / THEN DOCX table generated with proper column widths, landscape orientation, footnotes section; round-trip preview matches grid 1:1.
+FR-SOA-04
+3
+11.10 EPIC-09: Audit, Compliance & Export
+Goal. Deliver the full 21 CFR Part 11 audit trail surface, GDPR data-subject-access workflow, and DOCX/PDF export for finalised protocols.
+Functional requirements covered. FR-AUDIT-01 through FR-AUDIT-06.
+Acceptance at EPIC level. External CSV consultancy validates audit trail meets §11.10(e); GDPR DSAR fulfilled within 30 days regulatory window with full evidence; DOCX export of a 200-page protocol completes in ≤90s.
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-09.1
+Audit trail viewer
+US-09.1.1
+As a Quality Auditor I want to query the audit trail by user, date range, project, action type with CSV export.
+GIVEN audit page / WHEN auditor sets filters / THEN paginated table returns rows from ProtocolAuditLog + PlatformAuditLog; export to CSV; query p95 ≤ 2s for 90-day window.
+FR-AUDIT-01
+5
+US-09.1.2
+As a Quality Auditor I want immutability proof — append-only triggers must prevent any UPDATE/DELETE on audit tables.
+GIVEN audit row / WHEN any UPDATE attempted / THEN trigger raises error 50001; logged as security event; verified by penetration test.
+FR-AUDIT-02
+3
+F-09.2
+GDPR / data subject rights
+US-09.2.1
+As a Data Protection Officer I want a workflow to fulfil DSAR (access / portability / erasure) requests within 30 days.
+GIVEN DSAR request / WHEN DPO initiates / THEN system enumerates all PII rows by user_id; export to JSON/PDF; erasure via pseudonymisation preserving audit chain; SLA timer visible.
+FR-AUDIT-03
+8
+F-09.3
+DOCX / PDF export
+US-09.3.1
+As a Medical Writer I want to export a finalised protocol to DOCX matching the tenant brand template.
+GIVEN finalised project / WHEN writer clicks Export DOCX / THEN headed document generated with TOC, page numbers, footers, sponsor branding; ≤90s for 200-page protocol; preview-before-download flow.
+FR-AUDIT-04
+8
+US-09.3.2
+As a Regulatory Affairs Director I want PDF export with signed manifestation (e-signature record on the cover page) for IND submission.
+GIVEN approved project / WHEN director clicks Export PDF (signed) / THEN PDF generated with signed-manifestation page showing approver name, timestamp, document hash; PDF signed via Azure Key Vault HSM cert.
+FR-AUDIT-05
+5
+11.11 EPIC-10: Notifications & Alerts
+Goal. Keep stakeholders informed of status changes, critiques, approvals, and assignment events without overwhelming them.
+Functional requirements covered. FR-NOTIF-01 through FR-NOTIF-03.
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-10.1
+Event-driven in-app notifications
+US-10.1.1
+As a project member I want in-app notifications for assignments, critique additions, approval requests, lock force-releases.
+GIVEN trigger event / WHEN event published / THEN Notification row inserted within 5s; bell badge increments; click navigates to context.
+FR-NOTIF-01
+5
+US-10.1.2
+As a project member I want a daily digest email summarising activity so I do not need to log in to check.
+GIVEN preference enabled / WHEN daily 09:00 local cron fires / THEN one email per user with grouped events from prior 24h; unsubscribe link works.
+FR-NOTIF-02
+5
+US-10.1.3
+As a user I want to mute notifications per project or per event type so I can focus.
+GIVEN preference UI / WHEN user mutes / THEN NotificationPreference upserted; muted events do not generate notifications; can be un-muted any time.
+FR-NOTIF-03
+3
+11.12 EPIC-11: Platform Administration
+Goal. Give tenant administrators and platform operators the tools to manage users, plans, licences, and tenant-wide configuration.
+Functional requirements covered. FR-ADMIN-01 through FR-ADMIN-05.
+ID
+Feature / Story
+Acceptance Criteria
+FR
+SP
+F-11.1
+Tenant admin console
+US-11.1.1
+As a Tenant Admin I want a single console for users, roles, licences, branding, and integration settings.
+GIVEN admin role / WHEN admin opens Console / THEN tabs: Users, Plan, Branding, Integrations, Audit; each loads in p95 ≤ 1s.
+FR-ADMIN-01
+5
+US-11.1.2
+As a Tenant Admin I want to configure tenant branding (logo, colours, footer text) reflected in exports.
+GIVEN admin uploads logo + sets colours / WHEN save / THEN TenantBranding upserted; next DOCX/PDF export uses new branding within 5 min.
+FR-ADMIN-02
+5
+F-11.2
+Platform ops console
+US-11.2.1
+As an Anthropic-side ops engineer I want a multi-tenant health dashboard with per-tenant active users, AI spend, and incident count.
+GIVEN ops role / WHEN ops opens dashboard / THEN tiles per tenant with traffic light status; click drills into Application Insights for that tenant.
+FR-ADMIN-03
+8
+US-11.2.2
+As an Anthropic-side ops engineer I want a tenant-impersonation flow with audit trail for debugging.
+GIVEN ops + customer consent / WHEN ops impersonates / THEN special session_context flag set; every action audited under impersonation_log; auto-revoke after 1h.
+FR-ADMIN-04
+3
+11.13 EPIC-12: Observability & SRE
+Goal. Make every layer of the system observable so incidents are detected within minutes, root-caused within an hour, and prevented thereafter.
+Functional requirements covered. NFR cross-cutting (observability, reliability, capacity).
+ID
+Feature / Story
+Acceptance Criteria
+NFR
+SP
+F-12.1
+Telemetry & dashboards
+US-12.1.1
+As a SRE I want structured logs, metrics, and traces (W3C trace-context) across all services so I can follow a request end-to-end.
+GIVEN any request / WHEN it traverses Angular → APIM → .NET → Python agent → SQL → AI Search / THEN single trace-id propagates; Application Insights end-to-end view available.
+NFR-OBS-01
+5
+US-12.1.2
+As a SRE I want SLO dashboards (availability, latency, error rate) per service with alerts firing on burn-rate breach.
+GIVEN SLOs defined / WHEN burn rate exceeds 2x / THEN PagerDuty alert fires within 5 min; dashboard shows context.
+NFR-OBS-02
+5
+F-12.2
+Incident response
+US-12.2.1
+As a SRE I want runbooks for the top 10 incident classes (AI Search down, DB1→DB2 sync lag, model provider outage, ADF run failure, etc.).
+GIVEN incident / WHEN on-call invokes runbook / THEN step-by-step diagnosis + remediation; runbook reviewed quarterly; MTTR tracked.
+NFR-OBS-03
+5
+F-12.3
+Chaos & DR drills
+US-12.3.1
+As a SRE I want quarterly DR drills proving RTO ≤4h / RPO ≤15min on a staging tenant.
+GIVEN drill schedule / WHEN drill runs / THEN failover to secondary region executed; metrics captured; gaps logged; remediation tickets opened.
+NFR-AV-01
+8
+11.14 Traceability matrix (FR ↔ EPIC ↔ Test)
+Each functional requirement is mapped to its parent EPIC and to the test class that validates it. This is the source artefact for regulatory traceability evidence.
+FR ID
+Requirement summary
+EPIC
+Test class
+Priority
+FR-IDENT-01..09
+Multi-tenant identity, RBAC, subscription enforcement
+EPIC-01
+Sec / Integration
+Must
+FR-TPL-01..10
+Standard templates, clone, dynamic form-builder, validation
+EPIC-02
+Functional
+Must
+FR-PROJ-01..09
+Project create wizard, dashboard, soft-delete
+EPIC-03
+Functional / Perf
+Must
+FR-EDIT-01..10
+Section render, save, versioning, diff, restore, validation
+EPIC-03
+Functional / Perf
+Must
+FR-AI-01..12
+AI generation, retrieval, citation, guardrails, eval harness
+EPIC-04
+Quality / Perf
+Must
+FR-COLLAB-01..09
+Locking, critique, e-signature, auto-revoke on new version
+EPIC-05
+Functional / Compliance
+Must
+FR-CORPUS-01..09
+Multi-source ingest, extract, classify, validate, load
+EPIC-06
+Data Quality
+Must
+FR-SEARCH-01..06
+Hybrid search, facets, US-001 cousin finder
+EPIC-07
+Functional / Perf
+Must
+FR-SOA-01..05
+SoA grid editor, AI-suggested SoA, DOCX export
+EPIC-08
+Functional
+Should
+FR-AUDIT-01..06
+Audit trail viewer, GDPR DSAR, DOCX/PDF export
+EPIC-09
+Compliance
+Must
+FR-NOTIF-01..03
+In-app notifications, daily digest, mute preferences
+EPIC-10
+Functional
+Should
+FR-ADMIN-01..05
+Tenant + platform admin consoles, impersonation
+EPIC-11
+Functional / Sec
+Should
+11.15 Definition of Done
+A user story is considered "Done" only when ALL the following are true:
+Code merged to main via PR with at least one peer approval.
+Unit tests added and ≥80% line coverage on changed files; mutation testing run.
+Integration test added for any new API endpoint or DB interaction.
+Acceptance criteria verified by QA in DEV environment.
+Security scan (SAST, dependency scan) shows no Critical or High findings.
+Performance budget met (no >10% regression on p95 of affected endpoints).
+Audit-trail rows verified for actions that mutate data.
+User-facing changes have OpenAPI spec updated and operator-facing changes have runbook updated.
+PO has accepted the story in UAT before sprint demo.
+Telemetry (logs/metrics/traces) confirmed in App Insights for new code paths.
+Note: 
+No story may be marked Done if it carries unresolved Critical or High accessibility findings — every UI change is auto-tested with axe-core in CI.
+12. Risks, Assumptions & Dependencies
+12.1 Risk register
+Risks are scored on Probability (1–5) and Impact (1–5). Score = P×I. Risks ≥15 require an active mitigation owner and quarterly review at the steering committee.
+ID
+Risk description
+P
+I
+Score
+Mitigation
+Owner
+R-01
+AI generation produces hallucinated facts (drug doses, endpoint values) leading to a clinical error in a sponsor protocol.
+4
+5
+20
+Citation-grounded generation (FR-AI-07); verbatim-extraction validator (FR-AI-09); hallucination-rate gate on golden set (FR-AI-12); UI requires human approval before any section is finalized.
+AI/ML Lead
+R-02
+Tenant isolation breach via misconfigured RLS policy or service-account misuse.
+2
+5
+10
+RLS on every tenant table; security policy schema-locked; quarterly penetration test; service-accounts use explicit SESSION_CONTEXT per work-unit, audited.
+CISO / Platform Lead
+R-03
+21 CFR Part 11 audit fails at sponsor due diligence due to audit trail gaps.
+3
+5
+15
+Append-only triggers on audit tables; HSM-signed approvals; external CSV consultancy validates pre-GA; CFR Part 11 checklist in Definition of Done.
+Compliance Lead
+R-04
+Corpus extraction quality is poor, undermining AI generation quality and product credibility.
+4
+4
+16
+Doc Intelligence + LLM hybrid classifier (FR-CORPUS-05); quarantine threshold 0.7 (FR-CORPUS-07); 100-protocol blind validation set; quarterly SME re-validation.
+Data Eng Lead
+R-05
+Anthropic Claude API rate limits constrain throughput during demos or peak usage.
+4
+3
+12
+Contracted rate-limit allocation per tier; Model Hub graceful degrade between tiers; AWS Bedrock as secondary endpoint; circuit breaker on prolonged 429; burst quota tracked per tenant.
+AI/ML Lead
+R-06
+Cost of embedding regeneration on model upgrade is prohibitive.
+3
+3
+9
+Embedding model migration plan; blue/green index strategy with alias swap; cost simulation prior to upgrade; staged rollout per tenant cohort.
+AI/ML Lead
+R-07
+DB1 → DB2 sync lag causes user-not-found errors for newly added users.
+3
+3
+9
+Outbox + Service Bus pattern with target lag <5s; sync lag metric on SRE dashboard; alert if p95 lag >30s; manual force-sync admin action.
+Platform Lead
+R-08
+Sensitive sponsor IP leaked via support engineer impersonation flow.
+2
+5
+10
+Customer consent gate on impersonation (FR-ADMIN-04); full audit chain with reason; quarterly review of all impersonation events; auto-revoke after 1h.
+CISO
+R-09
+Vendor lock-in to Azure restricts strategic options.
+3
+2
+6
+Containerised .NET and Python services; PostgreSQL-compatible SQL kept portable; abstractions in front of Azure-specific SDKs (Service Bus, Key Vault) for future re-platform.
+Architecture Lead
+R-10
+Open-source dependency vulnerability (Log4Shell-class) requires emergency patching mid-release.
+4
+3
+12
+Dependabot + Snyk; weekly dependency review; SLA: Critical CVE patched within 48h, deployed within 5 days; chaos drill for emergency-patch flow.
+SRE Lead
+R-11
+Personnel name redaction misses a real name, exposing third-party PII.
+3
+3
+9
+Multi-pass redaction (rules + LLM + named-entity recognition); recall benchmark ≥0.95 (FR-CORPUS-06); flagged-document admin review queue; tenant-reportable incident workflow.
+Compliance Lead
+R-12
+Team velocity overestimated; R3 (AI & Compliance) slips past planned GA date.
+4
+3
+12
+Spike sprints for highest-uncertainty stories (citation extractor, e-sig flow) in R1; demo-driven scope review every 2 sprints; explicit must/should/could in this BRD enables descope.
+Delivery Lead
+R-13
+Sponsor pilot rejection due to UX shortcomings vs. existing Word-based workflow.
+3
+4
+12
+Design-partner programme starts at R2 with 3 sponsor co-design sessions; in-product DOCX import-from-Word; "feels like Word" toolbar on rich-text fields.
+Product Lead
+R-14
+Disaster recovery RTO/RPO targets unattainable on chosen Azure SKU.
+2
+4
+8
+RPO/RTO measured in DR drill (US-12.3.1) before GA; Business Critical SKU with auto-failover group; budget approved for upsize if drill fails.
+SRE Lead
+R-15
+EU tenant onboarding blocked by GDPR data-residency objections.
+3
+4
+12
+West Europe region available from R2; data-residency switch per tenant at provisioning; legal pre-review with EU customer template; DPA template ready before pilot.
+Legal / DPO
+12.2 Assumptions log
+The plan and design depend on the following assumptions. Any change invalidates planning and triggers a scope/schedule review.
+ID
+Assumption
+Owner
+Invalidation impact
+A-01
+Azure remains the strategic cloud through GA and 24 months post-GA.
+Architecture Lead
+Complete re-platform; +6 months minimum.
+A-02
+CT.gov AACT v2 API remains available with current schema through 2027.
+Data Eng Lead
+Ingestion pipeline rewrite; corpus refresh paused 4–6 weeks.
+A-03
+Anthropic Claude API delivers contracted rate-limit allocation across Opus 4.7 / Sonnet 4.7 / Haiku 4.5 tiers throughout GA window.
+AI/ML Lead
+Failover to AWS Bedrock equivalents; latency/cost reforecast; possible scope cut on real-time generation.
+A-04
+Sponsor design partners (3+) commit ≥4 hours/week to design reviews from R2 onwards.
+Product Lead
+UX research compressed; higher risk of post-GA rework.
+A-05
+ICH M11 final v2 specification will not introduce schema changes incompatible with our 25-Heading contract.
+Compliance Lead
+Template re-seeding; some tenant customisations may need migration scripts.
+A-06
+Single Scrum team velocity stabilises at ≥30 SP / 2-week sprint by sprint 3.
+Delivery Lead
+Scope cut; "Should" stories deferred to v1.1.
+A-07
+No tenant requires SOC 2 Type 2 attestation before GA (Type 1 acceptable at GA, Type 2 within 12 months).
+CISO
+GA delay 3–6 months for Type 2 observation window.
+A-08
+Personnel name redaction can achieve ≥0.95 recall on benchmark set with NER + LLM.
+Compliance Lead
+Manual review queue grows; ops cost up; possible feature delay.
+A-09
+Azure SQL MI Business Critical 8 vCore sustains 2x projected Year-1 load with <50% CPU headroom.
+Platform Lead
+Scale up to 16 vCore or sharding investigation; +$10k/mo.
+A-10
+Keycloak per-tenant realm model scales to 200 tenants without infra reshape.
+Platform Lead
+Re-architect to shared realm + tenant claim model; identity team 4-week effort.
+12.3 External dependencies
+ID
+Dependency
+Provider
+Needed by
+Status
+D-01
+Azure tenant + subscription with required SKUs allocated (SQL MI BC 8 vCore, AI Search S2, Azure OpenAI embeddings PTU)
+Anthropic Cloud Procurement
+Sprint 1
+Approved
+D-02
+Anthropic Claude API contract (Opus 4.7 / Sonnet 4.7 / Haiku 4.5 tiers) + AWS Bedrock secondary endpoint
+Anthropic / AWS
+Sprint 5
+In negotiation
+D-03
+Claude Sonnet 4.7 / Opus 4.7 API access (fallback model)
+Anthropic API
+Sprint 10
+Available
+D-04
+CT.gov AACT API credentials + EU-CTR access agreement
+NLM / EMA
+Sprint 2
+Public, no agreement needed
+D-05
+Azure Key Vault HSM SKU for e-signature certificates
+Microsoft
+Sprint 11
+In RFQ
+D-06
+External CSV (Computer System Validation) consultancy for 21 CFR Part 11 attestation
+Third-party regulatory firm
+Sprint 14
+RFP sent
+D-07
+External penetration-test firm for pre-GA security review
+Third-party security firm
+Sprint 13
+Vendor shortlisted
+D-08
+SOC 2 Type 1 auditor engagement
+Big-four audit firm
+Sprint 12
+Vendor shortlisted
+D-09
+Design-partner sponsor contracts (≥3) with co-design participation clause
+Anthropic Sales / Legal
+Sprint 5
+In negotiation
+D-10
+Internal Kari platform admin console + tenant onboarding API (shared with other Kari agents)
+Kari Platform Team
+Sprint 3
+On track
+13. Glossary
+Term
+Definition
+AACT
+Aggregate Analysis of ClinicalTrials.gov — a downloadable, queryable copy of CT.gov maintained by Duke University.
+ADF
+Azure Data Factory — Microsoft's cloud-native data integration and orchestration service. Used to run the corpus ingestion pipeline.
+Agent (Kari)
+A discrete AI-powered capability on the Kari platform. ProtocolGPT is one agent; INDBuilder, SafetySignal, etc., are others.
+AI Search
+Azure AI Search (formerly Azure Cognitive Search) — managed search service supporting BM25, vector, and semantic ranking. Hosts the derived index.
+Anchor inputs
+The three sponsor-supplied values that ground every AI generation: drug name, indication, development phase. Stored in ProjectConfiguration.
+APIM
+Azure API Management — managed API gateway providing rate limiting, JWT validation, transformation, and developer portal.
+BLA
+Biologics License Application — the FDA application to market a biologic product.
+BRD
+Business Requirements Document. This document.
+CFR Part 11
+21 CFR Part 11 — US FDA regulation governing electronic records and electronic signatures in regulated environments.
+Citation grounding
+The design discipline of requiring every factual claim in AI-generated content to be backed by a verifiable corpus citation.
+Corpus
+The curated reference set of extracted, structured protocols (CT.gov, EU-CTR, etc.) that the AI agent retrieves from. Stored in DB3.
+Cousin (disease cousin)
+An analogous disease used to expand retrieval for rare-disease projects when exact-match precedent is sparse. Linked via the 7-axis cousin graph.
+CRO
+Clinical Research Organization — a third party that runs trials on behalf of sponsors.
+CSV (validation)
+Computer System Validation — formal validation of software used in regulated environments per FDA / GAMP 5 guidance.
+DOCX
+Microsoft Word document format. Primary export format for finalized protocols.
+DSAR
+Data Subject Access Request — a request under GDPR Articles 15–22 for access, portability, or erasure of personal data.
+Dynamic form-builder
+The metadata-driven UI in which business users configure form controls (textbox, dropdown, table_grid, etc.) without code change.
+e-signature
+Electronic signature compliant with 21 CFR Part 11 §11.50/11.70 — unique identity, immutable, signed manifestation visible.
+EPIC
+A large body of work that delivers a coherent capability, decomposed into Features and User Stories.
+EU-CTR
+European Union Clinical Trials Register — public registry for trials authorised under the EU Clinical Trials Regulation.
+Extraction confidence
+A normalized score (0–1) emitted by the extraction pipeline indicating estimated accuracy of the structured output. Drives quarantine and reprocessing.
+FastAPI
+Python web framework used for the AI agent service.
+FR
+Functional Requirement — a numbered, testable statement of expected system behaviour. See Section 4.
+Fill bucket
+Per-heading rule for who fills it: User Mandatory, Agent Auto-fill, Agent Suggest, Exemplar Pick, Skeleton Only.
+GA
+General Availability — the moment the product is launched to non-pilot customers.
+GAMP 5
+Good Automated Manufacturing Practice version 5 — ISPE guidance commonly referenced for CSV.
+GDPR
+General Data Protection Regulation — EU regulation on data protection and privacy.
+Heading
+One of the 25 canonical protocol sections per ICH E6(R3) Appendix B. The 25-Heading JSON is the corpus contract.
+HSM
+Hardware Security Module — used here via Azure Key Vault Managed HSM for e-signature certificate keys.
+ICH
+International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use.
+ICH E6(R3)
+ICH guideline on Good Clinical Practice. Appendix B defines the protocol content structure.
+ICH M11
+ICH guideline defining the Clinical Electronic Structured Harmonised Protocol template — the emerging cross-region protocol structure.
+IND
+Investigational New Drug application — the FDA application enabling clinical investigation of a new drug.
+Indication
+The disease or condition a drug is being studied to treat. The first anchor input.
+JWT
+JSON Web Token — the bearer token format used for authentication, issued by Keycloak.
+Kari platform
+The umbrella platform on which ProtocolGPT and sibling agents (INDBuilder, SafetySignal, etc.) run.
+Keycloak
+Open-source identity broker — one realm per tenant in this design.
+NCT number
+ClinicalTrials.gov registration number, e.g. NCT04494256. Human-readable corpus pointer.
+NDA
+New Drug Application — the FDA application to market a small-molecule drug.
+NFR
+Non-Functional Requirement — qualities of the system (performance, security, availability) rather than features.
+p95 / p99
+The 95th / 99th percentile latency — the value below which 95% / 99% of measurements fall.
+PII
+Personally Identifiable Information. Confined to DB1 and DB2; corpus DB carries none.
+Project (in this document)
+A single sponsor authoring instance — one drug, one indication, one phase, one template. Holds 25 ProjectSection rows.
+ProtocolGPT
+The AI-assisted protocol authoring agent. Subject of this document.
+Claude Model Hub
+Internal routing service that selects the right Claude model (Opus 4.7 / Sonnet 4.7 / Haiku 4.5) per task based on complexity, cost budget, and latency target. Owns token accounting, caching, and circuit-breaking.
+PTU
+Provisioned Throughput Unit — Azure OpenAI capacity reservation model. Used here only for embeddings (text-embedding-3-large).
+Realm (Keycloak)
+An isolated identity store within Keycloak — one realm per tenant in this design.
+RLS
+Row-Level Security — SQL Server feature that filters rows transparently based on session context. Used for tenant isolation.
+RPO
+Recovery Point Objective — maximum tolerable data loss measured in time.
+RTO
+Recovery Time Objective — maximum tolerable downtime to restore service after a disaster.
+Section (in this document)
+A unit of authoring within a project, mapped 1:1 to one of the 25 canonical headings (and possibly subsections).
+Section version
+An immutable snapshot of a project section captured on every save. Insert-only — never updated or deleted.
+SoA
+Schedule of Activities — the visit × procedure grid that anchors operational execution of a trial.
+Soft delete
+Marking a row IsActive=false rather than DELETE — preserves audit history and referential integrity.
+Sponsor
+The pharmaceutical or biotech company that owns and funds the clinical trial. The buying customer.
+SSO
+Single Sign-On — federated authentication via Azure AD, Okta, Google etc., brokered by Keycloak.
+Story Point (SP)
+A unit of relative effort estimation in Scrum, sized on the Fibonacci scale (1, 2, 3, 5, 8, 13).
+Template
+A reusable structural definition (sections + controls) from which projects are instantiated.
+Tenant
+A customer organisation. The unit of isolation. One tenant = one Keycloak realm = many users + many projects.
+Tenant Ref / User Ref
+Read-only mirror tables in DB2 that copy identity rows from DB1, enabling FKs and RLS without cross-DB queries.
+US-001
+User Story 001 — Relevant-Protocol Finder using the 7-axis cousin graph for rare-disease retrieval.
+USPI / SmPC
+United States Prescribing Information / Summary of Product Characteristics — the regulatory labels for US and EU.
+Vector
+A numerical embedding of text (1024 dimensions here) enabling semantic similarity search.
+14. Document Sign-off
+This BRD is binding once signed by the following stakeholders. Any change requires a versioned re-issue and re-approval by the affected parties.
+Role
+Name
+Date
+Signature
+Product Owner
+________________________
+____ / ____ / 2026
+________________________
+Solution Architect
+Lakshumaiah K (Murali)
+____ / ____ / 2026
+________________________
+Engineering Lead
+________________________
+____ / ____ / 2026
+________________________
+AI/ML Lead
+________________________
+____ / ____ / 2026
+________________________
+Data Engineering Lead
+________________________
+____ / ____ / 2026
+________________________
+Compliance Lead
+________________________
+____ / ____ / 2026
+________________________
+CISO
+________________________
+____ / ____ / 2026
+________________________
+Sponsor design-partner rep
+________________________
+____ / ____ / 2026
+________________________
+Note: 
+This document supersedes Kari ProtocolGPT — Data Model & Architecture v1.0 dated 28 May 2026. All references to "PostgreSQL" in v1.0 are superseded by Microsoft SQL Server 2022 / Azure SQL Managed Instance Business Critical as the platform of record.
+— End of document —

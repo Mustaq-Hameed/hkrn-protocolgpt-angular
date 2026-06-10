@@ -1,0 +1,50 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    [breadcrumbs]="crumbs()"
+    [heading]="template()?.name ?? 'Template'"
+    eyebrow="Template editor"
+    [description]="template()?.description ?? ''"
+  >
+    <button actions type="button" class="pgpt-btn pgpt-btn--primary" (click)="save()">Save changes</button>
+  </pgpt-page-header>
+
+  @if (template(); as t) {
+    <div class="pgpt-tpl-meta">
+      <span class="pgpt-chip">{{ t.category }}</span>
+      <span class="pgpt-chip">{{ t.phase }}</span>
+      <span class="pgpt-chip pgpt-mono">{{ t.sectionCount }} sections</span>
+      <span class="pgpt-chip pgpt-mono">v{{ t.version }}</span>
+    </div>
+  }
+
+  <div class="pgpt-tpl-editor">
+    <nav class="pgpt-tpl-editor__nav" aria-label="Template sections">
+      @for (section of outline; track section) {
+        <button
+          type="button"
+          class="pgpt-tpl-editor__nav-item"
+          [class.pgpt-tpl-editor__nav-item--active]="activeSection() === section"
+          (click)="select(section)"
+        >
+          {{ section }}
+        </button>
+      }
+    </nav>
+
+    <div class="pgpt-tpl-editor__main pgpt-card">
+      <h2 class="pgpt-tpl-editor__title">{{ activeSection() }}</h2>
+      <p class="pgpt-tpl-editor__hint">
+        Author the default guidance and boilerplate that seeds this section for every protocol
+        created from the template.
+      </p>
+      <div class="pgpt-field">
+        <label class="pgpt-sr-only" for="tpl-content">Section guidance</label>
+        <textarea
+          id="tpl-content"
+          class="pgpt-field__textarea pgpt-tpl-editor__textarea"
+          placeholder="Write the section guidance…"
+        ></textarea>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<nav class="pgpt-breadcrumb" aria-label="Breadcrumb">
+  <ol class="pgpt-breadcrumb__list">
+    @for (item of items(); track item.label; let last = $last) {
+      <li class="pgpt-breadcrumb__item">
+        @if (item.route && !last) {
+          <a class="pgpt-breadcrumb__link" [routerLink]="item.route">{{ item.label }}</a>
+        } @else {
+          <span class="pgpt-breadcrumb__current" aria-current="page">{{ item.label }}</span>
+        }
+        @if (!last) {
+          <svg
+            class="pgpt-breadcrumb__sep"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        }
+      </li>
+    }
+  </ol>
+</nav>

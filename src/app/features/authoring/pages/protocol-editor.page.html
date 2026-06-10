@@ -1,0 +1,53 @@
+<div class="pgpt-studio">
+  <header class="pgpt-studio__bar">
+    <div class="pgpt-studio__context">
+      <a routerLink="/projects" class="pgpt-studio__back" aria-label="Back to projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </a>
+      <div class="pgpt-studio__titles">
+        <p class="pgpt-studio__eyebrow">Protocol Studio</p>
+        <h1 class="pgpt-studio__project">{{ projectName() }}</h1>
+      </div>
+    </div>
+
+    <div class="pgpt-studio__meta">
+      <pgpt-version-indicator [version]="version()" [draft]="isDraftVersion()" />
+      <span class="pgpt-studio__autosave" aria-live="polite">
+        @if (saving()) {
+          Saving…
+        } @else if (dirty()) {
+          Unsaved changes
+        } @else if (lastSavedAt()) {
+          Saved {{ lastSavedAt() | relativeDate }}
+        } @else {
+          Up to date
+        }
+      </span>
+    </div>
+  </header>
+
+  <div class="pgpt-studio__grid" [style.grid-template-columns]="gridColumns()">
+    <aside class="pgpt-studio__col pgpt-studio__col--nav" [class.pgpt-studio__col--nav-collapsed]="navCollapsed()">
+      <pgpt-section-nav
+        [items]="navItems()"
+        [activeId]="activeSectionId()"
+        [collapsed]="navCollapsed()"
+        [structureLocked]="!structureCreated()"
+        (selectSection)="onSelect($event)"
+        (toggleCollapsed)="onToggleNav()"
+      />
+    </aside>
+
+    <main class="pgpt-studio__col pgpt-studio__col--editor">
+      <pgpt-section-editor />
+    </main>
+
+    @if (showRecommendations()) {
+      <aside class="pgpt-studio__col pgpt-studio__col--right">
+        <pgpt-recommendation-panel />
+      </aside>
+    }
+  </div>
+</div>

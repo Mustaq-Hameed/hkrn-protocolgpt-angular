@@ -1,0 +1,50 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Search"
+    eyebrow="Discovery"
+    description="Find protocols across your tenant and explore related studies along cousin-disease axes."
+  />
+
+  <pgpt-search-bar
+    class="pgpt-search-page__bar"
+    [value]="query()"
+    (valueChange)="query.set($event)"
+    placeholder="Search protocols, indications, therapeutic areas…"
+    ariaLabel="Search protocols"
+  />
+
+  <section class="pgpt-search-page__axes" aria-label="Cousin-disease axes">
+    @for (axis of axes; track axis.key) {
+      <span class="pgpt-search-page__axis" [class]="'pgpt-search-page__axis--' + axis.key">
+        {{ axis.label }}
+      </span>
+    }
+  </section>
+
+  @if (query().trim().length === 0) {
+    <pgpt-empty-state
+      heading="Start typing to search"
+      description="Search by protocol code, title, indication or therapeutic area."
+    />
+  } @else if (results().length === 0) {
+    <pgpt-empty-state
+      heading="No matches"
+      [description]="'Nothing matched “' + query() + '”. Try a different term.'"
+    />
+  } @else {
+    <ul class="pgpt-search-page__results">
+      @for (project of results(); track project.id) {
+        <li>
+          <button type="button" class="pgpt-search-page__result" (click)="open(project)">
+            <span class="pgpt-search-page__result-code pgpt-mono">{{ project.code }}</span>
+            <span class="pgpt-search-page__result-main">
+              <span class="pgpt-search-page__result-title">{{ project.title }}</span>
+              <span class="pgpt-search-page__result-sub">{{ project.indication }} · {{ project.therapeuticArea }}</span>
+            </span>
+            <pgpt-status-badge [status]="project.status" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

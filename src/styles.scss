@@ -1,0 +1,114 @@
+// =============================================================================
+// styles.scss — global entry point.
+// Order matters: tokens + theme define CSS custom properties first, then base
+// element styling, then global animation/utility/layout layers.
+// =============================================================================
+@use "./styles/tokens";
+@use "./styles/protocol-tokens";
+@use "./styles/theme";
+@use "./styles/mixins" as mx;
+@use "./styles/animations";
+@use "./styles/components";
+@use "./styles/utilities";
+@use "./styles/layout";
+
+// --- Modern reset ------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  block-size: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  @include mx.custom-scrollbar;
+}
+
+// --- Typographic defaults ----------------------------------------------------
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+h2 {
+  font-size: var(--text-2xl);
+}
+h3 {
+  font-size: var(--text-xl);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+  &:hover {
+    text-decoration: underline;
+  }
+  @include mx.focus-visible-ring;
+}
+
+// --- Form controls inherit type ---------------------------------------------
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  @include mx.focus-visible-ring;
+}
+
+// --- Global focus + selection ------------------------------------------------
+:focus-visible {
+  @include mx.focus-ring;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: var(--text-primary);
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}

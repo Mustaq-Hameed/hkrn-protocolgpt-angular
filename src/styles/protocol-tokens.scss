@@ -1,0 +1,59 @@
+// =============================================================================
+// protocol-tokens.scss — Protocol Studio specific tokens (PGPT-STORY-003).
+// Fill-bucket badge colours + the badge utility used by the section nav.
+// =============================================================================
+
+:root {
+  --fill-suggest: #6366f1; // indigo — Agent Suggest
+  --fill-suggest-bg: #eef2ff;
+  --fill-autofill: #0ea5e9; // sky — Agent Auto-fill
+  --fill-autofill-bg: #e0f2fe;
+  --fill-exemplar: #0d9488; // teal — Exemplar Pick
+  --fill-exemplar-bg: #ccfbf1;
+  --fill-skeleton: #64748b; // slate — Skeleton Only
+  --fill-skeleton-bg: #f1f5f9;
+
+  --guardrail-fg: #b45309;
+  --guardrail-bg: #fffbeb;
+  --guardrail-border: #fde68a;
+}
+
+:root[data-theme="dark"] {
+  --fill-suggest-bg: rgba(99, 102, 241, 0.18);
+  --fill-autofill-bg: rgba(14, 165, 233, 0.18);
+  --fill-exemplar-bg: rgba(13, 148, 136, 0.2);
+  --fill-skeleton-bg: rgba(100, 116, 139, 0.2);
+  --guardrail-bg: rgba(180, 83, 9, 0.14);
+  --guardrail-border: rgba(217, 119, 6, 0.4);
+}
+
+// Fill-bucket badge (nav + section header) -----------------------------------
+.pgpt-fill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  &--suggest {
+    color: var(--fill-suggest);
+    background: var(--fill-suggest-bg);
+  }
+  &--autofill {
+    color: var(--fill-autofill);
+    background: var(--fill-autofill-bg);
+  }
+  &--exemplar {
+    color: var(--fill-exemplar);
+    background: var(--fill-exemplar-bg);
+  }
+  &--skeleton {
+    color: var(--fill-skeleton);
+    background: var(--fill-skeleton-bg);
+  }
+}

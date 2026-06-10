@@ -1,0 +1,26 @@
+<section class="pgpt-chat">
+  <header class="pgpt-chat__head">
+    <h3 class="pgpt-chat__title">Subsection Conversation</h3>
+    <span class="pgpt-chat__scope">{{ subsectionTitle() }}</span>
+  </header>
+
+  <div class="pgpt-chat__quick" role="group" aria-label="Quick prompts">
+    @for (prompt of quickPrompts(); track prompt) {
+      <button type="button" class="pgpt-chat__quick-chip" (click)="quickPrompt.emit(prompt)">
+        {{ prompt }}
+      </button>
+    }
+  </div>
+
+  <div class="pgpt-chat__thread" aria-live="polite">
+    @if (messages().length === 0) {
+      <p class="pgpt-chat__empty">
+        Ask anything about {{ subsectionTitle() }}. Every change stays scoped to this subsection.
+      </p>
+    } @else {
+      @for (m of messages(); track $index) {
+        <div class="pgpt-chat__msg" [class]="'pgpt-chat__msg--' + m.role">{{ m.text }}</div>
+      }
+    }
+  </div>
+</section>

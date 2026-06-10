@@ -1,0 +1,25 @@
+<div class="pgpt-chain">
+  <h3 class="pgpt-chain__title">Approval chain</h3>
+  <ol class="pgpt-chain__list">
+    @for (step of steps(); track step.id) {
+      <li class="pgpt-chain__step" [class]="'pgpt-chain__step--' + step.status">
+        <span class="pgpt-chain__node" aria-hidden="true">
+          @if (step.status === 'approved') {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          }
+        </span>
+        <div class="pgpt-chain__body">
+          <p class="pgpt-chain__role">{{ step.role }}</p>
+          <p class="pgpt-chain__approver">{{ step.approver }}</p>
+        </div>
+        @if (step.status === 'current') {
+          <button type="button" class="pgpt-btn pgpt-btn--primary pgpt-btn--sm" (click)="approve.emit(step.id)">
+            Approve
+          </button>
+        } @else {
+          <span class="pgpt-chain__status">{{ step.status }}</span>
+        }
+      </li>
+    }
+  </ol>
+</div>

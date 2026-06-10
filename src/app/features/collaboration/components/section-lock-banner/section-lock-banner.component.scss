@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.pgpt-lock-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+
+  &--locked {
+    background: var(--status-locked-bg);
+    border-color: color-mix(in srgb, var(--status-locked) 30%, transparent);
+    color: var(--status-locked);
+  }
+
+  &__icon {
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+  }
+
+  &__text {
+    flex: 1 1 auto;
+    font-size: var(--text-sm);
+    color: inherit;
+  }
+}

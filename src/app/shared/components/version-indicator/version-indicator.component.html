@@ -1,0 +1,7 @@
+<span class="pgpt-version" [class.pgpt-version--draft]="draft()">
+  <span class="pgpt-version__dot" aria-hidden="true"></span>
+  <span class="pgpt-version__label pgpt-mono">v{{ version() }}</span>
+  @if (draft()) {
+    <span class="pgpt-version__tag">draft</span>
+  }
+</span>

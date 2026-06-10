@@ -1,0 +1,43 @@
+<article
+  class="pgpt-project-card"
+  role="button"
+  tabindex="0"
+  [attr.aria-label]="'Open ' + project().code + ' ' + project().title"
+  (click)="activate()"
+  (keydown.enter)="activate()"
+  (keydown.space)="$event.preventDefault(); activate()"
+>
+  <header class="pgpt-project-card__head">
+    <span class="pgpt-project-card__code pgpt-mono">{{ project().code }}</span>
+    <pgpt-status-badge [status]="project().status" />
+  </header>
+
+  <h3 class="pgpt-project-card__title">{{ project().title }}</h3>
+  <p class="pgpt-project-card__indication">{{ project().indication }}</p>
+
+  <div class="pgpt-project-card__meta">
+    <span class="pgpt-chip">{{ project().phase }}</span>
+    <span class="pgpt-chip">{{ project().therapeuticArea }}</span>
+  </div>
+
+  <div class="pgpt-project-card__progress">
+    <div class="pgpt-project-card__progress-head">
+      <span>{{ project().sectionsComplete }}/{{ project().sectionsTotal }} sections</span>
+      <span class="pgpt-mono">{{ project().progress }}%</span>
+    </div>
+    <div
+      class="pgpt-project-card__track"
+      role="progressbar"
+      [attr.aria-valuenow]="project().progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="pgpt-project-card__fill" [style.width.%]="project().progress"></div>
+    </div>
+  </div>
+
+  <footer class="pgpt-project-card__foot">
+    <span class="pgpt-project-card__owner">{{ project().owner }}</span>
+    <span class="pgpt-project-card__updated">Updated {{ project().updatedAt | relativeDate }}</span>
+  </footer>
+</article>

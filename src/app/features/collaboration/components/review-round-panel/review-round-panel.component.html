@@ -1,0 +1,16 @@
+<section class="pgpt-review-round">
+  <header class="pgpt-review-round__head">
+    <h3 class="pgpt-review-round__title">Review round {{ round().number }}</h3>
+    @if (openCount() > 0) {
+      <span class="pgpt-review-round__count">{{ openCount() }} open</span>
+    } @else {
+      <span class="pgpt-review-round__done">All resolved</span>
+    }
+  </header>
+
+  <div class="pgpt-review-round__list">
+    @for (critique of round().critiques; track critique.id) {
+      <pgpt-critique-item [critique]="critique" (resolve)="resolve.emit($event)" />
+    }
+  </div>
+</section>

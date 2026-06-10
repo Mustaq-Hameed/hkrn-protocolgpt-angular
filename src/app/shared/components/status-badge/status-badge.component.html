@@ -1,0 +1,8 @@
+<span
+  class="pgpt-status-badge"
+  [class]="'pgpt-status-badge--' + meta().modifier"
+  [class.pgpt-status-badge--pulse]="pulse()"
+>
+  <span class="pgpt-status-badge__dot" aria-hidden="true"></span>
+  {{ meta().label }}
+</span>

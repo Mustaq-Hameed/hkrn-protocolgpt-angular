@@ -1,0 +1,66 @@
+<div class="pgpt-page">
+  <!-- Welcome banner -->
+  <section class="pgpt-dash-banner">
+    <div class="pgpt-dash-banner__content">
+      <p class="pgpt-dash-banner__eyebrow">ProtocolGPT workspace</p>
+      <h1 class="pgpt-dash-banner__title">{{ greeting() }}, {{ firstName() }}.</h1>
+      <p class="pgpt-dash-banner__subtitle">
+        Here's where your protocols stand today. Pick up where you left off or start something new.
+      </p>
+      <div class="pgpt-dash-banner__actions">
+        <a routerLink="/projects" class="pgpt-btn pgpt-btn--primary">New protocol</a>
+        <a routerLink="/templates" class="pgpt-btn pgpt-btn--secondary">Browse templates</a>
+      </div>
+    </div>
+    <div class="pgpt-dash-banner__glow" aria-hidden="true"></div>
+  </section>
+
+  <!-- Statistics -->
+  <section aria-label="Project statistics" class="pgpt-dash-stats">
+    @for (stat of stats(); track stat.label) {
+      <div class="pgpt-dash-stat">
+        <span class="pgpt-dash-stat__value">{{ stat.value }}</span>
+        <span class="pgpt-dash-stat__label">{{ stat.label }}</span>
+        <span class="pgpt-dash-stat__hint">{{ stat.hint }}</span>
+      </div>
+    }
+  </section>
+
+  <!-- Continue working -->
+  @if (continueWorking().length > 0) {
+    <section aria-label="Continue working" class="pgpt-stack">
+      <h2 class="pgpt-dash-heading">Continue working</h2>
+      <div class="pgpt-dash-continue">
+        @for (project of continueWorking(); track project.id) {
+          <button type="button" class="pgpt-dash-continue__item" (click)="openProject(project)">
+            <span class="pgpt-dash-continue__code pgpt-mono">{{ project.code }}</span>
+            <span class="pgpt-dash-continue__title">{{ project.title }}</span>
+            <span class="pgpt-dash-continue__progress pgpt-mono">{{ project.progress }}% complete</span>
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Recent projects -->
+  <section aria-label="Recent projects" class="pgpt-stack">
+    <div class="pgpt-dash-heading-row">
+      <h2 class="pgpt-dash-heading">Recent projects</h2>
+      <a routerLink="/projects" class="pgpt-dash-link">View all →</a>
+    </div>
+
+    @if (loading()) {
+      <div class="pgpt-grid-cards">
+        @for (i of [1, 2, 3]; track i) {
+          <pgpt-skeleton-loader variant="card" />
+        }
+      </div>
+    } @else {
+      <div class="pgpt-grid-cards">
+        @for (project of recent(); track project.id) {
+          <pgpt-project-card [project]="project" (open)="openProject($event)" />
+        }
+      </div>
+    }
+  </section>
+</div>

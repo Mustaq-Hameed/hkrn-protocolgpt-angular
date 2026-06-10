@@ -1,0 +1,17 @@
+<div class="pgpt-critique" [class.pgpt-critique--resolved]="critique().resolved">
+  <div class="pgpt-critique__head">
+    <span class="pgpt-critique__severity" [class]="'pgpt-critique__severity--' + critique().severity">
+      {{ critique().severity }}
+    </span>
+    <span class="pgpt-critique__author">{{ critique().author }}</span>
+    @if (critique().resolved) {
+      <span class="pgpt-critique__resolved-tag">Resolved</span>
+    }
+  </div>
+  <p class="pgpt-critique__message">{{ critique().message }}</p>
+  @if (!critique().resolved) {
+    <button type="button" class="pgpt-critique__resolve" (click)="resolve.emit(critique().id)">
+      Mark resolved
+    </button>
+  }
+</div>

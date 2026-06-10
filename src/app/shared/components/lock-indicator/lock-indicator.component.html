@@ -1,0 +1,13 @@
+<span class="pgpt-lock" role="status">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke-linecap="round" />
+  </svg>
+  @if (lockedBy(); as by) {
+    <span class="pgpt-lock__text">
+      Locked by {{ by }}@if (lockedAt(); as at) {<span class="pgpt-lock__time"> · {{ at | relativeDate }}</span>}
+    </span>
+  } @else {
+    <span class="pgpt-lock__text">Locked</span>
+  }
+</span>

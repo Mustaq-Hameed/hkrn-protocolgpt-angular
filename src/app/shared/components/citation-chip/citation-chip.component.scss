@@ -1,0 +1,42 @@
+:host {
+  display: inline-flex;
+}
+
+.pgpt-citation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2) 2px 2px;
+  border-radius: var(--radius-pill);
+  background: var(--ai-accent-bg);
+  border: 1px solid transparent;
+  color: var(--ai-citation);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  max-inline-size: 220px;
+  transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    border-color: var(--ai-citation);
+  }
+
+  &__index {
+    display: grid;
+    place-items: center;
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    border-radius: var(--radius-pill);
+    background: var(--ai-citation);
+    color: #fff;
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__source {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

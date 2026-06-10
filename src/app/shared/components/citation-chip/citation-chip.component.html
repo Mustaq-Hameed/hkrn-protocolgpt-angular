@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="pgpt-citation-chip"
+  (click)="selectCitation.emit(citation())"
+  [attr.title]="citation().snippet"
+>
+  <span class="pgpt-citation-chip__index">{{ citation().index }}</span>
+  <span class="pgpt-citation-chip__source">{{ citation().source }}</span>
+</button>

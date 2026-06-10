@@ -1,0 +1,8 @@
+@for (item of items(); track item) {
+  <span
+    class="pgpt-skeleton"
+    [class]="'pgpt-skeleton--' + variant()"
+    [style.width]="width()"
+  ></span>
+}
+<span class="pgpt-sr-only">Loading…</span>

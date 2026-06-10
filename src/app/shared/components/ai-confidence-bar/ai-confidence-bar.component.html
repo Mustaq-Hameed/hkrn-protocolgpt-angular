@@ -1,0 +1,15 @@
+<div class="pgpt-confidence" [class]="'pgpt-confidence--' + tier()">
+  <div
+    class="pgpt-confidence__track"
+    role="progressbar"
+    [attr.aria-valuenow]="percent()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-label]="'AI confidence ' + percent() + ' percent'"
+  >
+    <div class="pgpt-confidence__fill" [style.width.%]="percent()"></div>
+  </div>
+  @if (showLabel()) {
+    <span class="pgpt-confidence__value">{{ percent() }}%</span>
+  }
+</div>

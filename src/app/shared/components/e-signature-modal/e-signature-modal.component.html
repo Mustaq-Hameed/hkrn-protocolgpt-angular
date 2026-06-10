@@ -1,0 +1,70 @@
+@if (open()) {
+  <div class="pgpt-esig">
+    <div class="pgpt-esig__scrim" (click)="onCancel()" aria-hidden="true"></div>
+
+    <div
+      class="pgpt-esig__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="esig-title"
+      cdkTrapFocus
+      cdkTrapFocusAutoCapture
+    >
+      <header class="pgpt-esig__header">
+        <span class="pgpt-esig__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17c3-6 5-6 8 0s5 6 8 0M3 21h18" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="pgpt-esig__title" id="esig-title">Electronic signature</h2>
+          <p class="pgpt-esig__subtitle">21 CFR Part 11 — re-enter your password to sign.</p>
+        </div>
+      </header>
+
+      <dl class="pgpt-esig__facts">
+        <div>
+          <dt>Signer</dt>
+          <dd>{{ signerName() || 'Current user' }}</dd>
+        </div>
+        <div>
+          <dt>IP address</dt>
+          <dd class="pgpt-mono">{{ ipAddress() }}</dd>
+        </div>
+      </dl>
+
+      <form class="pgpt-esig__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="pgpt-field">
+          <label class="pgpt-field__label" for="esig-meaning">Signature meaning</label>
+          <select id="esig-meaning" class="pgpt-field__select" formControlName="meaning">
+            @for (m of meanings; track m) {
+              <option [value]="m">{{ m }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="pgpt-field">
+          <label class="pgpt-field__label" for="esig-password">Password</label>
+          <input
+            id="esig-password"
+            type="password"
+            class="pgpt-field__input"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            [attr.aria-invalid]="passwordInvalid"
+            [attr.aria-describedby]="passwordInvalid ? 'esig-error' : null"
+          />
+          @if (passwordInvalid) {
+            <p class="pgpt-field__error" id="esig-error">Enter your password (min 8 characters).</p>
+          }
+        </div>
+
+        <div class="pgpt-esig__actions">
+          <button type="button" class="pgpt-btn pgpt-btn--ghost" (click)="onCancel()">Cancel</button>
+          <button type="submit" class="pgpt-btn pgpt-btn--primary">Sign &amp; approve</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

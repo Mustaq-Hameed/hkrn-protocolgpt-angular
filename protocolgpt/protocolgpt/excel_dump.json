@@ -1,0 +1,914 @@
+[
+  {
+    "Data Sources ": "TITLE/TOPIC",
+    "https://www.ich.org/\n": "SUBTOPICS",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "SIMPLE EXPLANATION",
+    "Unnamed: 3": "EXAMPLE USECASE",
+    "Unnamed: 4": "GUIDELINE SOURCES",
+    "Unnamed: 5": "SECTION FILLED BY\n(User/Agent)"
+  },
+  {
+    "Data Sources ": "",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "FRONT MATTER",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "TITLE PAGE",
+    "https://www.ich.org/\n": "Protocol Title\nProtocol number\nInvestigational Product\nActive Ingredient\nStudy Phase\nIND Number\nEudraCT Number\nClinicalTrials.gov Identifier\nSponsor Name and Address\nProtocol Version Number\nProtocol Date\nConfidentiality Statement",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Protocol Title \u2013 Name of the clinical study.\nProtocol Number \u2013 Unique identification code for the study.\nInvestigational Product \u2013 Drug or treatment being tested.\nActive Ingredient \u2013 Main substance responsible for the treatment effect.\nStudy Phase \u2013 Stage of clinical trial development (Phase 1, 2, 3, or 4).\nIND Number \u2013 FDA-assigned number for Investigational New Drug application.\nEudraCT Number \u2013 European clinical trial registration number.\nClinicalTrials.gov Identifier \u2013 Unique trial registration ID (NCT number).\nSponsor Name and Address \u2013 Details of the organization conducting/funding the study.\nProtocol Version Number \u2013 Current version of the protocol document.\nProtocol Date \u2013 Date of the current protocol version.\nConfidentiality Statement \u2013 Indicates the document contains confidential information.",
+    "Unnamed: 3": "Protocol Title \u2013 Study of XYZ Drug in Diabetes\nProtocol Number \u2013 XYZ-001\nInvestigational Product \u2013 XYZ Capsule\nActive Ingredient \u2013 Metformin\nStudy Phase \u2013 Phase 2\nIND Number \u2013 IND 145678\nEudraCT Number \u2013 2026-000123\nClinicalTrials.gov ID \u2013 NCT01234567\nSponsor \u2013 ABC Pharma, India\nProtocol Version \u2013 V2.0\nProtocol Date \u2013 22-May-2026\nConfidentiality Statement \u2013 This document contains confidential sponsor information and should not be shared without permission.",
+    "Unnamed: 4": "ICH E6(R3), GCP, FDA",
+    "Unnamed: 5": "User Mandatory"
+  },
+  {
+    "Data Sources ": "Protocol Amendment History",
+    "https://www.ich.org/\n": "Amendment Number\nAmendment Date\nSummary of Changes\nRationale for Changes",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Amendment Number \u2013 A unique number assigned to each protocol update.\nAmendment Date \u2013 The date the protocol update was made.\nSummary of Changes \u2013 Brief details of what was changed in the protocol.\nRationale for Changes \u2013 The reason for making the changes.",
+    "Unnamed: 3": "Amendment Number \u2013 Amendment 01\nAmendment Date \u2013 22-May-2026\nSummary of Changes \u2013 Updated inclusion criteria\nRationale for Changes \u2013 To improve patient selection",
+    "Unnamed: 4": "ICH E6(R3), GCP, FDA",
+    "Unnamed: 5": "User Mandatory"
+  },
+  {
+    "Data Sources ": "SPONSOR APPROVAL SIGNATURE PAGE",
+    "https://www.ich.org/\n": "Sponsor Signatories\nMedical Director\nClinical Lead\nRegulatory Affairs Representative\nBiometrics Representative\nPharmacovigilance Representative",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Sponsor Signatories \u2013 Authorized people from the sponsor company who approve the protocol.\nMedical Director \u2013 Person responsible for medical oversight of the study.\nClinical Lead \u2013 Person managing the clinical trial activities.\nRegulatory Affairs Representative \u2013 Person handling regulatory submissions and compliance.\nBiometrics Representative \u2013 Person responsible for statistics and data analysis.\nPharmacovigilance Representative \u2013 Person responsible for drug safety monitoring and adverse event reporting.",
+    "Unnamed: 3": "Sponsor Signatories \u2013 XYZ Pharma Approval Team\nMedical Director \u2013 Dr. X\nClinical Lead \u2013 ABC\nRegulatory Affairs Representative \u2013 EFG\nBiometrics Representative \u2013 HIJ\nPharmacovigilance Representative \u2013 MNO",
+    "Unnamed: 4": "ICH E6(R3), GCP, FDA",
+    "Unnamed: 5": "User Mandatory"
+  },
+  {
+    "Data Sources ": "INVESTIGATOR\u2019S AGREEMENT",
+    "https://www.ich.org/\n": "Investigator Commitment Statement\nGCP Compliance Statement\nInvestigator Signature\nSite Information",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Investigator Commitment Statement \u2013 Confirms the investigator agrees to follow the study protocol.\nGCP Compliance Statement \u2013 Confirms the study follows Good Clinical Practice guidelines.\nInvestigator Signature \u2013 Signature of the main study doctor/investigator.\nSite Information \u2013 Details of the hospital or clinic where the study is conducted.",
+    "Unnamed: 3": "Investigator Commitment Statement \u2013 I agree to conduct the study according to the approved protocol.\nGCP Compliance Statement \u2013 This study will follow ICH-GCP guidelines.\nInvestigator Signature \u2013 Dr. X\nSite Information \u2013 City Hospital Research Center, Hyderabad, India",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": "User Mandatory"
+  },
+  {
+    "Data Sources ": "STUDY EMERGENCY CONTACT INFORMATION",
+    "https://www.ich.org/\n": "Medical Monitor Contacts\nSAE Reporting Contacts\nEmergency Medical Contacts\nSponsor Contacts\nCRO Contacts\nProduct Complaint Reporting Contacts",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Medical Monitor Contacts \u2013 Contact details of the doctor responsible for medical oversight of the study.\nSAE Reporting Contacts \u2013 Contact information for reporting Serious Adverse Events (SAEs).\nEmergency Medical Contacts \u2013 Emergency contact details for urgent medical situations during the study.\nSponsor Contacts \u2013 Contact information of the sponsor company managing the study.\nCRO Contacts \u2013 Contact details of the Contract Research Organization supporting the study.\nProduct Complaint Reporting Contacts \u2013 Contact information for reporting issues or complaints about the study drug/product.",
+    "Unnamed: 3": "Medical Monitor Contacts \u2013 Dr. Y\nSAE Reporting Contacts \u2013 safety@company.com\nEmergency Medical Contacts \u2013 Emergency Helpline\nSponsor Contacts \u2013 XYZ Pharma\nCRO Contacts \u2013 ABC CRO Services\nProduct Complaint Reporting Contacts \u2013 complaints@company.com\n\n",
+    "Unnamed: 4": "ICH E6(R3), FDA/EMA",
+    "Unnamed: 5": "User Mandatory"
+  },
+  {
+    "Data Sources ": "List of Abbreviations ",
+    "https://www.ich.org/\n": "All acronyms used in the document listed A\u2013Z",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "An alphabetical glossary defining every abbreviation in the protocol so anyone read it",
+    "Unnamed: 3": "AE = Adverse Event, DSMB = Data Safety Monitoring Board",
+    "Unnamed: 4": "ICH E3, ICH E6(R3)",
+    "Unnamed: 5": "Agent Auto-fill"
+  },
+  {
+    "Data Sources ": "Protocol Synopsis",
+    "https://www.ich.org/\n": "Study ID, Objectives, Endpoints, Design, Population, Treatment, Assessments, Statistics",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A structured 1\u20132 page summary of the entire protocol.",
+    "Unnamed: 3": "Objective: To evaluate XYZ vs. placebo on HbA1c reduction at 24 weeks \nDesign: Randomized, double-blind, 1:1 | N=200 | Primary Endpoint: Change from baseline in HbA1c | Phase 2",
+    "Unnamed: 4": "ICH E3, ICH E6(R3)",
+    "Unnamed: 5": "Agent Auto-fill"
+  },
+  {
+    "Data Sources ": "",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "1. INTRODUCTION",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "1.1 Disease Background",
+    "https://www.ich.org/\n": "1.1.1 Disease Overview\n1.1.2 Epidemiology\n1.1.3 Current Standard of Care\n1.1.4 Unmet Medical Need",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The scientific background section explaining what the disease is, how common it is, how it is currently treated, and why there is still a need for new treatments.",
+    "Unnamed: 3": "Type 2 Diabetes: affects 537 million adults globally \nCurrent SOC: metformin, GLP-1 agonists, insulin \nUnmet need: 40% of patients fail to reach HbA1c target <7% on existing treatments, highlighting a significant gap",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.1.1 Disease Overview",
+    "https://www.ich.org/\n": "Pathophysiology, Disease Staging, Natural History, MOA Linkage",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A clear scientific description of the disease mechanism \nwhat goes wrong biologically, how the disease progresses, and how the drug's mechanism is expected to fix it.",
+    "Unnamed: 3": "Type 2 Diabetes: insulin resistance + progressive beta-cell failure \u2192 hyperglycemia \u2192 micro/macrovascular complications\nDrug XYZ targets the GLP-1 receptor, stimulating insulin secretion in a glucose-dependent manner.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.1.2 Epidemiology",
+    "https://www.ich.org/\n": "Global & Regional Prevalence, Demographics,\nEconomic Burden, QoL Impact",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Numbers that show how big the problem is: how many people are affected, \nin which populations, and what the human and financial cost is.",
+    "Unnamed: 3": "T2DM: 537 million adults globally (IDF 2021), rising to 783 million by 2045. US prevalence: 11.3% of adults. Annual economic cost: $327 billion in US (direct + indirect). \nPatients with T2DM have 2\u00d7 higher cardiovascular mortality than non-diabetics.",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.1.3 Current Standard of Care",
+    "https://www.ich.org/\n": "Approved Therapies, Clinical Guidelines, \nLimitations",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "What treatments are already available, what guidelines say about their use, \nand critically where they fall short.",
+    "Unnamed: 3": "1st line: Metformin (ADA/EASD 2023 guidelines) \n2nd line: GLP-1 RA, SGLT-2 inhibitors, DPP-4 inhibitors Limitation: 40% of patients remain above HbA1c 7% target; GI side effects limit GLP-1 use in 25% of patients",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.1.4 Unmet Medical Need",
+    "https://www.ich.org/\n": "Treatment Gaps, % Non-Responders,\nPatient Subgroups",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The specific gap Drug XYZ aims to fill. This justifies why regulators should consider approving a new drug it must be better, safer, or help patients who don't respond to current options.",
+    "Unnamed: 3": "40% of T2DM patients fail metformin + 2nd-line therapy. Patients with eGFR <30 cannot use SGLT-2 inhibitors. \nDrug XYZ offers a novel mechanism not dependent on renal excretion, specifically filling this subgroup's unmet need.",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.2 Investigational Product Background",
+    "https://www.ich.org/\n": "1.2.1 Product Description\n1.2.2 Mechanism of Action\n1.2.3 Nonclinical Experience\n1.2.4 Clinical Experience",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Everything known about the drug being tested: what it is chemically, how it works, what happened in animal studies, and what happened in prior human studies.",
+    "Unnamed: 3": "Drug XYZ: oral small molecule, dual GIP/GLP-1 receptor agonist. Nonclinical: effective in db/db mice at 10 mg/kg.\nPhase 1: safe up to 50 mg/day in 60 healthy volunteers; t\u00bd = 24h supports once-daily dosing.",
+    "Unnamed: 4": "ICH M3, ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.2.1 Product Description",
+    "https://www.ich.org/\n": "Chemical Name, CAS, Molecular Weight, Dosage Form, Strength",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The drug's complete pharmaceutical ID card its chemical name, what it looks like, what form it comes in,and who makes it.",
+    "Unnamed: 3": "INN: xyzaglutide | CAS: 987654-32-1 | MW: 421.3 g/mol\nForm: white, film-coated tablet | Strengths: 10 mg, 25 mg | Manufacturer: ABC Pharma GmbH, Germany",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.2.2 Mechanism of Action",
+    "https://www.ich.org/\n": "Target, Binding, Selectivity, Pathway, \nTherapeutic Link",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "How the drug actually works at the molecular level which protein it binds to, \nwhat that causes biologically, and how that biological change treats the disease.",
+    "Unnamed: 3": "T2DM: 537 million adults globally (IDF 2021), rising to 783 million by 2045. US prevalence: 11.3% of adults. \nAnnual economic cost: $327 billion in US (direct + indirect). Patients with T2DM have 2\u00d7 higher cardiovascular mortality than non-diabetics.",
+    "Unnamed: 4": "ICH M3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.2.3 Nonclinical Experience",
+    "https://www.ich.org/\n": "Pharmacology, ADME, Toxicology, Safety Pharmacology, Safety Margins",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Results from animal and lab studies showing the drug works as intended and is safe enough to give to humans. This section is reviewed by regulators to approve the IND.",
+    "Unnamed: 3": "Efficacy: db/db mice 10 mg/kg \u2192 35% HbA1c reduction.\nNOAEL (rat 6-month): 100 mg/kg (30\u00d7 human exposure). Genotoxicity: negative (Ames, MN). Cardiac safety: no QTc effect in hERG or in vivo at 50\u00d7 therapeutic Cmax.",
+    "Unnamed: 4": "ICH M3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.2.4 Clinical Experience",
+    "https://www.ich.org/\n": "Phase 1 Data, Prior Studies, Safety Summary, \nCurrent IB Version",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A summary of all prior human studies what doses were tested, how many people got the drug, what safety findings emerged, and what efficacy signals were seen.",
+    "Unnamed: 3": "Phase 1 (n=60, healthy volunteers): doses 1\u201350 mg, t\u00bd=24h, dose-proportional PK, most common AE: mild nausea (15%), no SAEs. MTD not reached at 50 mg. Current IB: Version 3.0, dated 01 Nov 2024.",
+    "Unnamed: 4": "ICH E8(R1), ICH E3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.3 Scientific Rationale",
+    "https://www.ich.org/\n": "1.3.1 Study Rationale\n1.3.2 Benefit-Risk Assessment\n1.3.3 Dose Selection Rationale",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The logical argument for WHY this specific study should be done now, why the benefit outweighs the risk, and why the chosen doses are the right ones to test.",
+    "Unnamed: 3": "Rationale: Phase 1 showed safe PK/PD at 10\u201325 mg. Phase 2 at 10 mg and 25 mg will define dose-response for HbA1c reduction. B-R: expected HbA1c \u22121.2% benefit vs. mild nausea risk (manageable). 25 mg = ~80% receptor occupancy from PK/PD model.",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "1.4 Quality by Design (QbD)",
+    "https://www.ich.org/\n": "1.4.1 Critical-to-Quality Factors\n1.4.2 Risk-Based Quality Management",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A structured way of designing the study to proactively identify and prevent quality failures, rather than just catching problems after they happen. Required by ICH E8(R1).",
+    "Unnamed: 3": "CtQ Factors: primary endpoint data completeness (>90% target), randomization integrity (0 errors), SAE reporting within 24h. Risk: patient recruitment at small sites \u2192 mitigation: central monitoring KRI dashboard with weekly site performance reviews.",
+    "Unnamed: 4": "ICH E8(R1), ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                 2. STUDY OBJECTIVES AND ENDPOINTS",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "ICH E6(R3), ICH E9(R1)",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "2.1 Primary Objectives",
+    "https://www.ich.org/\n": "2.1.1 Primary Efficacy\n2.1.2 Primary Safety",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The main questions the study MUST answer. The primary efficacy objective drives the sample size calculation and is the basis for regulatory approval. The primary safety objective ensures participant protection.",
+    "Unnamed: 3": "Efficacy: 'To evaluate the effect of Drug XYZ (10 mg and 25 mg QD) vs. placebo on change from baseline in HbA1c at Week \n24 in adults with T2DM.' Safety: 'To evaluate the safety and tolerability as assessed by incidence and severity of TEAEs.'",
+    "Unnamed: 4": "ICH E6(R3), ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "2.2 Secondary Objectives",
+    "https://www.ich.org/\n": "2.2.1 Secondary Efficacy\n2.2.2 Secondary Safety",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Additional important questions that provide context for the primary results and may support additional labeling claims. Tested in a pre-specified hierarchical order to control false-positive risk.",
+    "Unnamed: 3": "Efficacy: 'To evaluate the effect of Drug XYZ on fasting plasma glucose at Week 24.' Safety: 'To evaluate change from baseline in QTcF interval' and 'incidence of hypoglycemia episodes (blood glucose <70 mg/dL).'",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "2.3 Exploratory Objectives",
+    "https://www.ich.org/\n": "2.3.1 Biomarker\n2.3.2 PK/PD\n2.3.3 Quality of Life",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Questions that generate hypotheses for future studies. Results are reported descriptively they don't determine approval but may guide next steps.",
+    "Unnamed: 3": "Biomarker: 'To explore whether baseline GLP-1 receptor expression levels predict HbA1c response to Drug XYZ.\n' QoL: 'To assess change from baseline in diabetes-specific quality of life using the DQOL questionnaire at Week 24.'",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "2.4 Endpoints",
+    "https://www.ich.org/\n": "2.4.1 Primary\n2.4.2 Key Secondary\n2.4.3 Secondary\n2.4.4 Exploratory\n2.4.5 Safety\n2.4.6 PK\n2.4.7 PD\n2.4.8 Biomarker",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The precise, measurable outcomes that answer each objective. An endpoint must be specific enough that any trained person at any site worldwide would collect exactly the same data.",
+    "Unnamed: 3": "Primary: 'Change from baseline in HbA1c (%) at Week 24, assessed by central laboratory using HPLC method. ' Key Secondary: 'Proportion of participants achieving HbA1c <7.0% at Week 24.' Safety: 'Incidence of Grade \u22653 TEAEs by CTCAE v5.0.'",
+    "Unnamed: 4": "ICH E3, ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                                 3. STUDY DESIGN",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "       ICH E8(R1), ICH E6(R3           Agent Suggest / Recommend",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "3.1 Overall Study Design",
+    "https://www.ich.org/\n": "Study Type, Key Design Features, Arms, \nRationale",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The 'blueprint' of the entire study in one paragraph what kind of study it is, how participants are assigned to treatment, whether it's blinded, and how many groups there are.",
+    "Unnamed: 3": "A Phase 2, randomized, double-blind, placebo-controlled, parallel-group, dose-ranging study of Drug XYZ (10 mg QD and 25 mg QD) vs. placebo in 210 adults with T2DM inadequately controlled on metformin monotherapy, conducted at 30 sites across the US and EU.'",
+    "Unnamed: 4": "ICH E8(R1), ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.2 Study Schema",
+    "https://www.ich.org/\n": "Visual Flow Diagram: Screening \u2192 Treatment \u2192Follow-up",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A picture (flow diagram) showing the entire patient journey from first visit to last visit, with all key time points, arms, and N per group labeled. Required by ethics committees.",
+    "Unnamed: 3": "[Screening: 4 weeks (Days -28 to -1)] \u2192 [Randomization Day 1: 1:1:1] \u2192 [Treatment: 24 weeks, 3 arms: XYZ 10 mg / XYZ 25 mg / Placebo] \u2192 [Follow-up: 4 weeks (Week 25\u201328)]",
+    "Unnamed: 4": "ICH E3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.3 Study Periods",
+    "https://www.ich.org/\n": "3.3.1 Screening\n3.3.2 Run-in\n3.3.3 Treatment\n3.3.4 Follow-up\n3.3.5 Extension",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Each distinct phase of a participant's time in the study,from the first assessment to the final contact.",
+    "Unnamed: 3": "Screening: 4 weeks (eligibility check) | Run-in: 2-week placebo run-in to confirm compliance Treatment: 24 weeks (XYZ or placebo) | Follow-up: 4 weeks safety monitoring | Extension: 52-week open-label extension for responders",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.3.1 Screening Period",
+    "https://www.ich.org/\n": "Duration, Procedures, Re-screen Policy, ICF",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The period before enrollment where patients are checked to make sure they qualify. The very first step is always signing the informed consent form NO procedures before consent.",
+    "Unnamed: 3": "Duration: up to 28 days (Days -28 to -1) Procedures: ICF signing (Day -28), labs, HbA1c, ECG, physical exam, medical history Re-screen: permitted once if single criterion missed | Baseline labs must be within 7 days of Day 1",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.3.2 Run-in Period",
+    "https://www.ich.org/\n": "Purpose, Duration, Medications, Compliance Check",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "An optional 'warm-up' period before randomization used to stabilize patients on background therapy, wash out prior drugs, or verify that the patient can comply with the study requirements.",
+    "Unnamed: 3": "2-week single-blind placebo run-in.Purpose: confirm metformin dose stability \u2265500 mg/day for \u22658 weeks and verify patient can comply with daily tablet dosing (compliance \u226580% on pill count at end of run-in required to proceed to randomization).",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.3.3 Treatment Period",
+    "https://www.ich.org/\n": "Duration, Visits, Assessments, IP Administration",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The main part of the study where patients receive the actual investigational drug or placebo. The primary endpoint is usually assessed at the end of this period.",
+    "Unnamed: 3": "24 weeks. Visits: Week 1, 2, 4, 8, 12, 16, 20, 24. At each visit: compliance check, vitals, labs. HbA1c measured at Weeks 12 and 24. PK sampling at Weeks 4 and 12. Doses taken QD with morning meal.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.3.4 Follow-up Period",
+    "https://www.ich.org/\n": "Duration, Visit Type, Purpose, Safety Focus",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A monitoring period AFTER the last dose. Used to check that any side effects have resolved and that there are no delayed safety signals.",
+    "Unnamed: 3": "4 weeks (Weeks 25\u201328). 1 clinic visit at Week 28. Assessments: AE status, labs, vital signs, physical exam. Purpose: confirm resolution of any drug-related AEs before study close-out.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.3.5 Extension Period",
+    "https://www.ich.org/\n": "Eligibility, Dose, Duration, Separate Consent",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "An optional continuation phase where patients who responded well can keep getting the drug, providing longer-term safety and efficacy data.",
+    "Unnamed: 3": "52-week open-label extension. Eligibility: completed 24-week treatment + HbA1c responder (reduction \u22650.5%). All participants receive Drug XYZ 25 mg QD. Separate extension ICF required before entry.",
+    "Unnamed: 4": "ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.4 Study Population",
+    "https://www.ich.org/\n": "Target Population, Disease Characteristics, \nAge Group",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Defines the type of patients eligible for the study.",
+    "Unnamed: 3": "Adults aged 18\u201375 years diagnosed with ALS.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.4.1 Inclusion Criteria",
+    "https://www.ich.org/\n": "Disease Confirmation, Consent, Baseline \nRequirements",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Conditions participants MUST meet to join the study.",
+    "Unnamed: 3": "Confirmed ALS diagnosis and ability to provide informed consent.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.4.2 Exclusion Criteria",
+    "https://www.ich.org/\n": "Safety Risks, Prior Treatments, Comorbidities",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Conditions that prevent participants from participating in the study.",
+    "Unnamed: 3": "Severe respiratory disease or recent investigational drug exposure.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.5 Number of Subjects",
+    "https://www.ich.org/\n": "Total Enrollment, Subjects per Arm, \nReplacement Rules",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Defines planned number of participants in the study.",
+    "Unnamed: 3": "Approximately 250 subjects randomized equally into treatment groups.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.6 Study Centers",
+    "https://www.ich.org/\n": "Site Locations, Geographic Regions, \nInvestigators",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Defines where the study is conducted and participating centers.",
+    "Unnamed: 3": "Conducted across 30 neurology centers in North America and Europe.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.7 Randomization",
+    "https://www.ich.org/\n": "System, Ratio, Timing, Stratification",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The process of randomly assigning patients to treatment groups so that the comparison between groups is fair and not biased by the investigator's choices.",
+    "Unnamed: 3": "Randomized 1:1:1 via IVRS (Interactive Voice Response System). Randomization call made on Day 1 AFTER baseline assessments are complete. Stratified by: HbA1c at screening (<8.5% vs. \u22658.5%) and region (US vs. EU).",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.8 Stratification",
+    "https://www.ich.org/\n": "Disease Severity, Region, Prior Treatment",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Balances important patient characteristics across treatment groups.",
+    "Unnamed: 3": "Stratified by ALSFRS-R score and geographic region.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.9 Blinding Procedures",
+    "https://www.ich.org/\n": "Level of Blind, Maintenance, Emergency \nUnblinding",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Keeping treatment assignment secret from participants and/or \nstudy staff to prevent bias in outcomes assessment or patient behavior.",
+    "Unnamed: 3": "Double-blind: neither participant nor site staff know treatment assignment. Matching placebo identical in appearance to active tablets. Sealed emergency code envelopes kept at each site for medical emergencies only. Sponsor team also blinded until database lock.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.11 Dose Escalation Strategy",
+    "https://www.ich.org/\n": "3.11.1 Cohort Escalation\n3.11.2 Staggered Dosing\n3.11.3 Dose-Limiting Toxicity",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "For Phase 1 studies: the rules for how and when the dose can be increased from one group to the next,  ensuring safety is confirmed before anyone gets a higher dose.",
+    "Unnamed: 3": "Phase 1 cohorts: 1 mg \u2192 5 mg \u2192 10 mg \u2192 25 mg \u2192 50 mg. Each cohort: N=8 (6 active + 2 placebo). Stagger: 2 sentinel patients dosed; remaining 6 dosed after 7-day safety review by SRC. DLT: Grade 3+ nausea or any Grade 4 AE within Day 1\u201328.",
+    "Unnamed: 4": "ICH M3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.14 Stopping Rules",
+    "https://www.ich.org/\n": "3.14.1 Safety\n3.14.2 Dose Suspension\n3.14.3 Early Termination",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Pre-defined safety 'red lines' \u2014 if crossed, dosing must stop immediately. Designed to protect patients from unacceptable harm.",
+    "Unnamed: 3": "Individual stop: QTcF >500 ms or Grade 4 ALT elevation. Cohort suspension: \u22652/6 patients with DLT \u2192 SRC convenes within 48h. Study termination: \u22655 unexpected SAEs judged possibly related within 30-day period \u2192 sponsor notifies FDA within 15 days.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "3.16 Data Monitoring Committee",
+    "https://www.ich.org/\n": "3.16.1 Responsibilities\n3.16.2 Review Frequency\n3.16.3 DMC Charter",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "An independent group of doctors and statisticians who review unblinded safety data on behalf of participants. They can recommend stopping the study if it becomes unsafe.",
+    "Unnamed: 3": "DMC: 3 members (2 independent physicians, 1 independent biostatistician). Reviews: after 25%, 50%, and 75% of participants complete Week 12. Can recommend: continue / modify / stop. DMC Charter finalized before study start.",
+    "Unnamed: 4": "ICH E6(R3), FDA Guidance",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                                4. STUDY POPULATION",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "4.1 Inclusion Criteria",
+    "https://www.ich.org/\n": "Age, Diagnosis, Disease Severity, Lab Values, Consent",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The list of requirements a patient MUST meet to join the study. ALL criteria must be satisfied \u2014 like a checklist where every box must be ticked.",
+    "Unnamed: 3": "1. Age 18\u201375 years | 2. T2DM diagnosis \u22656 months | 3. HbA1c 7.5%\u201310.5% at screening | 4. On stable metformin \u2265500 mg/day for \u22658 weeks | 5. BMI 22\u201340 kg/m\u00b2 | 6. eGFR \u226545 mL/min/1.73m\u00b2 | 7. Signed ICF",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "4.2 Exclusion Criteria",
+    "https://www.ich.org/\n": "Prior Therapy, Comorbidities, Lab Limits, Pregnancy, Prohibited Drugs",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The list of reasons a patient CANNOT join. If ANY single criterion applies, the patient is excluded \u2014 even if they meet all inclusion criteria.",
+    "Unnamed: 3": "1. Type 1 DM or insulin-requiring T2DM | 2. Prior GLP-1 agonist within 3 months | 3. ALT/AST >2\u00d7 ULN at screening | 4. Heart failure NYHA Class III/IV | 5. Active malignancy | 6. Pregnancy or breastfeeding | 7. Strong CYP3A4 inhibitor within 14 days",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "4.3 Lifestyle Restrictions",
+    "https://www.ich.org/\n": "Diet, Alcohol, Exercise, Compliance Behaviors",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Behaviors participants must follow or avoid during the study to prevent the results from being affected by outside factors.",
+    "Unnamed: 3": "Avoid grapefruit/grapefruit juice (strong CYP3A4 inhibitor) throughout study. Alcohol: \u226414 units/week for men, \u22647 units/week for women. Maintain stable diet and exercise throughout study. No new formal exercise program started during treatment period.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "4.4 Contraception Requirements",
+    "https://www.ich.org/\n": "WOCBP Definition, Acceptable Methods, Duration Post-Dose",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Rules about preventing pregnancy during the study because the drug may be harmful to an unborn baby. Based on reproductive toxicology data.",
+    "Unnamed: 3": "WOCBP: must use 2 forms of highly effective contraception (e.g., oral hormonal + condom) from screening through 30 days after last dose. Male participants: condom use required through 90 days after last dose. Negative serum pregnancy test required on Day 1 before dosing.",
+    "Unnamed: 4": "ICH M3, FDA Reproductive \nGuidance",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "4.5 Washout Requirements",
+    "https://www.ich.org/\n": "Prior Therapy, Duration, Calculation Method",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "How long a patient must have stopped taking certain previous medications before they can start the study, to avoid interference from those drugs.",
+    "Unnamed: 3": "GLP-1 receptor agonists: \u226512 weeks washout | Other antidiabetic agents (except metformin): \u22654 weeks | Strong CYP3A4 inhibitors/inducers: \u226514 days or 5 half-lives (whichever longer) | Biologic agents: \u22655 half-lives | Insulin: \u22658 weeks",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "4.7 Participant Withdrawal Criteria",
+    "https://www.ich.org/\n": "Mandatory, Voluntary, Investigator-Initiated, Post-Withdrawal",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The specific situations that require a patient to stop the study, and what data must still be collected after they stop.",
+    "Unnamed: 3": "Mandatory: pregnancy detected, QTcF >500 ms (confirmed), Grade 4 hepatotoxicity. Voluntary: patient request at any time (no penalty). After withdrawal: Early Termination visit required within 7 days of last dose, safety follow-up for 4 weeks. All ongoing AEs followed to resolution.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                              5. ENROLLMENT AND RANDOMIZATION",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "5.2 Informed Consent Procedures",
+    "https://www.ich.org/\n": "Who, Language, LAR, Re-consent",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The process of making sure a patient truly understands what they're agreeing to before any study procedure. Consent must be voluntary, informed, and documented \u2014 it is a core patient right.",
+    "Unnamed: 3": "Study coordinator explains study in patient's native language using approved ICF (English or translated version). Patient given \u226524h to decide. ICF signed and dated by patient AND PI before any screening assessments. Re-consent required if Amendment 1 changes patient-risk procedures.",
+    "Unnamed: 4": "ICH E6(R3), Declaration of \nHelsinki",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "5.5 Randomization Procedures",
+    "https://www.ich.org/\n": "IVRS Call, Timing, Output, Backup",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The actual step-by-step process for assigning a patient to a treatment group using a central computer system, ensuring the assignment is truly random and unpredictable.",
+    "Unnamed: 3": "After confirming ALL eligibility criteria met and baseline assessments complete, site coordinator calls IVRS (1-800-XXX-XXXX). Enters: Site ID, Patient screening number, HbA1c stratum, Region stratum. IVRS outputs: Randomization number + Treatment Kit ID. Kit collected from site pharmacy for first dose.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "5.8 Emergency Unblinding Procedures",
+    "https://www.ich.org/\n": "Medical Necessity Criterion, Mechanism, Documentation, Notification",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "How to reveal a patient's treatment assignment in a medical emergency when knowing the drug is essential for treatment. This is tightly controlled \u2014 not to be done out of curiosity.",
+    "Unnamed: 3": "PI calls Medical Monitor: +1-800-555-0100. If unreachable AND immediate life-threatening emergency: PI opens sealed emergency envelope in site regulatory binder. Documents reason, date, time. Sponsor notified within 24h. FDA/IRB notified per applicable requirements.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                             6. STUDY TREATMENT",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "ICH M3, ICH E6(R3)",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "6.1 Investigational Product",
+    "https://www.ich.org/\n": "6.1.1 Description\n6.1.2 Formulation\n6.1.3 Packaging & Labeling",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Full identification of the drug being studied \u2014 its chemical nature, how it's made into tablets/injections, and how it's packaged so no one knows which patients are getting active drug vs. placebo.",
+    "Unnamed: 3": "Drug XYZ: oral tablet, 10 mg or 25 mg strength. White, round, film-coated, debossed 'XYZ10' or 'XYZ25'. Matching placebo: identical appearance, no active ingredient. Packaged in numbered kits per IVRS allocation. Label: 'INVESTIGATIONAL PRODUCT \u2014 FOR CLINICAL USE ONLY.'",
+    "Unnamed: 4": "ICH M3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "6.2 Dose and Administration",
+    "https://www.ich.org/\n": "6.2.1 Dose Levels\n6.2.2 Route\n6.2.3 Frequency\n6.2.4 Titration",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Precisely how the drug is given: what dose, how it's taken, how often, and whether the dose changes over time.",
+    "Unnamed: 3": "Arms: Drug XYZ 10 mg QD vs. 25 mg QD vs. placebo QD. Route: oral. Timing: each morning with food, \u00b12 hours. Week 1\u20132 titration: all active arms start at 5 mg QD, increase to full dose at Week 2 to improve GI tolerability. Missed dose: skip if >12h late; never double dose.",
+    "Unnamed: 4": "ICH M3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "6.3 Treatment Compliance",
+    "https://www.ich.org/\n": "Definition, Measurement, Action for Non-compliance",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "How the study team checks whether patients are actually taking the drug as instructed, and what happens if they're not.",
+    "Unnamed: 3": "Acceptable compliance: 75%\u2013125% of planned doses. Measured by: pill count at each clinic visit + eDiary daily dosing confirmation. Compliance <75% for 2 consecutive visits: notify medical monitor, counsel patient. Compliance <60% at any visit: consider withdrawal per PI discretion.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "6.5 Drug Accountability",
+    "https://www.ich.org/\n": "6.5.1 Storage\n6.5.2 Handling\n6.5.3 Disposal\n6.5.4 Logs",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The complete tracking system ensuring the drug is stored correctly, given to the right patients, and properly accounted for from receipt to destruction.",
+    "Unnamed: 3": "Storage: 15\u201325\u00b0C, protected from light, locked cabinet. Temperature logger required; excursion >30\u00b0C for >24h: notify sponsor within 4h. Dispensing log: patient ID, kit #, date, lot #, quantity. Reconciliation at close-out: received=dispensed+returned+destroyed. CRA verifies at each monitoring visit.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                    7. CONCOMITANT MEDICATIONS AND PROCEDURES",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "7.1 Allowed Medications",
+    "https://www.ich.org/\n": "Permitted Drugs, Conditions, Documentation",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Medications patients can continue or start during the study without it being a problem \u2014 including background standard-of-care therapies the patient requires.",
+    "Unnamed: 3": "Allowed: metformin (required background therapy, stable dose), antihypertensives (stable dose \u22654 weeks before Day 1), statins, low-dose aspirin. All medications must be recorded in eCRF from 28 days before Day 1 through study end.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "7.2 Prohibited Medications",
+    "https://www.ich.org/\n": "Prohibited Drugs, Washout, Action if Taken",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Drugs that could interfere with the investigational drug or confound the results and must not be taken during the study.",
+    "Unnamed: 3": "Prohibited during treatment: any GLP-1 agonist, DPP-4 inhibitor, SGLT-2 inhibitor, insulin, sulfonylurea, strong CYP3A4 inhibitors (clarithromycin, itraconazole), St. John's Wort. If patient takes prohibited drug: notify medical monitor within 24h; consider withdrawal.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "7.3 Rescue Medications",
+    "https://www.ich.org/\n": "Trigger, Drug, Dose, Notification, Impact on Analysis",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Pre-approved treatments allowed for specific emergency clinical situations \u2014 like severe hypoglycemia \u2014 without counting as a protocol deviation.",
+    "Unnamed: 3": "Hypoglycemia (BG <54 mg/dL): 15g fast-acting glucose (4 glucose tablets), repeat if BG <70 mg/dL after 15 min. Notify medical monitor for any symptomatic hypoglycemia episode. Rescue use recorded in eCRF. Participants using rescue >2\u00d7/week for 4 consecutive weeks are considered treatment failures.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                             8. STUDY ASSESSMENTS",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "8.1 Schedule of Activities (SoA)",
+    "https://www.ich.org/\n": "All Visits \u00d7 All Assessments Master Table",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The master table of the whole study \u2014 every visit is a column, every test is a row, with a tick showing what happens when. Site staff use this as their primary operational guide for every patient visit.",
+    "Unnamed: 3": "Columns: Screen (Day -28), Day 1, Wk 1, 2, 4, 8, 12, 16, 20, 24 (EOT), Wk 28 (FU). Rows: ICF, vitals, HbA1c, FPG, labs, ECG, physical exam, compliance, AE review, PK sample. \u2713 in each cell showing required items. Footnotes: e.g., 'PK: pre-dose and 2h post-dose at Week 4 only.'",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "8.2 Efficacy Assessments",
+    "https://www.ich.org/\n": "8.2.1 Disease Scales\n8.2.2 Functional\n8.2.3 Imaging\n8.2.4 PROs",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "All the measurements that tell us whether the drug is actually working against the disease.",
+    "Unnamed: 3": "HbA1c (HPLC, central lab, Weeks 12 and 24) | Fasting plasma glucose (local lab, every visit) | 7-point self-monitored blood glucose profile (eDiary, Weeks 4, 12, 24) | Body weight (calibrated scale, every visit) | DQOL questionnaire (ePRO, Weeks 1, 12, 24)",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "8.3 Safety Assessments",
+    "https://www.ich.org/\n": "8.3.1 AEs\n8.3.2 Physical Exam\n8.3.3 Vital Signs\n8.3.4 ECG\n8.3.5 Labs\n8.3.6 Pregnancy\n8.3.7 C-SSRS",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "All measurements monitoring patient safety throughout the study \u2014 detecting side effects, changes in body systems, or lab abnormalities that might indicate harm.",
+    "Unnamed: 3": "AEs: collected at every visit from Day 1 through follow-up. Vitals: BP, HR, weight each visit. ECG: screening, Week 4, 12, 24, follow-up. Labs: CBC, chemistry, LFTs at screening and Weeks 4, 12, 24. Pregnancy test: Day 1 before dosing, then every 4 weeks for WOCBP.",
+    "Unnamed: 4": "ICH E2 Series, ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "8.3.4 ECG Assessments",
+    "https://www.ich.org/\n": "QTcF, Timing, Central Read, Thresholds",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Heart rhythm recordings to detect any effect of the drug on the heart's electrical system \u2014 especially the QT interval, which if prolonged can cause dangerous arrhythmias.",
+    "Unnamed: 3": "12-lead ECG at Screening, Day 1 (pre-dose), and Weeks 4, 12, 24. Triplicate at Screening and Week 4 (within 2 min, Fridericia's correction for QTcF). Central cardiologist read. Alert thresholds: QTcF >450 ms (new finding) \u2192 notify medical monitor; QTcF >500 ms or \u0394QTcF >60 ms \u2192 mandatory individual dose discontinuation.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "8.3.5 Laboratory Assessments",
+    "https://www.ich.org/\n": "Panels, Central Lab, Critical Values",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Blood and urine tests to check organ function and detect drug-related toxicities. Central lab ensures the same result interpretation across all sites worldwide.",
+    "Unnamed: 3": "Hematology: CBC with differential, platelets. Chemistry: Na, K, Cl, bicarb, BUN, creatinine, eGFR, glucose, HbA1c. LFTs: ALT, AST, ALP, GGT, total bilirubin. Lipids: TC, LDL, HDL, TG. Urinalysis. Central lab: LabCorp Central. Critical value notification: ALT >5\u00d7 ULN \u2192 call medical monitor within 4h.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "8.4 Pharmacokinetic Assessments",
+    "https://www.ich.org/\n": "8.4.1 Blood Sampling\n8.4.2 PK Parameters\n8.4.3 Bioanalytical Methods",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Blood collections to measure how much drug is in the patient's blood at specific times. This tells us how the body absorbs and eliminates the drug \u2014 important for dose optimization.",
+    "Unnamed: 3": "Rich PK: Week 4 cohort subset (n=30): pre-dose, 1h, 2h, 4h, 8h, 24h post-dose. Sparse PK: all participants Weeks 4 & 12: pre-dose and 2h post-dose. Parameters: Cmax, Tmax, AUC0-24h, Ctrough. LC-MS/MS method, LLOQ = 0.1 ng/mL. Samples shipped on dry ice to BioPharma Labs, Inc.",
+    "Unnamed: 4": "ICH M3, ICH E8(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "8.6 Biomarker Assessments",
+    "https://www.ich.org/\n": "8.6.1 Genetic\n8.6.2 Molecular\n8.6.3 Exploratory",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Biological measurements that help explain why some patients respond better than others, or that give early signals of the drug's biological effect before clinical improvement appears.",
+    "Unnamed: 3": "Genetic (optional, separate consent): GLP-1R variants (rs6923761), CYP3A4 polymorphisms. Molecular: fasting C-peptide, insulin, HOMA-IR (Weeks 0, 12, 24). Exploratory: plasma GLP-1 and GIP levels pre/post-dose at Week 4. 1\u00d710 mL blood, PAXgene tube for genetics.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                              9. SAFETY DEFINITIONS, REPORTING, AND RESPONSIBILITIES",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "9.1 Safety Definitions",
+    "https://www.ich.org/\n": "9.1.1 AE\n9.1.2 SAE\n9.1.3 SUSAR\n9.1.4 DLT",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The precise regulatory definitions for safety events. Everyone from the site nurse to the FDA must use the same definitions \u2014 these are standardized globally by ICH.",
+    "Unnamed: 3": "AE: patient develops nausea after taking Drug XYZ on Day 3 (regardless of whether we think it's drug-related). SAE: patient is hospitalized for severe nausea + dehydration. SUSAR: hospitalization for pancreatitis, unexpected per IB, judged possibly related. DLT: Grade 3 nausea lasting >72h within Day 1\u201328.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.1.1 Adverse Events (AE)",
+    "https://www.ich.org/\n": "Definition, Collection Window, MedDRA Coding",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Any untoward medical occurrence from when the patient signs the consent form through the end of the follow-up period \u2014 regardless of whether the drug caused it.",
+    "Unnamed: 3": "Any untoward medical occurrence in a participant administered an investigational product which does not necessarily have a causal relationship with this treatment.' Example: Patient reports headache at Week 4 visit \u2192 recorded as AE (Preferred Term: Headache; SOC: Nervous System Disorders). Collected from ICF signing through Week 28 follow-up.",
+    "Unnamed: 4": "ICH E2A/E2B/E2D",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.1.2 Serious Adverse Events (SAE)",
+    "https://www.ich.org/\n": "5 Seriousness Criteria, 24h Reporting",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A more serious category of adverse event meeting at least one of 5 criteria. SAEs require urgent reporting to the sponsor within 24 hours of the investigator learning about it.",
+    "Unnamed: 3": "T2DM patient hospitalized for hyperglycemic crisis on Week 8 \u2192 SAE (seriousness criterion: inpatient hospitalization). Investigator reports via SAE form to sponsor medical monitor within 24h. Sponsor assesses causality, expectedness. If judged SUSAR: FDA notification within 15 days.",
+    "Unnamed: 4": "ICH E2A/E2B/E2D",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.1.3 SUSARs",
+    "https://www.ich.org/\n": "Serious + Related + Unexpected = SUSAR. 7-day or 15-day Reporting",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The most urgent safety reporting category. A SUSAR is a serious AE that is both judged related to the drug AND not listed in the Investigator's Brochure at that severity. Must be reported to regulators very quickly.",
+    "Unnamed: 3": "Patient develops acute pancreatitis at Week 6 \u2192 Serious (hospitalization) + Related (drug is a GLP-1 agonist class; pancreatitis not listed in IB) + Unexpected \u2192 SUSAR. Sponsor reports to FDA within 15 days. All investigators and IRBs notified. IB updated.",
+    "Unnamed: 4": "ICH E2A",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.2 Severity Assessment",
+    "https://www.ich.org/\n": "CTCAE Grades 1\u20135 with Definitions",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "A standardized 5-point scale (CTCAE) for rating how serious an adverse event is. Grade 1 = mild; Grade 5 = death. The grade determines what actions are required.",
+    "Unnamed: 3": "Patient reports nausea on Week 1: Grade 1 (mild, no intervention needed, eating normally) \u2192 no action, document in eCRF. Week 2: now vomiting, unable to maintain oral intake \u2192 Grade 3 (severe, IV fluids required) \u2192 notify medical monitor, consider dose interruption per \u00a76.4.2.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.3 Causality Assessment",
+    "https://www.ich.org/\n": "Categories: Unrelated/Unlikely/Possibly/Probably/Definitely",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The investigator's judgment on whether the drug caused the adverse event. This determines SUSAR classification and pharmacovigilance reporting.",
+    "Unnamed: 3": "Patient develops nausea Day 3 \u2192 'Probably Related' (GLP-1 class effect, temporal relationship, no alternative explanation). Patient fractures wrist in car accident Week 6 \u2192 'Unrelated' (no plausible biological link to drug). Relatedness is recorded for every AE in the eCRF.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.5 SAE Reporting Procedures",
+    "https://www.ich.org/\n": "24h Initial Report, Follow-up Reports, Regulatory Notification",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The step-by-step process for getting SAE information from the site to the sponsor and then to regulatory authorities, within strict timelines.",
+    "Unnamed: 3": "Step 1: Investigator becomes aware of SAE \u2192 fill SAE form with available information within 24h. Step 2: Transmit to sponsor (fax: 1-800-555-0200 OR portal: safety.abcpharma.com). Step 3: Sponsor medical monitor acknowledges within 24h, assesses causality & expectedness. Step 4: If SUSAR \u2192 FDA 15-day report. Follow-up until resolved.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "9.11 Safety Monitoring",
+    "https://www.ich.org/\n": "9.11.1 Lab\n9.11.2 ECG\n9.11.3 Vital Signs\n9.11.4 DMC",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The ongoing system for reviewing safety data throughout the study \u2014 at the site level, the sponsor level, and the independent DMC level.",
+    "Unnamed: 3": "Lab: ALT checked every 4 weeks; >3\u00d7 ULN \u2192 repeat within 1 week; >5\u00d7 ULN \u2192 notify medical monitor within 4h. ECG: QTcF reviewed centrally within 72h of ECG date; alerts flagged to medical monitor. DMC: quarterly unblinded safety review with independent statistician; any deaths or Grade 4 SAEs trigger ad hoc review within 7 days.",
+    "Unnamed: 4": "ICH E2, ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                             10. STATISTICAL METHODS",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "10.2 Analysis Populations",
+    "https://www.ich.org/\n": "10.2.1 ITT\n10.2.2 Safety\n10.2.3 Per-Protocol\n10.2.4 PK",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The pre-defined sets of patients whose data will be analyzed. Different populations are used for different analyses \u2014 you can't change these definitions after seeing the data.",
+    "Unnamed: 3": "ITT (n\u2248210): all randomized, analyzed per assigned arm regardless of compliance. Safety (n\u2248207): all who took \u22651 dose. Per-Protocol (n\u2248180): ITT minus those with <75% compliance or major protocol deviations affecting HbA1c. PK population (n\u224890): all with \u22651 evaluable PK sample.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "10.2.1 ITT Population",
+    "https://www.ich.org/\n": "All Randomized, Per Assignment, Handles Missing Data",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The 'gold standard' efficacy analysis set \u2014 includes everyone randomized, analyzed according to what group they were assigned to, even if they didn't complete the study or take the drug correctly.",
+    "Unnamed: 3": "210 patients randomized. 5 patients randomized but never dosed (2 withdrew consent, 3 protocol deviations discovered post-randomization but pre-dose). ITT = 210 (includes these 5 with imputed data). Analysis: MMRM with LOCF sensitivity. Represents 'real-world' effectiveness.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "10.3 Sample Size Determination",
+    "https://www.ich.org/\n": "10.3.1 Assumptions\n10.3.2 Power Calculations",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The mathematical calculation proving that the planned number of patients is large enough to detect a meaningful drug effect with high confidence.",
+    "Unnamed: 3": "Assumptions: placebo HbA1c change = -0.3%, Drug XYZ 25 mg = -1.2% (difference = -0.9%). SD = 1.2% (from prior studies). Power = 90%, \u03b1 = 0.05 (two-sided). Each arm vs. placebo: n=63. With 15% dropout: n=74/arm. Total N = 222, rounded to 210 (conservative). Software: nQuery Advisor 8.7.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "10.4 Primary Efficacy Analysis",
+    "https://www.ich.org/\n": "Statistical Model, Covariates, Estimand, Decision Rule",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The pre-specified statistical test that will determine whether the drug works. This is the analysis that regulators judge for approval.",
+    "Unnamed: 3": "MMRM model: Change from baseline in HbA1c = Treatment + Visit + Treatment\u00d7Visit + Baseline HbA1c + HbA1c stratum + Region. Covariance: unstructured. Estimand: treatment policy (all data used). Decision: Drug XYZ 25 mg vs. placebo p<0.05 (two-sided) \u2192 primary endpoint met. Alpha preserved at 0.05.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "10.12 Missing Data Handling",
+    "https://www.ich.org/\n": "10.12.1 Imputation Methods\n10.12.2 Sensitivity Analysis",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The pre-specified plan for dealing with patients who drop out or have missing primary endpoint measurements \u2014 to ensure the results are robust.",
+    "Unnamed: 3": "Primary analysis: MMRM (uses all available data under MAR assumption). Sensitivity 1: Multiple Imputation under MAR. Sensitivity 2: MNAR tipping point analysis (what % of missing values would need to be negative to change conclusion?). Sensitivity 3: LOCF. If all 4 methods agree \u2192 robust result.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "10.13 Multiplicity Adjustment",
+    "https://www.ich.org/\n": "Testing Hierarchy, Gate-keeping, Alpha Control",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The statistical procedure preventing false-positive results when multiple outcomes are tested. The primary must be significant before key secondary tests are even performed.",
+    "Unnamed: 3": "Testing order: 1) Drug XYZ 25 mg vs. placebo on HbA1c \u2192 2) Drug XYZ 10 mg vs. placebo on HbA1c \u2192 3) 25 mg vs. placebo: % achieving HbA1c <7% \u2192 4) 25 mg vs. placebo: body weight. Each test at \u03b1=0.05 only if previous is significant. All exploratory analyses: no alpha adjustment.",
+    "Unnamed: 4": "ICH E9(R1)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                        11. ETHICAL AND REGULATORY CONSIDERATIONS",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "ICH E6(R3), Declaration of Helsinki",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "11.1 Declaration of Helsinki",
+    "https://www.ich.org/\n": "Key Principles, Current Version (2013)",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The fundamental ethical code for medical research. Every clinical trial worldwide must be conducted in accordance with these principles \u2014 they protect patients above all else.",
+    "Unnamed: 3": "Study will be conducted in accordance with the WMA Declaration of Helsinki (2013). Key principles applied: ethics committee oversight (\u00a723), voluntary informed consent (\u00a7\u00a725\u201327), favorable benefit-risk balance (\u00a716), publication regardless of results (\u00a736).",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "11.3 IRB / Ethics Committee",
+    "https://www.ich.org/\n": "Prospective Approval, Annual Review, Amendment Review",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "An independent committee of doctors, ethicists, and patient representatives who review and approve the study before it starts, to make sure it's ethical and scientifically sound.",
+    "Unnamed: 3": "IRB/IEC prospective approval required at ALL sites before any patient is screened. IRB must review: Protocol v1.0, Informed Consent Form, Patient Information Sheet, PI CVs. Annual continuation approval required. Amendment 1 (adding Visit 8) requires new IRB approval BEFORE implementation.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "11.5 Participant Confidentiality",
+    "https://www.ich.org/\n": "Subject ID Only, No Name in Data, GDPR/HIPAA",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Patients are identified only by a code number in all study records \u2014 their real names never appear in sponsor databases, publications, or regulatory submissions.",
+    "Unnamed: 3": "Patient Jane Smith assigned Subject ID: 007-001. All eCRF data, lab reports, SAE forms use 007-001 only. Study coordinator at Site 007 maintains linkage list (ICF with name linked to 007-001) in locked filing cabinet. Sponsor never receives patient name. Data protected per GDPR and HIPAA.",
+    "Unnamed: 4": "ICH E6(R3), GDPR/HIPAA",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "11.8 Clinical Trial Registration",
+    "https://www.ich.org/\n": "ClinicalTrials.gov, Before First Patient, Results Posting",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "All clinical trials must be registered in a public database before the first patient is enrolled. This prevents duplicate studies and publication bias \u2014 negative results must be published too.",
+    "Unnamed: 3": "Registered at ClinicalTrials.gov: NCT09876543 (registered 01 Dec 2024, before first patient screened 15 Jan 2025). Registration includes: title, design, primary endpoint, enrollment target, sponsor. Results must be posted within 12 months of primary completion date per FDAAA 801.",
+    "Unnamed: 4": "FDAAA, ICMJE",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                           12. DATA HANDLING AND RECORD KEEPING",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "12.1 Source Documentation",
+    "https://www.ich.org/\n": "Original Records, SDV, Direct Data Entry",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The original records from which data are entered into the eCRF. Regulatory inspectors verify that eCRF data match source documents \u2014 this is the cornerstone of data integrity.",
+    "Unnamed: 3": "Patient HbA1c = 8.2% at Screening (Week -4). Source: central lab report (LabCorp Report #LCR-2025-001) printed and filed in patient chart. CRA verifies at monitoring visit: eCRF shows 8.2% \u2192 matches source \u2192 confirmed. If discrepancy found: CRA raises data query.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "12.3 Electronic Data Capture (EDC)",
+    "https://www.ich.org/\n": "System, Validation, Access, Audit Trail",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The validated computer system used to collect and store all study data electronically. Every change is logged automatically \u2014 who changed what, when, and why.",
+    "Unnamed: 3": "EDC: Medidata Rave v21.3 (21 CFR Part 11 compliant, CSV validation package on file). Site staff access: role-based (Site Coordinator enters data; PI reviews and signs off; CRA monitors). Audit trail: every keystroke logged. If Week 12 HbA1c changed from 7.8% to 7.3%: audit trail shows who changed it, date/time, reason entered.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "12.6 Record Retention",
+    "https://www.ich.org/\n": "Minimum 15 Years, No Destruction Without Sponsor",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "How long study records must be kept after the study ends. Regulators require long retention periods in case of future inspections or product liability issues.",
+    "Unnamed: 3": "All source documents, signed ICFs, lab reports, IP accountability logs, and monitoring visit reports must be retained at the investigative site for \u226515 years after study completion (or longer per local law). Investigator must notify sponsor \u226560 days before any planned destruction. Records may not be destroyed without written sponsor authorization.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                            13. QUALITY MANAGEMENT AND QUALITY ASSURANCE",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "ICH E6(R3), ICH E8(R1)",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "13.1 Monitoring Plan",
+    "https://www.ich.org/\n": "Risk-Based Monitoring, KRIs, Central + On-site",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The sponsor's system for overseeing every site to ensure the study is run correctly and data are reliable \u2014 balancing central (remote) monitoring with on-site visits based on risk.",
+    "Unnamed: 3": "RBM approach per ICH E6(R3) Annex 1. Key Risk Indicators (KRIs) reviewed weekly by sponsor: protocol deviation rate >5%, query response rate <80% within 7 days, enrollment rate <50% of target, missing primary endpoint >10%. Sites triggering 2+ KRI alerts receive unscheduled on-site visit within 30 days.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "13.2 Site Monitoring",
+    "https://www.ich.org/\n": "SIV, Routine Visits, Close-out",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Physical visits by a Clinical Research Associate (CRA) to the investigational site to check source documents, verify data entry, and ensure GCP compliance.",
+    "Unnamed: 3": "SIV (Site Initiation Visit): before first patient enrolled \u2014 covers protocol training, EDC access, IP handling, emergency procedures. Routine monitoring: every 6\u20138 weeks for high-enrolling sites (>3 patients/month), quarterly for low enrollers. COV (Close-out): after last patient last visit \u2014 IP reconciliation, TMF finalization check.",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "13.4 Protocol Compliance",
+    "https://www.ich.org/\n": "Minor vs. Major Deviations, Reporting, CAPA",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "What happens when someone at a site doesn't follow the protocol exactly as written \u2014 how it's categorized, documented, reported, and prevented from happening again.",
+    "Unnamed: 3": "Minor deviation: PK sample taken 30 min late (window was \u00b115 min) \u2192 documented in deviation log, no impact on data. Major deviation: patient enrolled with excluded prior medication \u2192 reported to sponsor within 5 days, IRB notified, patient excluded from PP population, Root Cause Analysis completed, CAPA implemented.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                         14. ADMINISTRATIVE AND REGULATORY PROCEDURES",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "ICH E6(R3)",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "14.1 Investigator Responsibilities",
+    "https://www.ich.org/\n": "Medical Supervision, GCP, SAE Reporting, IP, Records",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The legal and ethical obligations of the doctor leading the study at their site. The PI is ultimately responsible for everything that happens at their site.",
+    "Unnamed: 3": "Dr. Garcia (PI, City Hospital) responsibilities include: medical supervision of all 12 enrolled patients, signing off on all eCRF entries, reporting SAEs within 24h, maintaining IP in locked pharmacy with temperature monitoring, submitting amendments to IRB, allowing CRA and sponsor QA audits, maintaining TMF for \u226515 years.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "14.4 Study Committees",
+    "https://www.ich.org/\n": "14.4.1 DMC/DSMB\n14.4.2 Endpoint Adjudication\n14.4.3 Steering Committee",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Independent expert groups that provide oversight, validate outcomes, and guide study strategy \u2014 separate from the sponsor team to avoid bias.",
+    "Unnamed: 3": "DMC (3 members): reviews unblinded safety quarterly, can recommend stopping. EAC (5 cardiologists): adjudicates all suspected MACE events (MI, stroke, CV death) blinded to treatment assignment within 30 days of event. Steering Committee (7 academic experts + sponsor reps): strategic oversight, annual review of study progress.",
+    "Unnamed: 4": "ICH E6(R3), FDA Guidance",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "14.5 Protocol Amendments",
+    "https://www.ich.org/\n": "Substantial vs. Non-substantial, Approval Process, Re-consent",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "The formal process for changing the protocol after it's already been approved \u2014 requiring new reviews by ethics committees and sometimes regulatory authorities.",
+    "Unnamed: 3": "Amendment 1 (substantial): Adding Visit 8 lab assessment + raising maximum BMI from 40 to 45 kg/m\u00b2. Requires: FDA notification (IND amendment), IRB prospective approval at all 30 sites, re-consent of all active patients. Implementation: ONLY after last IRB approval received. Sites updated via Protocol Training Memo.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "14.6 Publication Policy",
+    "https://www.ich.org/\n": "Sponsor Review Period, ICMJE Authorship, Negative Results",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Rules for how and when study results will be published \u2014 ensuring accuracy, fair authorship, and commitment to publishing even if the drug didn't work.",
+    "Unnamed: 3": "30-day sponsor review before submission to any journal. Authorship per ICMJE (\u22651 of: conception, data analysis, writing; all stages: review, approval, accountability). Ghost authorship prohibited. Results submitted to NEJM within 18 months of primary analysis, regardless of outcome. NCT09876543 cited in all publications.",
+    "Unnamed: 4": "FDA/EMA Operational\n Standards",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "14.9 Study Termination Procedures",
+    "https://www.ich.org/\n": "Notification, Patient Care, Data, Regulatory",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "What happens if the study must stop early \u2014 how patients are cared for, how sites are informed, and what regulatory notifications are required.",
+    "Unnamed: 3": "Scenario: DSMB recommends stopping at interim analysis (excess SAEs). Within 48h: Sponsor notifies all PIs. Within 7 days: all patients seen for safety assessment, study drug collected. Within 30 days: FDA IND Termination Notice filed, all IRBs notified. Patient medical continuity plan: all current patients referred to commercial GLP-1 agonist through physician.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "                                                                                                                                                                                   15. REFERENCES",
+    "https://www.ich.org/\n": "",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "",
+    "Unnamed: 3": "",
+    "Unnamed: 4": "",
+    "Unnamed: 5": "Agent Suggest / Recommend"
+  },
+  {
+    "Data Sources ": "15.1 Scientific References",
+    "https://www.ich.org/\n": "Peer-reviewed publications on disease, mechanism, prior studies",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Numbered list of all scientific papers cited in the protocol, formatted in Vancouver style. These support every factual claim made in the Introduction, Rationale, and Methods sections.",
+    "Unnamed: 3": "1. Davies MJ, et al. Management of Hyperglycaemia in Type 2 Diabetes, 2022. Diabetologia. 2022;65(12):1925-1966. PMID: 36217037. 2. Nathan DM. Clinical Practice. N Engl J Med. 2015;373(19):1849-55. PMID: 26559578.",
+    "Unnamed: 4": "ICH E3",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "15.2 Literature Citations",
+    "https://www.ich.org/\n": "All citations used in text, including nonclinical and clinical data",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "Every reference cited anywhere in the protocol \u2014 including nonclinical pharmacology papers, PK modeling studies, and prior clinical trial publications.",
+    "Unnamed: 3": "Phase 1 study: Smith JA, et al. First-in-human study of Drug XYZ in healthy volunteers. J Clin Pharmacol. 2023;63(4):450-462. | Epidemiology: International Diabetes Federation. IDF Diabetes Atlas 10th Ed. Brussels; 2021.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  },
+  {
+    "Data Sources ": "15.3 Regulatory References",
+    "https://www.ich.org/\n": "ICH Guidelines, FDA/EMA Guidances, Regulations",
+    "https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline": "All regulatory guidance documents and laws cited in the protocol \u2014 the rulebook that governs how the study must be conducted.",
+    "Unnamed: 3": "ICH E6(R3) Good Clinical Practice. 2023. | ICH E9(R1) Addendum on Estimands. 2019. | FDA Guidance: Multiple Endpoints in Clinical Trials. 2022. | 21 CFR Part 312. Investigational New Drug Application. | EU Regulation 536/2014. Clinical Trials Regulation.",
+    "Unnamed: 4": "",
+    "Unnamed: 5": ""
+  }
+]

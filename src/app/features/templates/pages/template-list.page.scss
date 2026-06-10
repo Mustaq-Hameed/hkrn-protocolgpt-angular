@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.pgpt-templates {
+  &__filters {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  &__filter {
+    padding: 6px var(--space-4);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--duration-fast) var(--ease-out);
+    &:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    &--active {
+      background: var(--color-teal);
+      border-color: var(--color-teal);
+      color: #fff;
+    }
+  }
+
+  &__heading {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.02em;
+  }
+}
+
+// "Add your file" upload card — sits alongside the template cards.
+.pgpt-upload-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 180px;
+  padding: var(--space-6);
+  text-align: center;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    background: var(--surface-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    svg {
+      inline-size: 22px;
+      block-size: 22px;
+    }
+  }
+
+  &__title {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+
+  &__hint {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    max-inline-size: 24ch;
+  }
+}

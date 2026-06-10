@@ -1,0 +1,26 @@
+:host {
+  display: inline-flex;
+}
+
+.pgpt-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--status-locked-bg);
+  color: var(--status-locked);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+
+  svg {
+    inline-size: 14px;
+    block-size: 14px;
+    flex: none;
+  }
+
+  &__time {
+    color: var(--status-locked);
+    opacity: 0.8;
+  }
+}

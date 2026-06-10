@@ -1,0 +1,74 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="AI Review"
+    eyebrow="Generation queue"
+    [description]="pendingCount() + ' generated item(s) awaiting your decision. Review the content, check the cited sources and confidence, then accept or reject.'"
+  />
+
+  @if (loading()) {
+    <div class="pgpt-stack">
+      @for (i of [1, 2, 3]; track i) {
+        <pgpt-skeleton-loader variant="block" />
+      }
+    </div>
+  } @else if (items().length === 0) {
+    <pgpt-empty-state
+      heading="Nothing to review"
+      description="Generated content from Protocol Studio will appear here for approval."
+    />
+  } @else {
+    <div class="pgpt-review">
+      @for (item of items(); track item.id) {
+        <article class="pgpt-review__card pgpt-card" [class.pgpt-review__card--decided]="item.decision !== 'pending'">
+          <header class="pgpt-review__head">
+            <h2 class="pgpt-review__title">{{ item.sectionTitle }}</h2>
+            @switch (item.decision) {
+              @case ('accepted') {
+                <span class="pgpt-review__decision pgpt-review__decision--accepted">Accepted</span>
+              }
+              @case ('rejected') {
+                <span class="pgpt-review__decision pgpt-review__decision--rejected">Rejected</span>
+              }
+              @default {
+                <span class="pgpt-review__decision pgpt-review__decision--pending">Pending</span>
+              }
+            }
+          </header>
+
+          <div class="pgpt-review__confidence">
+            <span class="pgpt-review__confidence-label">AI confidence</span>
+            <pgpt-ai-confidence-bar [score]="item.confidence" />
+          </div>
+
+          <p class="pgpt-review__content">{{ item.content }}</p>
+
+          @if (item.citations.length > 0) {
+            <div class="pgpt-review__citations">
+              <span class="pgpt-review__citations-label">Sources</span>
+              <div class="pgpt-review__citations-list">
+                @for (c of item.citations; track c.id) {
+                  <pgpt-citation-chip [citation]="c" (selectCitation)="onCitation($event)" />
+                }
+              </div>
+            </div>
+          } @else {
+            <p class="pgpt-review__no-cite">⚠ No grounding citations — verify carefully before accepting.</p>
+          }
+
+          @if (item.decision === 'pending') {
+            <footer class="pgpt-review__actions">
+              <button type="button" class="pgpt-btn pgpt-btn--secondary pgpt-btn--sm">Compare versions</button>
+              <span class="pgpt-spacer"></span>
+              <button type="button" class="pgpt-btn pgpt-btn--ghost pgpt-btn--sm" (click)="reject(item.id)">
+                Reject
+              </button>
+              <button type="button" class="pgpt-btn pgpt-btn--primary pgpt-btn--sm" (click)="accept(item.id)">
+                Accept
+              </button>
+            </footer>
+          }
+        </article>
+      }
+    </div>
+  }
+</div>

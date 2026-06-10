@@ -1,0 +1,40 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Corpus"
+    eyebrow="Platform administration"
+    [description]="totalDocuments().toLocaleString() + ' documents across all grounding sources for AI generation.'"
+  >
+    <button actions type="button" class="pgpt-btn pgpt-btn--primary" (click)="ingest()">
+      Ingest source
+    </button>
+  </pgpt-page-header>
+
+  <div class="pgpt-corpus__table-wrap" role="region" aria-label="Corpus sources" tabindex="0">
+    <table class="pgpt-corpus__table">
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col">Type</th>
+          <th scope="col">Documents</th>
+          <th scope="col">Status</th>
+          <th scope="col">Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (source of sources(); track source.id) {
+          <tr>
+            <td class="pgpt-corpus__name">{{ source.name }}</td>
+            <td>{{ source.type }}</td>
+            <td class="pgpt-mono">{{ source.documentCount.toLocaleString() }}</td>
+            <td>
+              <span class="pgpt-corpus__status" [class]="'pgpt-corpus__status--' + source.status">
+                {{ source.status }}
+              </span>
+            </td>
+            <td class="pgpt-corpus__when">{{ source.updatedAt | relativeDate }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

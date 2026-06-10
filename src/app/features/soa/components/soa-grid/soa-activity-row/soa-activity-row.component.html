@@ -1,0 +1,11 @@
+<div class="pgpt-soa-row__header" role="rowheader">
+  <span class="pgpt-soa-row__label">{{ row().activity.label }}</span>
+  <span class="pgpt-soa-row__category">{{ row().activity.category }}</span>
+</div>
+@for (cell of row().cells; track cell.visit.id) {
+  <pgpt-soa-cell
+    [scheduled]="cell.scheduled"
+    [label]="row().activity.label + ' at ' + cell.visit.label"
+    (toggled)="cellToggle.emit(cell.visit.id)"
+  />
+}

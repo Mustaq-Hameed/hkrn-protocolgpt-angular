@@ -1,0 +1,18 @@
+<div class="pgpt-lock-banner" [class.pgpt-lock-banner--locked]="lockedBy()">
+  <svg class="pgpt-lock-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </svg>
+
+  @if (lockedBy(); as by) {
+    <span class="pgpt-lock-banner__text">Locked for editing by <strong>{{ by }}</strong>.</span>
+    <button type="button" class="pgpt-btn pgpt-btn--secondary pgpt-btn--sm" (click)="requestUnlock.emit()">
+      Request unlock
+    </button>
+  } @else {
+    <span class="pgpt-lock-banner__text">This section is open. Acquire an edit lock to make changes.</span>
+    <button type="button" class="pgpt-btn pgpt-btn--primary pgpt-btn--sm" (click)="requestLock.emit()">
+      Acquire edit lock
+    </button>
+  }
+</div>

@@ -1,0 +1,10 @@
+<div class="pgpt-soa-head__corner" role="columnheader">Assessment</div>
+@for (visit of visits(); track visit.id) {
+  <div class="pgpt-soa-head__cell" role="columnheader">
+    <span class="pgpt-soa-head__label">{{ visit.label }}</span>
+    <span class="pgpt-soa-head__day pgpt-mono">{{ visit.day }}</span>
+    @if (visit.window) {
+      <span class="pgpt-soa-head__window">{{ visit.window }}</span>
+    }
+  </div>
+}

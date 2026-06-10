@@ -1,0 +1,77 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Angular / build cache
+.angular/cache
+.sass-cache/
+connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment secrets (never commit real secrets)
+*.local
+.env
+.env.*
+!.env.example
+
+# Python / FastAPI backend (protocolgpt/)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Logs (frontend + backend)
+*.log
+
+# Local vector index / model artifacts
+*.faiss
+*.index
+**/faiss_index/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3

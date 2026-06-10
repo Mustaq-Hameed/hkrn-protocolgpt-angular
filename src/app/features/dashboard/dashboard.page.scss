@@ -1,0 +1,136 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+}
+
+// --- Welcome banner ----------------------------------------------------------
+.pgpt-dash-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  padding: var(--space-10) var(--space-10);
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 0% 0%, #1d3a6b 0%, transparent 60%),
+    radial-gradient(100% 120% at 100% 100%, #0d9488 0%, transparent 55%),
+    var(--color-navy);
+  box-shadow: var(--shadow-lg);
+
+  &__eyebrow {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(125, 211, 252, 0.9);
+  }
+
+  &__title {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  &__subtitle {
+    margin-block-start: var(--space-2);
+    max-inline-size: 56ch;
+    color: rgba(226, 232, 240, 0.84);
+    font-size: var(--text-base);
+  }
+
+  &__actions {
+    margin-block-start: var(--space-6);
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// --- Stats -------------------------------------------------------------------
+.pgpt-dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.pgpt-dash-stat {
+  @include mx.card(var(--space-5));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__value {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  &__label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+  &__hint {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+}
+
+// --- Headings ----------------------------------------------------------------
+.pgpt-dash-heading {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.pgpt-dash-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pgpt-dash-link {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-link);
+}
+
+// --- Continue working --------------------------------------------------------
+.pgpt-dash-continue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+
+  &__item {
+    @include mx.card(var(--space-4));
+    @include mx.hover-lift;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    text-align: start;
+    cursor: pointer;
+  }
+  &__code {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+  &__title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    @include mx.truncate;
+  }
+  &__progress {
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+}

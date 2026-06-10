@@ -1,0 +1,50 @@
+<div class="pgpt-page pgpt-page--narrow">
+  <pgpt-page-header
+    heading="Notification preferences"
+    eyebrow="Settings"
+    description="Choose how you want to be notified about activity across your protocols."
+  >
+    <button actions type="button" class="pgpt-btn pgpt-btn--primary" (click)="save()">Save preferences</button>
+  </pgpt-page-header>
+
+  <div class="pgpt-notif pgpt-card">
+    <div class="pgpt-notif__head" aria-hidden="true">
+      <span class="pgpt-notif__head-label">Event</span>
+      <span class="pgpt-notif__head-channel">Email</span>
+      <span class="pgpt-notif__head-channel">In-app</span>
+    </div>
+
+    @for (pref of prefs(); track pref.key) {
+      <div class="pgpt-notif__row">
+        <div class="pgpt-notif__info">
+          <p class="pgpt-notif__label">{{ pref.label }}</p>
+          <p class="pgpt-notif__desc">{{ pref.description }}</p>
+        </div>
+
+        <button
+          type="button"
+          role="switch"
+          [attr.aria-checked]="pref.email"
+          [attr.aria-label]="'Email notifications for ' + pref.label"
+          class="pgpt-switch"
+          [class.pgpt-switch--on]="pref.email"
+          (click)="toggle(pref.key, 'email')"
+        >
+          <span class="pgpt-switch__thumb"></span>
+        </button>
+
+        <button
+          type="button"
+          role="switch"
+          [attr.aria-checked]="pref.inApp"
+          [attr.aria-label]="'In-app notifications for ' + pref.label"
+          class="pgpt-switch"
+          [class.pgpt-switch--on]="pref.inApp"
+          (click)="toggle(pref.key, 'inApp')"
+        >
+          <span class="pgpt-switch__thumb"></span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

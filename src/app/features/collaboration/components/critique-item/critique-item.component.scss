@@ -1,0 +1,74 @@
+:host {
+  display: block;
+}
+
+.pgpt-critique {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+
+  &--resolved {
+    opacity: 0.6;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__severity {
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+
+    &--major {
+      color: var(--status-revoked);
+      background: var(--status-revoked-bg);
+    }
+    &--minor {
+      color: var(--status-review);
+      background: var(--status-review-bg);
+    }
+    &--comment {
+      color: var(--text-secondary);
+      background: var(--surface-active);
+    }
+  }
+
+  &__author {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+  }
+
+  &__resolved-tag {
+    margin-inline-start: auto;
+    font-size: var(--text-xs);
+    color: var(--status-approved);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__message {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    line-height: var(--leading-snug);
+  }
+
+  &__resolve {
+    align-self: flex-start;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-link);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Projects"
+    eyebrow="Workspace"
+    description="Every clinical protocol in your tenant. Search, filter and open in Protocol Studio."
+  >
+    <a actions routerLink="/projects/new" class="pgpt-btn pgpt-btn--primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      New protocol
+    </a>
+  </pgpt-page-header>
+
+  <!-- Toolbar -->
+  <div class="pgpt-projects__toolbar">
+    <pgpt-search-bar
+      class="pgpt-projects__search"
+      [value]="query()"
+      (valueChange)="onQuery($event)"
+      placeholder="Search by title, code or indication…"
+      ariaLabel="Search projects"
+    />
+
+    <div class="pgpt-projects__toolbar-right">
+      <label class="pgpt-projects__sort">
+        <span class="pgpt-sr-only">Sort by</span>
+        <select class="pgpt-field__select" (change)="setSort($event)">
+          <option value="updated">Recently updated</option>
+          <option value="progress">Completion</option>
+          <option value="title">Title (A–Z)</option>
+        </select>
+      </label>
+
+      <div class="pgpt-projects__view" role="group" aria-label="View mode">
+        <button
+          type="button"
+          class="pgpt-projects__view-btn"
+          [class.pgpt-projects__view-btn--active]="view() === 'grid'"
+          (click)="view.set('grid')"
+          aria-label="Grid view"
+          [attr.aria-pressed]="view() === 'grid'"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="pgpt-projects__view-btn"
+          [class.pgpt-projects__view-btn--active]="view() === 'list'"
+          (click)="view.set('list')"
+          aria-label="List view"
+          [attr.aria-pressed]="view() === 'list'"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter chips -->
+  <div class="pgpt-projects__filters" role="group" aria-label="Filter by status">
+    @for (chip of filters; track chip.value) {
+      <button
+        type="button"
+        class="pgpt-projects__filter"
+        [class.pgpt-projects__filter--active]="activeFilter() === chip.value"
+        (click)="setFilter(chip.value)"
+        [attr.aria-pressed]="activeFilter() === chip.value"
+      >
+        {{ chip.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Results -->
+  @if (loading()) {
+    <div class="pgpt-grid-cards">
+      @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+        <pgpt-skeleton-loader variant="card" />
+      }
+    </div>
+  } @else if (results().length === 0) {
+    <pgpt-empty-state
+      heading="No protocols match your filters"
+      description="Try clearing the search or selecting a different status."
+    >
+      <a action routerLink="/projects/new" class="pgpt-btn pgpt-btn--primary">Create a protocol</a>
+    </pgpt-empty-state>
+  } @else if (view() === 'grid') {
+    <div class="pgpt-grid-cards">
+      @for (project of results(); track project.id) {
+        <pgpt-project-card [project]="project" (open)="open($event)" />
+      }
+    </div>
+  } @else {
+    <ul class="pgpt-projects__list">
+      @for (project of results(); track project.id) {
+        <li>
+          <button type="button" class="pgpt-projects__row" (click)="open(project)">
+            <span class="pgpt-projects__row-code pgpt-mono">{{ project.code }}</span>
+            <span class="pgpt-projects__row-title">{{ project.title }}</span>
+            <span class="pgpt-projects__row-phase pgpt-chip">{{ project.phase }}</span>
+            <pgpt-status-badge [status]="project.status" />
+            <span class="pgpt-projects__row-progress pgpt-mono">{{ project.progress }}%</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

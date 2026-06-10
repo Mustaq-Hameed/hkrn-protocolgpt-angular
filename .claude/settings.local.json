@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx ng *)",
+      "Bash(curl -s -o /tmp/pgpt_index.html -w \"%{http_code}\" http://localhost:4200/)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4200/)",
+      "Bash(./venv/Scripts/python.exe --version)",
+      "Bash(./venv/Scripts/python.exe -c \"from backend.main import app; print\\('APP IMPORT OK'\\)\")",
+      "PowerShell(Write-Output \"=== py launcher ===\"; try { py -0p } catch { Write-Output \"no py launcher\" }; Write-Output \"=== python ===\"; try { \\(Get-Command python\\).Source; python --version } catch { Write-Output \"no python on PATH\" }; Write-Output \"=== python3 ===\"; try { \\(Get-Command python3\\).Source } catch { Write-Output \"no python3\" })",
+      "Bash(grep -vE \"^\\\\s*#|^\\\\s*$\")",
+      "Bash(./.venv/Scripts/python.exe -c \"import faiss; print\\('faiss OK', faiss.__version__\\)\")",
+      "Bash(curl -s -m 5 http://127.0.0.1:8001/health)"
+    ]
+  }
+}

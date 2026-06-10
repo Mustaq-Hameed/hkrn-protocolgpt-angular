@@ -1,0 +1,21 @@
+// =============================================================================
+// variables.scss — Sass-level constants (no CSS output).
+// Safe to @use from any component; emits nothing on its own.
+// =============================================================================
+
+// Responsive breakpoints (min-width).
+$breakpoints: (
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+  "2xl": 1536px,
+);
+
+// Mirror of layout CSS vars for use in Sass math/media queries.
+$sidebar-width: 280px;
+$sidebar-collapsed-width: 72px;
+$topnav-height: 64px;
+$content-max-width: 1600px;
+$section-max-width: 900px;
+$citation-panel-width: 340px;

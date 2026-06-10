@@ -1,0 +1,87 @@
+<div class="pgpt-section-nav" [class.pgpt-section-nav--collapsed]="collapsed()">
+  @if (!collapsed()) {
+    <header class="pgpt-section-nav__header">
+      <span class="pgpt-section-nav__title">Sections</span>
+    </header>
+  }
+
+  <nav class="pgpt-section-nav__list" aria-label="Protocol sections">
+    @if (!collapsed() && frontMatter().length > 0) {
+      <p class="pgpt-section-nav__group-label">Study Information</p>
+    }
+
+    @for (item of frontMatter(); track item.id) {
+      <button
+        type="button"
+        class="pgpt-section-nav__item pgpt-section-nav__item--fm"
+        [class.pgpt-section-nav__item--active]="item.id === activeId()"
+        [attr.aria-current]="item.id === activeId() ? 'true' : null"
+        [attr.title]="item.title"
+        (click)="selectSection.emit(item.id)"
+      >
+        <span class="pgpt-section-nav__icon pgpt-mono">{{ iconFor(item) }}</span>
+        @if (!collapsed()) {
+          <span class="pgpt-section-nav__label">{{ item.title }}</span>
+        }
+        <span class="pgpt-section-nav__dot" [class]="'pgpt-section-nav__dot--' + item.status"></span>
+      </button>
+    }
+
+    @if (!collapsed()) {
+      <p class="pgpt-section-nav__group-label">Protocol Sections</p>
+      @if (structureLocked()) {
+        <p class="pgpt-section-nav__locked-hint">Create the protocol structure to unlock these sections.</p>
+      }
+    }
+
+    @for (item of numbered(); track item.id) {
+      <button
+        type="button"
+        class="pgpt-section-nav__item"
+        [class.pgpt-section-nav__item--active]="item.id === activeId()"
+        [class.pgpt-section-nav__item--locked]="structureLocked()"
+        [disabled]="structureLocked()"
+        [attr.aria-current]="item.id === activeId() ? 'true' : null"
+        [attr.title]="structureLocked() ? 'Create the protocol structure first' : item.title"
+        (click)="selectSection.emit(item.id)"
+      >
+        <span class="pgpt-section-nav__icon pgpt-mono">{{ iconFor(item) }}</span>
+        @if (!collapsed()) {
+          <span class="pgpt-section-nav__label">{{ item.title }}</span>
+        }
+        @if (structureLocked()) {
+          <svg class="pgpt-section-nav__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        } @else {
+          <span class="pgpt-section-nav__dot" [class]="'pgpt-section-nav__dot--' + item.status"></span>
+        }
+      </button>
+    }
+  </nav>
+
+  <button
+    type="button"
+    class="pgpt-section-nav__collapse"
+    (click)="toggleCollapsed.emit()"
+    [attr.aria-label]="collapsed() ? 'Expand section navigation' : 'Collapse section navigation'"
+  >
+    <svg
+      class="pgpt-section-nav__collapse-icon"
+      [class.pgpt-section-nav__collapse-icon--closed]="collapsed()"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+    @if (!collapsed()) {
+      <span>Collapse</span>
+    }
+  </button>
+</div>

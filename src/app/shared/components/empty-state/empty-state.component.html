@@ -1,0 +1,14 @@
+<div class="pgpt-empty">
+  <span class="pgpt-empty__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path [attr.d]="icon()" />
+    </svg>
+  </span>
+  <h3 class="pgpt-empty__heading">{{ heading() }}</h3>
+  @if (description(); as d) {
+    <p class="pgpt-empty__description">{{ d }}</p>
+  }
+  <div class="pgpt-empty__action">
+    <ng-content select="[action]" />
+  </div>
+</div>

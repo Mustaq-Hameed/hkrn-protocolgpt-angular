@@ -1,0 +1,23 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Schedule of Activities"
+    eyebrow="EPIC-08"
+    [description]="total() + ' assessments scheduled. Toggle cells to add or remove an assessment at a visit.'"
+  />
+
+  <div class="pgpt-soa-layout">
+    <div class="pgpt-soa-layout__main">
+      <pgpt-soa-grid />
+    </div>
+
+    <aside class="pgpt-soa-layout__aside">
+      <pgpt-soa-ai-suggest (suggest)="onSuggest()" />
+      <div class="pgpt-card">
+        <pgpt-visit-burden-summary [burden]="burden()" />
+      </div>
+      <div class="pgpt-card">
+        <pgpt-soa-footnote-panel [footnotes]="footnotes()" />
+      </div>
+    </aside>
+  </div>
+</div>

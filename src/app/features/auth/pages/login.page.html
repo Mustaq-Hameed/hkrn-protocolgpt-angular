@@ -1,0 +1,102 @@
+<div class="pgpt-login">
+  <!-- Brand / value panel -->
+  <aside class="pgpt-login__aside" aria-hidden="true">
+    <div class="pgpt-login__brand">
+      <span class="pgpt-login__logo">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 4h8a5 5 0 0 1 0 10H9v6H5V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="pgpt-login__brand-name">Protocol<strong>GPT</strong></span>
+    </div>
+
+    <div class="pgpt-login__pitch">
+      <h2 class="pgpt-login__pitch-title">
+        AI-assisted clinical protocol authoring, built for regulated teams.
+      </h2>
+      <ul class="pgpt-login__features">
+        <li>Draft, critique and version protocol sections with cited AI.</li>
+        <li>Schedule of Activities, e-signatures and approval chains.</li>
+        <li>Validated for 21 CFR Part 11, GDPR and ICH E6(R3).</li>
+      </ul>
+    </div>
+
+    <div class="pgpt-login__compliance">
+      <span class="pgpt-login__chip">21 CFR Part 11</span>
+      <span class="pgpt-login__chip">GDPR</span>
+      <span class="pgpt-login__chip">ICH E6(R3)</span>
+    </div>
+  </aside>
+
+  <!-- Sign-in card -->
+  <main class="pgpt-login__panel">
+    <div class="pgpt-login__card">
+      <header class="pgpt-login__header">
+        <h1 class="pgpt-login__title">Sign in</h1>
+        <p class="pgpt-login__subtitle">Access your protocol workspace on the Kari Platform.</p>
+      </header>
+
+      <button type="button" class="pgpt-login__sso" (click)="continueWithSso()" [disabled]="submitting()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="10" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" />
+        </svg>
+        Continue with single sign-on
+      </button>
+
+      <div class="pgpt-login__divider"><span>or sign in with email</span></div>
+
+      <form class="pgpt-login__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="pgpt-field">
+          <label class="pgpt-field__label" for="email">Work email</label>
+          <input
+            id="email"
+            type="email"
+            class="pgpt-field__input"
+            formControlName="email"
+            autocomplete="username"
+            placeholder="you@sponsor.com"
+            [attr.aria-invalid]="showError('email')"
+            [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+          />
+          @if (showError('email')) {
+            <p class="pgpt-field__error" id="email-error">Enter a valid work email address.</p>
+          }
+        </div>
+
+        <div class="pgpt-field">
+          <label class="pgpt-field__label" for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="pgpt-field__input"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            [attr.aria-invalid]="showError('password')"
+            [attr.aria-describedby]="showError('password') ? 'password-error' : null"
+          />
+          @if (showError('password')) {
+            <p class="pgpt-field__error" id="password-error">
+              Password must be at least 8 characters.
+            </p>
+          }
+        </div>
+
+        <button type="submit" class="pgpt-btn pgpt-btn--primary pgpt-login__submit" [disabled]="submitting()">
+          @if (submitting()) {
+            <span class="pgpt-login__spinner" aria-hidden="true"></span> Signing in…
+          } @else {
+            Sign in
+          }
+        </button>
+      </form>
+
+      @if (isDev) {
+        <p class="pgpt-login__dev-note">
+          Dev build — submitting seeds a local demo session (no backend required).
+        </p>
+      }
+    </div>
+  </main>
+</div>

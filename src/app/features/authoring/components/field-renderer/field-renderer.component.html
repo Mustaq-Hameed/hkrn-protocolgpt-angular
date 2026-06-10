@@ -1,0 +1,189 @@
+<div class="pgpt-field pgpt-field-r">
+  @switch (field().type) {
+    @case ('text') {
+      <label class="pgpt-field__label" [attr.for]="field().id">
+        {{ field().label }}@if (field().required) {<span class="pgpt-field__req" aria-hidden="true"> *</span>}
+      </label>
+      <input
+        class="pgpt-field__input"
+        [id]="field().id"
+        [value]="stringValue()"
+        [attr.placeholder]="field().placeholder"
+        (input)="onText($event)"
+      />
+    }
+
+    @case ('textarea') {
+      <label class="pgpt-field__label" [attr.for]="field().id">
+        {{ field().label }}@if (field().required) {<span class="pgpt-field__req" aria-hidden="true"> *</span>}
+      </label>
+      <textarea
+        class="pgpt-field__textarea"
+        [id]="field().id"
+        [value]="stringValue()"
+        (input)="onText($event)"
+      ></textarea>
+    }
+
+    @case ('rich_text') {
+      <span class="pgpt-field__label">{{ field().label }}</span>
+      @defer (when editable()) {
+        <pgpt-rich-text-editor
+          [value]="stringValue()"
+          [placeholder]="field().label"
+          (valueChange)="onRich($event)"
+        />
+      } @placeholder {
+        <div class="pgpt-field-r__locked-rt">
+          @if (stringValue()) {
+            {{ stringValue() }}
+          } @else {
+            <span class="pgpt-field-r__locked-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke-linecap="round" />
+              </svg>
+              Acquire the edit lock to write this section.
+            </span>
+          }
+        </div>
+      }
+    }
+
+    @case ('number') {
+      <label class="pgpt-field__label" [attr.for]="field().id">{{ field().label }}</label>
+      <div class="pgpt-field-r__number">
+        <input
+          type="number"
+          class="pgpt-field__input"
+          [id]="field().id"
+          [value]="numberValue()"
+          (input)="onNumber($event)"
+        />
+        @if (field().units) {
+          <span class="pgpt-field-r__units">{{ field().units }}</span>
+        }
+      </div>
+    }
+
+    @case ('date') {
+      <label class="pgpt-field__label" [attr.for]="field().id">{{ field().label }}</label>
+      <input
+        type="date"
+        class="pgpt-field__input"
+        [id]="field().id"
+        [value]="stringValue()"
+        (input)="onText($event)"
+      />
+    }
+
+    @case ('select') {
+      <label class="pgpt-field__label" [attr.for]="field().id">
+        {{ field().label }}@if (field().required) {<span class="pgpt-field__req" aria-hidden="true"> *</span>}
+      </label>
+      <select class="pgpt-field__select" [id]="field().id" (change)="onText($event)">
+        <option value="" disabled [selected]="!stringValue()">Select…</option>
+        @for (opt of field().options ?? []; track opt) {
+          <option [value]="opt" [selected]="opt === stringValue()">{{ opt }}</option>
+        }
+      </select>
+    }
+
+    @case ('boolean') {
+      <div class="pgpt-field-r__bool">
+        <span class="pgpt-field__label">{{ field().label }}</span>
+        <button
+          type="button"
+          role="switch"
+          class="pgpt-switch"
+          [class.pgpt-switch--on]="boolValue()"
+          [attr.aria-checked]="boolValue()"
+          [attr.aria-label]="field().label"
+          (click)="toggleBool()"
+        >
+          <span class="pgpt-switch__thumb"></span>
+        </button>
+      </div>
+    }
+
+    @case ('file_upload') {
+      <span class="pgpt-field__label">{{ field().label }}</span>
+      <button type="button" class="pgpt-field-r__upload" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+        </svg>
+        Upload file — coming soon
+      </button>
+    }
+
+    @case ('repeater') {
+      <span class="pgpt-field__label">{{ field().label }}</span>
+      <div class="pgpt-rep">
+        @switch (field().repeaterStyle) {
+          @case ('numbered') {
+            @for (row of rows(); track trackRow($index)) {
+              <div class="pgpt-rep__line">
+                <span class="pgpt-rep__index">{{ $index + 1 }}.</span>
+                <textarea
+                  class="pgpt-field__textarea"
+                  [value]="row['criterion'] || ''"
+                  (input)="updateCell($index, 'criterion', $event)"
+                  placeholder="Enter criterion…"
+                ></textarea>
+                <button type="button" class="pgpt-rep__remove" (click)="removeRow($index)" aria-label="Remove criterion">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" /></svg>
+                </button>
+              </div>
+            }
+            <button type="button" class="pgpt-rep__add" (click)="addRow()">+ Add criterion</button>
+          }
+
+          @case ('references') {
+            @for (row of rows(); track trackRow($index)) {
+              <div class="pgpt-rep__line">
+                <span class="pgpt-rep__index pgpt-mono">[{{ $index + 1 }}]</span>
+                <textarea
+                  class="pgpt-field__textarea"
+                  [value]="row['reference'] || ''"
+                  (input)="updateCell($index, 'reference', $event)"
+                  placeholder="Citation…"
+                ></textarea>
+                <button type="button" class="pgpt-rep__remove" (click)="removeRow($index)" aria-label="Remove reference">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" /></svg>
+                </button>
+              </div>
+            }
+            <button type="button" class="pgpt-rep__add" (click)="addRow()">+ Add reference</button>
+          }
+
+          @default {
+            @for (row of rows(); track trackRow($index)) {
+              <div class="pgpt-rep__row">
+                @for (rf of field().rowFields ?? []; track rf.id) {
+                  <div class="pgpt-rep__cell">
+                    <span class="pgpt-rep__cell-label">{{ rf.label }}</span>
+                    @if (rf.type === 'textarea') {
+                      <textarea class="pgpt-field__textarea" [value]="row[rf.id] || ''" (input)="updateCell($index, rf.id, $event)"></textarea>
+                    } @else if (rf.type === 'date') {
+                      <input type="date" class="pgpt-field__input" [value]="row[rf.id] || ''" (input)="updateCell($index, rf.id, $event)" />
+                    } @else {
+                      <input class="pgpt-field__input" [value]="row[rf.id] || ''" (input)="updateCell($index, rf.id, $event)" />
+                    }
+                  </div>
+                }
+                <button type="button" class="pgpt-rep__remove pgpt-rep__remove--row" (click)="removeRow($index)" aria-label="Remove row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" /></svg>
+                </button>
+              </div>
+            }
+            <button type="button" class="pgpt-rep__add" (click)="addRow()">+ Add row</button>
+          }
+        }
+
+        @if (rows().length === 0) {
+          <p class="pgpt-rep__empty">No entries yet.</p>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,74 @@
+<div class="pgpt-page pgpt-page--narrow">
+  <pgpt-page-header
+    [breadcrumbs]="crumbs"
+    heading="New protocol"
+    description="Provide the core study setup. ProtocolGPT uses these inputs to generate every protocol section — you can refine each one afterwards in Protocol Studio."
+  />
+
+  <form class="pgpt-create pgpt-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="pgpt-create__grid">
+      <div class="pgpt-field pgpt-create__span-2">
+        <label class="pgpt-field__label" for="title">
+          Study title<span class="pgpt-create__req" aria-hidden="true"> *</span>
+        </label>
+        <input id="title" class="pgpt-field__input" formControlName="title"
+               placeholder="Adjuvant therapy in …" [attr.aria-invalid]="invalid('title')" />
+        @if (invalid('title')) {
+          <p class="pgpt-field__error">Enter a descriptive title (min 6 characters).</p>
+        }
+      </div>
+
+      <div class="pgpt-field">
+        <label class="pgpt-field__label" for="productName">
+          Investigational drug<span class="pgpt-create__req" aria-hidden="true"> *</span>
+        </label>
+        <input id="productName" class="pgpt-field__input" formControlName="productName"
+               placeholder="Product / active ingredient" [attr.aria-invalid]="invalid('productName')" />
+        @if (invalid('productName')) {
+          <p class="pgpt-field__error">The investigational drug is required.</p>
+        }
+      </div>
+
+      <div class="pgpt-field">
+        <label class="pgpt-field__label" for="phase">
+          Phase<span class="pgpt-create__req" aria-hidden="true"> *</span>
+        </label>
+        <select id="phase" class="pgpt-field__select" formControlName="phase">
+          @for (p of phases; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="pgpt-field">
+        <label class="pgpt-field__label" for="indication">
+          Indication<span class="pgpt-create__req" aria-hidden="true"> *</span>
+        </label>
+        <input id="indication" class="pgpt-field__input" formControlName="indication"
+               placeholder="Disease / condition" [attr.aria-invalid]="invalid('indication')" />
+        @if (invalid('indication')) {
+          <p class="pgpt-field__error">An indication is required.</p>
+        }
+      </div>
+
+      <div class="pgpt-field">
+        <label class="pgpt-field__label" for="ta">Therapeutic area</label>
+        <input id="ta" class="pgpt-field__input" formControlName="therapeuticArea"
+               placeholder="Oncology, Cardiology…" />
+      </div>
+
+      <div class="pgpt-field pgpt-create__span-2">
+        <label class="pgpt-field__label" for="sponsor">Sponsor</label>
+        <input id="sponsor" class="pgpt-field__input" formControlName="sponsor"
+               placeholder="Sponsor organization" />
+      </div>
+    </div>
+
+    <div class="pgpt-create__actions">
+      <button type="button" class="pgpt-btn pgpt-btn--ghost" (click)="cancel()">Cancel</button>
+      <button type="submit" class="pgpt-btn pgpt-btn--primary" [disabled]="submitting()">
+        Create protocol
+      </button>
+    </div>
+  </form>
+</div>

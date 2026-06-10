@@ -1,0 +1,8 @@
+<div class="pgpt-soa-grid__scroll" tabindex="0">
+  <div class="pgpt-soa-grid" role="grid" aria-label="Schedule of Activities" [style.--soa-cols]="cols()">
+    <pgpt-soa-header-row [visits]="visits()" />
+    @for (row of rows(); track row.activity.id) {
+      <pgpt-soa-activity-row [row]="row" (cellToggle)="onToggle(row.activity.id, $event)" />
+    }
+  </div>
+</div>

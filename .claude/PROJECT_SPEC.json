@@ -1,0 +1,403 @@
+{
+  "project": {
+    "name": "ProtocolGPT",
+    "repository": "hkrn-protocolgpt-angular",
+    "type": "Enterprise AI Protocol Authoring Platform",
+    "framework": "Angular",
+    "requiredAngularVersion": "21.1.x",
+    "verifyAngularVersionBeforeGeneration": true,
+    "upgradeToAngular21IfRequired": true,
+    "language": "TypeScript 5.5+",
+    "styling": "SCSS",
+    "stateManagement": "NgRx SignalStore",
+    "regulatory": [
+      "21 CFR Part 11",
+      "GDPR",
+      "ICH E6(R3)"
+    ]
+  },
+
+  "executionInstructions": {
+    "readArchitectureFileFirst": true,
+    "architectureFile": ".claude/ARCH.md",
+    "followArchitectureStrictly": true,
+    "generateProductionReadyCodeOnly": true,
+    "avoidPlaceholderImplementations": true,
+    "avoidMockEnterpriseUi": true,
+    "generateEnterpriseGradeArchitecture": true,
+    "createStoryMdBeforeAnyCode": true
+  },
+
+  "mandatoryRules": {
+    "onPushEverywhere": true,
+    "standaloneComponentsOnly": true,
+    "noNgModules": true,
+    "inputSignalApiOnly": true,
+    "outputSignalApiOnly": true,
+    "injectFunctionOnly": true,
+    "signalsForUiStateOnly": true,
+    "rxjsOnlyForHttpSseAsync": true,
+    "strictTyping": true,
+    "allowAnyType": false,
+    "localStorage": false,
+    "sessionStorage": false,
+    "oneComponentPerFile": true,
+    "separateHtmlScssFiles": true,
+    "lazyLoadedRoutesOnly": true,
+    "typedReactiveFormsOnly": true,
+    "functionalGuardsOnly": true,
+    "functionalInterceptorsOnly": true
+  },
+
+  "storyWorkflow": {
+    "createStoryMdBeforeCode": true,
+    "storyFolder": ".claude/stories",
+    "updateStoryAfterImplementation": true,
+    "generateReviewLog": true,
+    "generateFilesCreatedTable": true,
+    "generateFilesModifiedTable": true,
+    "generateFinalReview": true
+  },
+
+  "folderStructure": {
+    "src": {
+      "app": {
+        "core": {},
+        "shared": {
+          "components": {},
+          "layouts": {},
+          "pipes": {},
+          "directives": {},
+          "utils": {},
+          "types": {}
+        },
+        "features": {
+          "dashboard": {},
+          "projects": {},
+          "templates": {},
+          "authoring": {},
+          "ai-generation": {}
+        },
+        "stores": {}
+      }
+    }
+  },
+
+  "customFeatureMapping": {
+    "protocolStudio": "authoring",
+    "aiReview": "ai-generation"
+  },
+
+  "navigation": {
+    "sidebar": {
+      "width": 280,
+      "background": "#071a35",
+      "collapsible": true,
+      "sticky": true,
+      "items": [
+        "Dashboard",
+        "Projects",
+        "Templates",
+        {
+          "group": "Authoring",
+          "items": [
+            "Protocol Studio",
+            "AI Review"
+          ]
+        }
+      ]
+    }
+  },
+
+  "routes": [
+    "/dashboard",
+    "/projects",
+    "/templates",
+    "/protocol-studio",
+    "/ai-review"
+  ],
+
+  "layoutRules": {
+    "topNavigationHeight": "64px",
+    "sidebarWidth": "280px",
+    "contentMaxWidth": "1600px",
+    "pagePadding": "24px",
+    "cardRadius": "20px",
+    "inputRadius": "12px"
+  },
+
+  "designSystem": {
+    "inspiration": [
+      "Linear",
+      "Vercel",
+      "Notion",
+      "Figma",
+      "OpenAI",
+      "Anthropic",
+      "Microsoft Copilot",
+      "Stripe Dashboard",
+      "Raycast",
+      "Framer"
+    ],
+
+    "uiQualityRules": {
+      "mustFeelLike": [
+        "Linear",
+        "Vercel",
+        "Figma",
+        "Notion",
+        "OpenAI",
+        "Anthropic"
+      ],
+
+      "mustNotFeelLike": [
+        "Bootstrap Admin Template",
+        "Metronic",
+        "Generic Dashboard",
+        "Student Project",
+        "Colorful SaaS Template"
+      ],
+
+      "visualPriority": [
+        "Typography",
+        "Spacing",
+        "Hierarchy",
+        "Professional Cards",
+        "Micro Interactions",
+        "Premium UX"
+      ]
+    },
+
+    "colors": {
+      "primary": "#0f2545",
+      "secondary": "#2563eb",
+      "accent": "#0d9488",
+      "success": "#16a34a",
+      "warning": "#d97706",
+      "danger": "#dc2626",
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "border": "#e2e8f0",
+      "textPrimary": "#0f172a",
+      "textSecondary": "#64748b"
+    },
+
+    "typography": {
+      "fontFamily": "Inter",
+      "monoFont": "JetBrains Mono"
+    },
+
+    "theme": {
+      "darkSidebar": true,
+      "lightWorkspace": true,
+      "supportDarkMode": true,
+      "premiumShadows": true,
+      "glassmorphism": true,
+      "modernBorders": true,
+      "subtleGradients": true
+    },
+
+    "effects": [
+      "Soft Shadows",
+      "Skeleton Loaders",
+      "Premium Cards",
+      "Micro Interactions",
+      "Smooth Hover States",
+      "Page Transitions",
+      "Modern Empty States",
+      "Loading Animations"
+    ]
+  },
+
+  "selectorRules": {
+    "prefix": "pgpt",
+    "componentPattern": "pgpt-{name}",
+    "pagePattern": "pgpt-{name}-page"
+  },
+
+  "scssRules": {
+    "methodology": "BEM",
+    "prefix": "pgpt",
+    "scssOnly": true,
+
+    "examples": {
+      "block": ".pgpt-section-editor",
+      "element": ".pgpt-section-editor__header",
+      "modifier": ".pgpt-section-editor--locked"
+    }
+  },
+
+  "pages": {
+    "dashboard": {
+      "priority": "high",
+      "sections": [
+        "Welcome Banner",
+        "Recent Projects",
+        "Project Statistics",
+        "Quick Actions",
+        "Recent Activity",
+        "Continue Working"
+      ]
+    },
+
+    "projects": {
+      "priority": "high",
+      "features": [
+        "Grid View",
+        "List View",
+        "Search",
+        "Filters",
+        "Sorting",
+        "Create",
+        "Edit",
+        "Delete"
+      ]
+    },
+
+    "templates": {
+      "priority": "medium",
+      "features": [
+        "Featured Templates",
+        "Categories",
+        "Preview",
+        "Details",
+        "Clone Template"
+      ]
+    },
+
+    "protocolStudio": {
+      "priority": "highest",
+      "designEffort": "40%",
+
+      "references": [
+        "Notion",
+        "Google Docs",
+        "ChatGPT",
+        "Microsoft Copilot"
+      ],
+
+      "layout": "3-column",
+
+      "leftPanel": {
+        "title": "Section Navigator",
+        "sections": [
+          "Synopsis",
+          "Objectives",
+          "Study Design",
+          "Population",
+          "Endpoints",
+          "Statistics",
+          "Safety",
+          "Ethics"
+        ]
+      },
+
+      "centerPanel": {
+        "title": "Protocol Editor",
+        "features": [
+          "Rich Text Editor",
+          "Autosave",
+          "Version Indicator",
+          "Citation Highlights",
+          "Draft Status",
+          "Section Progress"
+        ]
+      },
+
+      "rightPanel": {
+        "title": "AI Assistant",
+        "features": [
+          "Generate",
+          "Rewrite",
+          "Improve",
+          "Summarize",
+          "Critique",
+          "Confidence Score",
+          "Citation Viewer"
+        ]
+      }
+    },
+
+    "aiReview": {
+      "priority": "high",
+      "features": [
+        "Generated Content",
+        "Confidence Scores",
+        "Citation Panel",
+        "Source References",
+        "Accept",
+        "Reject",
+        "Version Compare"
+      ]
+    }
+  },
+
+  "components": [
+    "ShellComponent",
+    "SidebarComponent",
+    "TopbarComponent",
+    "PageHeaderComponent",
+    "BreadcrumbComponent",
+    "StatusBadgeComponent",
+    "ProjectCardComponent",
+    "TemplateCardComponent",
+    "SectionNavigatorComponent",
+    "ProtocolEditorComponent",
+    "AiAssistantComponent",
+    "CitationChipComponent",
+    "AiConfidenceBarComponent",
+    "VersionIndicatorComponent",
+    "LoadingSkeletonComponent",
+    "EmptyStateComponent",
+    "SearchBarComponent",
+    "FilterBarComponent"
+  ],
+
+  "stores": [
+    "project.store.ts",
+    "template.store.ts",
+    "protocol.store.ts",
+    "ai-generation.store.ts"
+  ],
+
+  "testing": {
+    "generateSpecFiles": true,
+    "componentTests": true,
+    "serviceTests": true,
+    "storeTests": true,
+    "karmaJasmine": true,
+    "playwrightReady": true
+  },
+
+  "accessibility": {
+    "wcagAA": true,
+    "keyboardNavigation": true,
+    "screenReaderSupport": true,
+    "focusStates": true,
+    "semanticHtml": true,
+    "ariaLiveRegions": true
+  },
+
+  "performance": {
+    "onPush": true,
+    "lazyLoading": true,
+    "signals": true,
+    "trackBy": true,
+    "codeSplitting": true,
+    "optimizedBundle": true
+  },
+
+  "deliverables": [
+    "Angular 21.1.x Setup",
+    "Folder Structure",
+    "Routing Architecture",
+    "Signal Store Architecture",
+    "SCSS Design System",
+    "Theme Tokens",
+    "Reusable Components",
+    "Feature Modules",
+    "Responsive Layouts",
+    "Testing Setup",
+    "Production Ready Enterprise UI"
+  ]
+}

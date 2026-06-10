@@ -1,0 +1,188 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+}
+
+.pgpt-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  block-size: var(--topnav-height);
+  padding-inline: var(--space-5);
+  @include mx.glass(14px);
+  border-block-end: 1px solid var(--border);
+  background: var(--glass-bg);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-topbar);
+
+  &__menu {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    &:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+    svg {
+      inline-size: 20px;
+      block-size: 20px;
+    }
+    @include mx.respond-to("lg") {
+      display: none;
+    }
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    inline-size: min(420px, 42vw);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    background: var(--surface-sunken);
+    color: var(--text-tertiary);
+    font-size: var(--text-sm);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    &:focus-visible {
+      border-color: var(--color-blue);
+      box-shadow: var(--shadow-focus);
+      outline: none;
+    }
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+      flex: none;
+    }
+    @include mx.respond-to("md") {
+      &-text {
+        display: inline;
+      }
+    }
+    &-text {
+      @include mx.truncate;
+      flex: 1 1 auto;
+      text-align: start;
+      display: none;
+    }
+  }
+
+  &__kbd {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-tertiary);
+    flex: none;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__icon-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+    &:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+    svg {
+      inline-size: 20px;
+      block-size: 20px;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 4px;
+    min-inline-size: 16px;
+    block-size: 16px;
+    padding-inline: 4px;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    color: #fff;
+    background: var(--danger);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+    &:hover {
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    flex: none;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-blue) 100%);
+    color: #fff;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+  }
+
+  &__user-meta {
+    display: none;
+    flex-direction: column;
+    line-height: 1.25;
+    @include mx.respond-to("md") {
+      display: flex;
+    }
+  }
+
+  &__user-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+
+  &__user-role {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-transform: capitalize;
+  }
+}

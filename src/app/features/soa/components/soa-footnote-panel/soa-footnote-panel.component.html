@@ -1,0 +1,15 @@
+<div class="pgpt-soa-foot">
+  <h3 class="pgpt-soa-foot__title">Footnotes</h3>
+  @if (footnotes().length === 0) {
+    <p class="pgpt-soa-foot__empty">No footnotes.</p>
+  } @else {
+    <ul class="pgpt-soa-foot__list">
+      @for (note of footnotes(); track note.id) {
+        <li class="pgpt-soa-foot__item">
+          <span class="pgpt-soa-foot__marker">{{ note.marker }}</span>
+          <span class="pgpt-soa-foot__text">{{ note.text }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

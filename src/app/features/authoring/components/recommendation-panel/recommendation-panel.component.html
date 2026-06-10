@@ -1,0 +1,93 @@
+<div class="pgpt-recop">
+  <header class="pgpt-recop__head">
+    <span class="pgpt-recop__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l2.09 4.26L19 8.27l-3.5 3.41.83 4.82L12 14.77l-4.33 1.93.83-4.82L5 8.27l4.91-1.01L12 3Z" />
+      </svg>
+    </span>
+    <h2 class="pgpt-recop__title">AI Recommendations</h2>
+  </header>
+
+  <div class="pgpt-recop__reco" aria-live="polite">
+    @if (generating()) {
+      <div class="pgpt-recop__loading" role="status">
+        <span class="pgpt-recop__spinner" aria-hidden="true"></span>
+        <p class="pgpt-recop__loading-text">Generating draft and recommendations…</p>
+      </div>
+    } @else if (hasItems()) {
+      @if (subsectionTitle()) {
+        <p class="pgpt-recop__scope">{{ subsectionTitle() }}</p>
+      }
+      <ul class="pgpt-recop__list" role="listbox" aria-label="AI recommendations">
+        @for (item of items(); track item.value; let i = $index) {
+          <li class="pgpt-recop__item">
+            <label class="pgpt-recop__option" [class.pgpt-recop__option--selected]="selectedIndex() === i">
+              <input
+                type="checkbox"
+                class="pgpt-recop__checkbox"
+                [checked]="selectedIndex() === i"
+                (change)="onSelect(i)"
+              />
+              <span class="pgpt-recop__option-body">
+                <span class="pgpt-recop__option-text">{{ item.value }}</span>
+                @if (item.recommendation_type || item.frequency || item.supporting_protocols?.length) {
+                  <span class="pgpt-recop__source">
+                    @if (item.recommendation_type) {
+                      <span class="pgpt-recop__source-type">{{ item.recommendation_type }}</span>
+                    }
+                    @if (item.frequency) {
+                      · seen in {{ item.frequency }} protocols
+                    }
+                    @if (item.supporting_protocols?.length) {
+                      · {{ item.supporting_protocols!.length }} sources
+                    }
+                  </span>
+                }
+              </span>
+            </label>
+          </li>
+        }
+      </ul>
+      <button
+        type="button"
+        class="pgpt-btn pgpt-btn--primary pgpt-recop__regenerate"
+        [disabled]="!canRegenerate()"
+        (click)="onRegenerate()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+        {{ regenerating() ? 'Regenerating…' : 'Regenerate' }}
+      </button>
+    } @else if (descriptive()) {
+      <div class="pgpt-recop__empty">
+        <span class="pgpt-recop__empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M9 13h6M9 17h6" />
+          </svg>
+        </span>
+        <p>
+          @if (subsectionTitle()) {
+            <strong>{{ subsectionTitle() }}</strong> is descriptive content.
+          } @else {
+            This is descriptive content.
+          }
+          It's drafted directly in the editor — recommendations aren't offered here.
+        </p>
+      </div>
+    } @else {
+      <div class="pgpt-recop__empty">
+        <span class="pgpt-recop__empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l2.09 4.26L19 8.27l-3.5 3.41.83 4.82L12 14.77l-4.33 1.93.83-4.82L5 8.27l4.91-1.01L12 3Z" />
+          </svg>
+        </span>
+        <p>Generate a subsection to view recommendations.</p>
+      </div>
+    }
+  </div>
+
+  <!-- TEMPORARILY DISABLED — docked AI chat hidden for now (keep for re-enable).
+  <div class="pgpt-recop__chat">
+    <pgpt-ai-chat-panel />
+  </div>
+  -->
+</div>

@@ -1,0 +1,26 @@
+<div class="pgpt-vhistory">
+  <h3 class="pgpt-vhistory__title">Version history</h3>
+  <ol class="pgpt-vhistory__list">
+    @for (v of versions(); track v.id) {
+      <li class="pgpt-vhistory__item" [class.pgpt-vhistory__item--current]="v.current">
+        <span class="pgpt-vhistory__node" aria-hidden="true"></span>
+        <div class="pgpt-vhistory__body">
+          <div class="pgpt-vhistory__row">
+            <span class="pgpt-vhistory__label pgpt-mono">{{ v.label }}</span>
+            @if (v.current) {
+              <span class="pgpt-vhistory__current-tag">Current</span>
+            } @else {
+              <button type="button" class="pgpt-vhistory__restore" (click)="restore.emit(v)">
+                Restore
+              </button>
+            }
+          </div>
+          @if (v.summary) {
+            <p class="pgpt-vhistory__summary">{{ v.summary }}</p>
+          }
+          <p class="pgpt-vhistory__meta">{{ v.author }} · {{ v.createdAt | relativeDate }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</div>

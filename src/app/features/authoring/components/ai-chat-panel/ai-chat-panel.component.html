@@ -1,0 +1,39 @@
+<div class="pgpt-chatp">
+  <header class="pgpt-chatp__head">
+    <span class="pgpt-chatp__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l2.09 4.26L19 8.27l-3.5 3.41.83 4.82L12 14.77l-4.33 1.93.83-4.82L5 8.27l4.91-1.01L12 3Z" />
+      </svg>
+    </span>
+    <div class="pgpt-chatp__identity">
+      <span class="pgpt-chatp__title">AI Assistant</span>
+      <span class="pgpt-chatp__context">{{ sectionLabel() }}</span>
+    </div>
+  </header>
+
+  <div class="pgpt-chatp__body">
+    <pgpt-protocol-chat
+      [messages]="messages()"
+      [quickPrompts]="quickPrompts"
+      [subsectionTitle]="subsectionTitle()"
+      (quickPrompt)="onQuickPrompt($event)"
+    />
+  </div>
+
+  <footer class="pgpt-chatp__composer">
+    <input
+      type="text"
+      class="pgpt-chatp__input"
+      [value]="draft()"
+      (input)="onDraftInput($event)"
+      (keydown.enter)="send()"
+      placeholder="Ask about this subsection…"
+      aria-label="Message the assistant about the active subsection"
+    />
+    <button type="button" class="pgpt-chatp__send" (click)="send()" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+      </svg>
+    </button>
+  </footer>
+</div>

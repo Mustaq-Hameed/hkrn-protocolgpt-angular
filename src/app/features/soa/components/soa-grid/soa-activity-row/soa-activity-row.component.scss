@@ -1,0 +1,38 @@
+:host {
+  display: grid;
+  grid-template-columns: var(--soa-cols);
+
+  &:hover .pgpt-soa-row__header {
+    background: var(--surface-hover);
+  }
+}
+
+.pgpt-soa-row {
+  &__header {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border-inline-end: 1px solid var(--border);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  &__label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  &__category {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+  }
+}

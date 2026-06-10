@@ -1,0 +1,51 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Administration"
+    eyebrow="Tenant settings"
+    [description]="(tenantName()?.name ?? 'Your organization') + ' — manage members, roles and tenant configuration.'"
+  >
+    <button actions type="button" class="pgpt-btn pgpt-btn--primary" (click)="invite()">Invite user</button>
+  </pgpt-page-header>
+
+  <section class="pgpt-admin__cards">
+    <div class="pgpt-card pgpt-admin__stat">
+      <span class="pgpt-admin__stat-value">{{ users().length }}</span>
+      <span class="pgpt-admin__stat-label">Members</span>
+    </div>
+    <div class="pgpt-card pgpt-admin__stat">
+      <span class="pgpt-admin__stat-value">{{ tenantName()?.part11Enabled ? 'On' : 'Off' }}</span>
+      <span class="pgpt-admin__stat-label">21 CFR Part 11 enforcement</span>
+    </div>
+    <div class="pgpt-card pgpt-admin__stat">
+      <span class="pgpt-admin__stat-value">SSO</span>
+      <span class="pgpt-admin__stat-label">Keycloak OIDC</span>
+    </div>
+  </section>
+
+  <div class="pgpt-admin__table-wrap" role="region" aria-label="Members" tabindex="0">
+    <table class="pgpt-admin__table">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td class="pgpt-admin__name">{{ user.name }}</td>
+            <td class="pgpt-mono">{{ user.email }}</td>
+            <td><span class="pgpt-chip pgpt-admin__role">{{ roleLabel(user.role) }}</span></td>
+            <td>
+              <span class="pgpt-admin__status" [class.pgpt-admin__status--off]="!user.active">
+                {{ user.active ? 'Active' : 'Disabled' }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

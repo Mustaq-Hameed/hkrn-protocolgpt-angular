@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.pgpt-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  block-size: 42px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-input);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+
+  &:focus-within {
+    border-color: var(--color-blue);
+    box-shadow: var(--shadow-focus);
+  }
+
+  &__icon {
+    inline-size: 18px;
+    block-size: 18px;
+    color: var(--text-tertiary);
+    flex: none;
+  }
+
+  &__input {
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    outline: none;
+    min-inline-size: 0;
+    &::placeholder {
+      color: var(--text-tertiary);
+    }
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__clear {
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    flex: none;
+    &:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+    svg {
+      inline-size: 14px;
+      block-size: 14px;
+    }
+  }
+}

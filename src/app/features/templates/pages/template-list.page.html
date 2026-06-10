@@ -1,0 +1,85 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Templates"
+    eyebrow="Library"
+    description="Start from a validated, regulation-aligned protocol blueprint and tailor it to your study."
+  >
+    <button actions type="button" class="pgpt-btn pgpt-btn--primary" (click)="openCreate()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      New template
+    </button>
+  </pgpt-page-header>
+
+  <!-- Category filter -->
+  <div class="pgpt-templates__filters" role="group" aria-label="Filter by category">
+    @for (cat of categoryChips(); track cat) {
+      <button
+        type="button"
+        class="pgpt-templates__filter"
+        [class.pgpt-templates__filter--active]="activeCategory() === cat"
+        (click)="setCategory(cat)"
+        [attr.aria-pressed]="activeCategory() === cat"
+      >
+        {{ cat === 'all' ? 'All' : cat }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="pgpt-grid-cards">
+      @for (i of [1, 2, 3, 4]; track i) {
+        <pgpt-skeleton-loader variant="card" />
+      }
+    </div>
+  } @else {
+    <!-- Featured -->
+    @if (activeCategory() === 'all' && featured().length > 0) {
+      <section class="pgpt-stack" aria-label="Featured templates">
+        <h2 class="pgpt-templates__heading">Featured</h2>
+        <div class="pgpt-grid-cards">
+          @for (template of featured(); track template.id) {
+            <pgpt-template-card [template]="template" (use)="use($event)" />
+          }
+        </div>
+      </section>
+    }
+
+    <!-- All / filtered -->
+    <section class="pgpt-stack" aria-label="All templates">
+      <h2 class="pgpt-templates__heading">
+        {{ activeCategory() === 'all' ? 'All templates' : activeCategory() }}
+      </h2>
+      <div class="pgpt-grid-cards">
+        <!-- Upload your own template document -->
+        <button type="button" class="pgpt-upload-card" (click)="fileInput.click()">
+          <span class="pgpt-upload-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4m0 0 4 4m-4-4-4 4" />
+              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </span>
+          <span class="pgpt-upload-card__title">Add your file</span>
+          <span class="pgpt-upload-card__hint">Upload a Word, PDF, or text protocol document</span>
+        </button>
+        <input
+          #fileInput
+          type="file"
+          class="pgpt-upload-card__input"
+          accept=".doc,.docx,.pdf,.txt,.md,.rtf"
+          (change)="onFile($event)"
+          hidden
+        />
+
+        @for (template of filtered(); track template.id) {
+          <pgpt-template-card [template]="template" (use)="use($event)" />
+        }
+      </div>
+    </section>
+  }
+
+  <pgpt-template-create-modal
+    [open]="creating()"
+    (openChange)="creating.set($event)"
+    (created)="onCreate($event)"
+  />
+</div>

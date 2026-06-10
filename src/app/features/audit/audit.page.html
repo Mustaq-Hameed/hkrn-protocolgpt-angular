@@ -1,0 +1,42 @@
+<div class="pgpt-page">
+  <pgpt-page-header
+    heading="Audit trail"
+    eyebrow="21 CFR Part 11"
+    description="A tamper-evident record of every consequential action. Filter by action, user or target."
+  />
+
+  <pgpt-search-bar
+    class="pgpt-audit__search"
+    [value]="query()"
+    (valueChange)="query.set($event)"
+    placeholder="Filter audit events…"
+    ariaLabel="Filter audit events"
+  />
+
+  @if (events().length === 0) {
+    <pgpt-empty-state heading="No matching events" description="Adjust your filter to see audit entries." />
+  } @else {
+    <div class="pgpt-audit__table-wrap" role="region" aria-label="Audit events" tabindex="0">
+      <table class="pgpt-audit__table">
+        <thead>
+          <tr>
+            <th scope="col">Action</th>
+            <th scope="col">Target</th>
+            <th scope="col">User</th>
+            <th scope="col">When</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (event of events(); track event.id) {
+            <tr>
+              <td class="pgpt-audit__action">{{ event.action }}</td>
+              <td class="pgpt-mono pgpt-audit__target">{{ event.target ?? '—' }}</td>
+              <td>{{ event.actor }}</td>
+              <td class="pgpt-audit__when">{{ event.at | relativeDate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

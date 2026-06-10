@@ -1,0 +1,597 @@
+{
+    "NCT_Number": "NCT03496012",
+    "EudraCT": "2015-003958-41",
+    "IND_Number": "",
+    "Sponsor_Protocol_Number": "NSR-REP-01",
+    "Study_Status": "",
+    "Conditions": "Choroideremia",
+    "Sponsor": "NightstaRx Ltd",
+    "Sex": "Male",
+    "Age": "≥18 years",
+    "Phases": "Phase 3",
+    "Enrollment": "Approximately 160 subjects",
+    "Study_Type": "Interventional",
+    "Study_Design": "Randomised, Open Label, Outcomes-Assessor Masked, Prospective, Parallel Controlled Group",
+    "Interventions": "AAV2-REP1",
+    "Start_Date": "",
+    "Completion_Date": "",
+    "Primary_Completion_Date": "",
+    "Population_indication": "Choroideremia",
+    "Protocol_Version": "Version 5.0 (Amendment 4.0)",
+    "Protocol_Date": "15 Mar 2019",
+    "Therapeutic_Area": "Ophthalmology",
+    "Drug_Class": "Gene therapy",
+    "Headings": [
+        {
+            "Title": "Protocol Synopsis",
+            "Content": [
+                "The study will be conducted at approximately 20 study centres.",
+                "The study period is approximately 14 months per subject.",
+                "The primary endpoint is the proportion of subjects with a ≥15-letter improvement from Baseline in best corrected visual acuity (BCVA) at Month 12."
+            ]
+        },
+        {
+            "Title": "Objectives",
+            "Content": [
+                "The objective of the study is to evaluate the efficacy and safety of a single sub-retinal injection of AAV2-REP1 in subjects with choroideremia (CHM)."
+            ]
+        },
+        {
+            "Title": "Endpoints",
+            "Content": [
+                "Primary Endpoint: The primary efficacy endpoint is the proportion of subjects with a ≥15-letter improvement from Baseline in best corrected visual acuity (BCVA) at Month 12.",
+                "Key Secondary Efficacy Endpoints: Change from Baseline in BCVA at Month 12, proportion of subjects with a ≥10-letter improvement from Baseline in BCVA at Month 12, proportion of subjects with no decrease from Baseline in BCVA or a decrease from Baseline in BCVA of <5 ETDRS letters at Month 12."
+            ]
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Content": [
+                "Subjects are eligible for study participation if they meet all of the following inclusion criteria.",
+                "1. Are willing and able to give informed consent for participation in the study.",
+                "2. Are male and ≥18 years of age.",
+                "3. Have a documented genetically-confirmed diagnosis of CHM.",
+                "4. Have active disease clinically visible within the macular region in the study eye.",
+                "5. Have a BCVA of 34-73 ETDRS letters in the study eye."
+            ]
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Content": [
+                "Subjects are not eligible for study participation if they meet any of the following exclusion criteria.",
+                "1. Have a history of amblyopia in the eligible eye.",
+                "2. Are unwilling to use barrier contraception methods, or abstain from sexual intercourse, for a period of 3 months, if treated with AAV2-REP1.",
+                "3. Have had previous intraocular surgery performed in the study eye within 3 months."
+            ]
+        },
+        {
+            "Title": "Schedules",
+            "Content": [
+                "The study consists of 8 visits with a 12-month evaluation period.",
+                "Day 0 (Visit 2) will be defined as the projected surgical day, whether the subject is randomised to treated or control groups."
+            ]
+        },
+        {
+            "Title": "Safety Information",
+            "Content": [
+                "Evaluation of safety assessments, including adverse events (AEs), clinical laboratory assessments, vital signs."
+            ]
+        },
+        {
+            "Title": "Objectives",
+            "Content": [
+                "To evaluate the efficacy of AAV2-REP1 in improving visual function in patients with Choroideremia.",
+                "To evaluate the safety of AAV2-REP1 in patients with Choroideremia."
+            ]
+        },
+        {
+            "Title": "Endpoints",
+            "Content": [
+                "Primary Endpoint: The proportion of subjects with a ≥15-letter improvement from Baseline in BCVA at the Month 12 visit.",
+                "Key Secondary Efficacy Endpoints: BCVA, fundus AF, SD-OCT, microperimetry, contrast sensitivity, colour vision, reading speed test assessments, VFQ-25.",
+                "Safety Endpoints: Full ophthalmic examination, fundus photography, AE reporting, immunogenicity, and vital signs."
+            ]
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Content": [
+                "Patients with Choroideremia.",
+                "Patients who are willing and able to participate in the study."
+            ]
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Content": [
+                "Patients with significant ocular or non-ocular disease/disorder that may put the subject at risk or influence the results of the study.",
+                "Patients with a contraindication to oral corticosteroid.",
+                "Patients with a clinically significant cataract.",
+                "Patients who have participated in another research study involving an investigational product in the past 12 weeks or received a gene/cell-based therapy at any time previously."
+            ]
+        },
+        {
+            "Title": "Schedules",
+            "Content": [
+                "Visit 1: Screening/Baseline Period.",
+                "Visit 2: Day 0, Injection Day Visit or Telephone Contact.",
+                "Visit 3: Day 1 Post-Operative Visit.",
+                "Visit 4: Day 7 Post-Operative Visit ± 3 Days.",
+                "Visit 5: Month 12 visit."
+            ]
+        },
+        {
+            "Title": "Safety Information",
+            "Content": [
+                "Adverse events will be summarised by system organ class, preferred term, and group.",
+                "Both the number of eyes/subjects experiencing an AE and the number of events will be summarised.",
+                "Similar summaries will be produced for study drug/procedure-related AEs, AEs leading to discontinuation, and serious adverse events (SAEs)."
+            ]
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Content": [
+                "Statistical tests will be performed at the alpha level of 0.05 (unless otherwise specified).",
+                "Statistical tests and 95% confidence intervals (CIs) will be 2-sided.",
+                "The primary approach will be the unstratified analysis, and a supportive analysis will be conducted with the Cochran-Mantel-Haenszel approach by stratifying by Surgery Group."
+            ]
+        },
+        {
+            "Title": "ASSESSMENT OF EFFICACY",
+            "Content": [
+                "VFQ-25 Questionnaire",
+                "Best Corrected Visual Acuity",
+                "Contrast Sensitivity",
+                "Colour Vision",
+                "Reading Speed Test",
+                "Microperimetry",
+                "Fundus Autofluorescence",
+                "Spectral Domain Optical Coherence Tomography (SD-OCT)"
+            ]
+        },
+        {
+            "Title": "ASSESSMENT OF SAFETY",
+            "Content": [
+                "Full Ophthalmic Examination",
+                "7-Field Colour Fundus Photography",
+                "Evaluation, Recording, and Reporting Adverse Events",
+                "Pregnancy",
+                "Laboratory Assessments",
+                "Vital Signs"
+            ]
+        },
+        {
+            "Title": "STATISTICAL CONSIDERATIONS",
+            "Content": [
+                "Sample Size",
+                "Procedure for Accounting for Missing Data",
+                "Analysis Population",
+                "Descriptive Statistics",
+                "Demographics and Baseline Characteristics",
+                "Efficacy Analyses",
+                "Safety Analyses"
+            ]
+        },
+        {
+            "Title": "INFORMED CONSENT, ETHICAL REVIEW AND REGULATORY CONSIDERATIONS",
+            "Content": [
+                "Informed Consent",
+                "Ethical/Regulatory Review",
+                "Regulatory Considerations"
+            ]
+        },
+        {
+            "Title": "ADMINISTRATIVE PROCEDURES",
+            "Content": [
+                "Data Quality Control and Assurance",
+                "Data Handling and Records Management",
+                "Access to Source Documentation and Subject Privacy",
+                "Time and Schedule of the Study",
+                "Policy for Publication and Presentation of Data"
+            ]
+        },
+        {
+            "Title": "5.1 Choroideremia",
+            "Content": [
+                "Choroideremia is a rare, untreatable retinal degeneration that begins in childhood with loss of night vision and gradually progresses to blindness by middle age.",
+                "CHM is caused by loss of function of the gene encoding Rab escort protein 1 (REP1) which is located on the X-chromosome."
+            ]
+        },
+        {
+            "Title": "5.2 Gene Therapy with Adeno-Associated Viral Vectors",
+            "Content": [
+                "Adeno-associated virus (AAV) is a parvovirus containing single stranded deoxyribonucleic acid (DNA).",
+                "The non-immunogenic features of AAV2 make it ideal for gene therapy."
+            ]
+        },
+        {
+            "Title": "5.3 Study Rationale",
+            "Content": [
+                "CHM is a disease that causes blindness, with no available treatment option.",
+                "The initial results from 6 patients included in a Phase 1/2 investigator-sponsored study show the investigational gene therapy medicinal product being generally well tolerated and functional improvements in vision following retinal detachment and sub-retinal injection of AAV2-REP1."
+            ]
+        },
+        {
+            "Title": "5.4 Benefit / Risk Assessment",
+            "Content": [
+                "No treatment currently exists for CHM.",
+                "The potential for benefit in the form of improved VA potentially provided to subjects with CHM following treatment with AAV2-REP1 provides an acceptable benefit-risk profile for participation in this study."
+            ]
+        },
+        {
+            "Title": "7.1 Overall Study Design",
+            "Content": [
+                "This is an outcomes-assessor-masked, prospective, randomised, parallel-controlled group, multi-centre, global, interventional Phase 3 study."
+            ]
+        },
+        {
+            "Title": "Objectives",
+            "Content": [
+                "To evaluate the efficacy and safety of AAV2-REP1 in subjects with CHM",
+                "To assess the proportion of patients with ≥ 15-letter gain in BCVA"
+            ]
+        },
+        {
+            "Title": "Endpoints",
+            "Content": [
+                "BCVA",
+                "Fundus AF",
+                "SD-OCT",
+                "Microperimetry",
+                "Contrast sensitivity",
+                "Colour vision",
+                "Reading speed test",
+                "VFQ-25"
+            ]
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Content": [
+                "Male and ≥18 years of age",
+                "Documented genetically-confirmed diagnosis of CHM",
+                "Active disease clinically visible within the macular region in the study eye",
+                "BCVA ≥ 34-73 ETDRS letters"
+            ]
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Content": []
+        },
+        {
+            "Title": "Schedules",
+            "Content": [
+                "Screening/Baseline period (Visit 1)",
+                "Day 0 (Visit 2)",
+                "Day 1 (Visit 3)",
+                "Day 7 (Visit 4)",
+                "Month 1 (Visit 5)",
+                "Month 12 (Visit 8)"
+            ]
+        },
+        {
+            "Title": "Safety Information",
+            "Content": [
+                "Full ophthalmic examination",
+                "Adverse event (AE) reporting",
+                "Laboratory assessments (immunogenicity)",
+                "Vital signs"
+            ]
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Content": []
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Content": [
+                "Have a history of amblyopia in the eligible eye",
+                "Are unwilling to use barrier contraception methods, or abstain from sexual intercourse, for a period of 3 months, if treated with AAV2-REP1",
+                "Have had previous intraocular surgery performed in the study eye within 3 months of Visit 1",
+                "Have any significant ocular or non-ocular disease/disorder which, in the opinion of the investigator, may either put the subjects at risk because of participation in the study, or may influence the results of the study, or the subject’s ability to participate in the study"
+            ]
+        },
+        {
+            "Title": "Subject Withdrawal Criteria",
+            "Content": [
+                "Significant protocol deviation",
+                "Significant non-compliance with study requirements",
+                "AE which results in an inability to continue to comply with study assessments",
+                "Lost to follow up",
+                "Death",
+                "Other (to be specified on the electronic case report form [eCRF])"
+            ]
+        },
+        {
+            "Title": "Study Treatment",
+            "Content": [
+                "Treatments Administered: AAV2-REP1 high dose (1.0×10^11 gp), AAV2-REP1 low dose (1.0×10^10 gp), or an untreated control group",
+                "Description of Study Drug: AAV2-REP1 is a recombinant adeno-associated virus vector containing the human cDNA encoding REP1",
+                "Packaging, Labelling, and Storage: AAV2-REP1 is supplied in sterile, single-use, clear glass or plastic vials, stoppered, and capped with plastic overseals"
+            ]
+        },
+        {
+            "Title": "Vitrectomy Procedure and Injection of AAV2-REP1",
+            "Content": [
+                "The injection of AAV2-REP1 is to be performed by an appropriately qualified and experienced retinal surgeon",
+                "The procedure involves a 2-step process: 1) retinal detachment by injection of BSS, 2) injection of AAV2-REP1 into the sub-retinal space"
+            ]
+        },
+        {
+            "Title": "Study Masking and Minimisation of Bias",
+            "Content": [
+                "The study uses a double-masked design to minimize bias.",
+                "The sponsor, investigator, and subject will be unmasked to whether a subject has been assigned to the AAV2-REP1 treatment groups or the untreated Control group.",
+                "Within the treated groups, the sponsor, investigator, and subject will be masked to the assigned dose (1.0×10^11 gp or 1.0×10^10 gp)."
+            ]
+        },
+        {
+            "Title": "AAV2-REP1 Treatment Groups vs Untreated Control Group, Assessor Masking",
+            "Content": [
+                "All ophthalmic assessments conducted during the Screening/Baseline period will be performed by appropriately qualified masked assessors.",
+                "Unmasked assessors will perform all ophthalmic assessments at Visit 3 (Day 1) and Visit 4 (Day 7).",
+                "From Visit 5 (Month 1) onwards, masked assessors will be used."
+            ]
+        },
+        {
+            "Title": "Study Drug Accountability",
+            "Content": [
+                "Records of the receipt and dispensing of study drug will be kept by each study centre until the end of the study.",
+                "Dispensation logs will be checked by the Sponsor (or its designee).",
+                "Study centres will destroy all used vials in accordance with local procedures, and will return all unused study drug to the Sponsor (or its designee) at the end of the study."
+            ]
+        },
+        {
+            "Title": "Concomitant Therapy",
+            "Content": [
+                "Subjects cannot have participated in another research study involving an investigational product in the past 12 weeks or received a gene/cell-based therapy at any time previously.",
+                "Throughout the study, subjects may be prescribed any concomitant medications, procedures, and/or treatments deemed necessary."
+            ]
+        },
+        {
+            "Title": "Treatment Compliance",
+            "Content": [
+                "This study involves a single sub-retinal injection of a volume of up to 100 µL AAV2-REP1 containing either 1×10^11 gp or 1×10^10 gp following vitrectomy by a qualified retinal surgeon.",
+                "Measure of treatment compliance with AAV2-REP1 is therefore not necessary."
+            ]
+        },
+        {
+            "Title": "Objectives",
+            "Content": [
+                "To evaluate the safety and efficacy of AAV2-REP1 in subjects with CHM."
+            ]
+        },
+        {
+            "Title": "Endpoints",
+            "Content": [
+                "BCVA",
+                "Contrast sensitivity test",
+                "Colour vision test",
+                "Reading speed test",
+                "Microperimetry",
+                "Full ophthalmic examination"
+            ]
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Content": [
+                "Genetically confirmed diagnosis of CHM",
+                "Ability to meet protocol requirements"
+            ]
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Content": [
+                ""
+            ]
+        },
+        {
+            "Title": "Schedules",
+            "Content": [
+                "Visit 1 (Screening/Baseline)",
+                "Visit 2 (Day 0, Injection Day Visit or Telephone Contact)",
+                "Visit 3 (Day 1 Post-Operative Visit)",
+                "Visit 4 (Day 7 Post-Operative Visit ± 3 Days)"
+            ]
+        },
+        {
+            "Title": "Safety Information",
+            "Content": [
+                "AE/SAE monitoring",
+                "Concomitant medication, procedures, and treatment review",
+                "Corticosteroid compliance review"
+            ]
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Content": [
+                ""
+            ]
+        },
+        {
+            "Title": "Visit Schedule",
+            "Content": [
+                "Visit 4: Telephone Call (± 3 days of Day 7) with AE/SAE monitoring and concomitant medication review",
+                "Visit 5: Month 1 (± 7 days) with vital signs, immunoassay sampling, BCVA, microperimetry, full ophthalmic examination, SD-OCT, AF, and AE/SAE monitoring",
+                "Visit 6: Month 4 (± 7 days) with immunoassay sampling, BCVA, contrast sensitivity test, colour vision test, microperimetry, full ophthalmic examination, SD-OCT, AF, and AE/SAE monitoring",
+                "Visit 7: Month 8 (± 14 days) with immunoassay sampling, BCVA, contrast sensitivity test, colour vision test, microperimetry, full ophthalmic examination, SD-OCT, AF, and AE/SAE monitoring",
+                "Visit 8: Month 12 (± 14 days) with VFQ-25, vital signs, immunoassay sampling, BCVA, contrast sensitivity test, colour vision test, reading speed test, microperimetry, full ophthalmic examination, SD-OCT, AF, and AE/SAE monitoring"
+            ]
+        },
+        {
+            "Title": "Assessments",
+            "Content": [
+                "Vital signs",
+                "Immunoassay sampling",
+                "BCVA",
+                "Full ophthalmic examination",
+                "SD-OCT",
+                "AF",
+                "AE/SAE monitoring",
+                "Concomitant medication review",
+                "Corticosteroid compliance review",
+                "Colour vision test",
+                "Reading speed test",
+                "Microperimetry",
+                "7-field colour fundus photography"
+            ]
+        },
+        {
+            "Title": "Safety Information",
+            "Content": [
+                "AE/SAE monitoring",
+                "Concomitant medication review",
+                "Corticosteroid compliance review",
+                "Intraocular inflammation monitoring",
+                "Cataract monitoring"
+            ]
+        },
+        {
+            "Title": "Fundus Photography",
+            "Content": [
+                "Fundus photography will be performed by certified technicians following pupil dilation.",
+                "Stereo photos should be performed for fields 1, 2, and 3.",
+                "All fundus photographs will be sent by the sites to the CRC for review."
+            ]
+        },
+        {
+            "Title": "Adverse Event Reporting",
+            "Content": [
+                "Adverse events (AEs) will be collected from the time the subject provides written informed consent through the EOS Visit.",
+                "AEs will be recorded in the subject's medical records and in the eCRF.",
+                "The severity and relationship of AEs to the study medication or surgical procedure will be assessed."
+            ]
+        },
+        {
+            "Title": "Safety Monitoring",
+            "Content": [
+                "Serious adverse events (SAEs) will be reported immediately to the Sponsor.",
+                "SAEs will be followed up until the event has resolved, subsided, stabilised, or the subject withdraws consent or is lost to follow-up.",
+                "The Sponsor will report SAEs and SUSARs to investigative sites, IRBs/IECs, and regulatory authorities."
+            ]
+        },
+        {
+            "Title": "12.3.6 Data Monitoring Committee",
+            "Content": [
+                "An independent Data Monitoring Committee (DMC) will be used in this study to safeguard the safety and interests of study subjects and assess the safety and risk/benefit of the gene therapy intervention during the trial."
+            ]
+        },
+        {
+            "Title": "12.4 Pregnancy",
+            "Content": [
+                "Any pregnancy that occurs during the clinical study in a female partner of a study subject should be recorded on a Pregnancy Notification Form."
+            ]
+        },
+        {
+            "Title": "12.5 Laboratory Assessments",
+            "Content": [
+                "Blood will be collected at the times indicated in Table 3 for the evaluation of immunogenicity.",
+                "Immunoassays may be conducted to assess antibody and cell-based responses against AAV2-REP1."
+            ]
+        },
+        {
+            "Title": "12.6 Vital Signs",
+            "Content": [
+                "Vital signs (pulse and systolic and diastolic blood pressure) will be taken at the times indicated in Table 3."
+            ]
+        },
+        {
+            "Title": "13 STATISTICAL CONSIDERATIONS",
+            "Content": [
+                "The sample size calculation is based on a Fischer’s exact test.",
+                "The primary endpoint will be calculated as the proportion of subjects with a ≥15-letter increase from baseline in BCVA at the Month 12 visit."
+            ]
+        },
+        {
+            "Title": "13.3 Analysis Population",
+            "Content": [
+                "The Intent-to-Treat (ITT) Population is defined as all subjects who are randomised, receive the study treatment, and have at least one post-treatment BCVA measurement.",
+                "The Per Protocol (PP) population is a subset of the ITT Population, whereby subjects with major protocol deviations are excluded."
+            ]
+        },
+        {
+            "Title": "13.6 Efficacy Analyses",
+            "Content": [
+                "The primary endpoint will be compared between study arms (high dose vs control, low dose vs control) using the Fisher’s Exact test."
+            ]
+        },
+        {
+            "Title": "13.7 Safety Analyses",
+            "Content": [
+                "No significance testing will be performed for safety analyses.",
+                "Safety analyses will be descriptive, with 95% CIs calculated where appropriate."
+            ]
+        },
+        {
+            "Title": "14 INFORMED CONSENT, ETHICAL REVIEW AND REGULATORY CONSIDERATIONS",
+            "Content": [
+                "Informed consent will be obtained from all subjects before any study-specific procedures are performed.",
+                "The study will be conducted in accordance with the Declaration of Helsinki."
+            ]
+        },
+        {
+            "Title": "15 ADMINISTRATIVE PROCEDURES",
+            "Content": [
+                "The study will be conducted in accordance with the current approved protocol, ICH GCP, relevant regulations and standard operating procedures.",
+                "Data will be entered into a validated clinical study database and subject to programmed validation checks and manually verified for accuracy and completeness."
+            ]
+        },
+        {
+            "Title": "Objectives",
+            "Content": [
+                "To evaluate the safety and efficacy of AAV2-REP1 in treating choroideremia",
+                "To assess the duration of vitrectomy and postoperative cataract in patients with choroideremia"
+            ]
+        },
+        {
+            "Title": "Endpoints",
+            "Content": [
+                "Best corrected visual acuity (BCVA)",
+                "Contrast sensitivity",
+                "Reading speed",
+                "Adverse events (AEs) and serious adverse events (SAEs)"
+            ]
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Content": [
+                "Patients with choroideremia",
+                "BCVA value at Visit 1 (Screening/Baseline) ≥ ±10 letter gain or loss in the study eye compared to the previous NIGHT study visit (if applicable)"
+            ]
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Content": [
+                "Patients with a history of vitrectomy or retinal detachment",
+                "Patients with active ocular inflammation or infection"
+            ]
+        },
+        {
+            "Title": "Schedules",
+            "Content": [
+                "Visit 1: Screening/Baseline",
+                "Visit 2: Injection Day",
+                "Visit 3: Post-op Day 1",
+                "Visit 4: Post-op Day 7",
+                "Visit 5: Month 1",
+                "Visit 6: Month 4",
+                "Visit 7: Month 8",
+                "Visit 8: Month 12"
+            ]
+        },
+        {
+            "Title": "Safety Information",
+            "Content": [
+                "AEs/SAEs will be collected from the time the subject provides written informed consent through the End of Study Visit (or ET Visit or Unscheduled Visits, if applicable)",
+                "Corticosteroid (prednisone/prednisolone) will be dispensed at Visit 1 or at least 2 days prior to Visit 2 with instruction to start treatment 2 days before the planned surgical date, and to continue for 21 days in total"
+            ]
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Content": [
+                "The full ophthalmic examination will include assessments of IOP and lens opacity, a slit lamp examination, and dilated ophthalmoscopy",
+                "The same slit lamp machine and lighting conditions should be used across the study for each subject"
+            ]
+        }
+    ],
+    "Source_PDF": "NCT03496012.pdf",
+    "Source_Page_Count": 63,
+    "Extracted_At": "2026-06-08",
+    "Extraction_Confidence": 0.9
+}

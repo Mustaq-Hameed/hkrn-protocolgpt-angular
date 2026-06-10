@@ -1,0 +1,14 @@
+<div class="pgpt-burden">
+  <h3 class="pgpt-burden__title">Visit burden</h3>
+  <ul class="pgpt-burden__list">
+    @for (b of burden(); track b.visit.id) {
+      <li class="pgpt-burden__item">
+        <span class="pgpt-burden__label">{{ b.visit.label }}</span>
+        <span class="pgpt-burden__bar" aria-hidden="true">
+          <span class="pgpt-burden__fill" [style.width.%]="pct(b.count)"></span>
+        </span>
+        <span class="pgpt-burden__count pgpt-mono">{{ b.count }}</span>
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"auto-generate \\(Disease Overview\\): HTTP %{http_code} in %{time_total}s\\\\n\" -X POST http://127.0.0.1:8001/api/v1/generation/ui/auto-generate -H \"Content-Type: application/json\" -d '{\"disease_name\":\"Stargardt Disease\",\"phase\":\"Phase 2\",\"section_name\":\"1.1.1 Disease Overview\",\"target_area\":\"DISEASE_BACKGROUND\"}')",
+      "Bash(break)"
+    ]
+  }
+}

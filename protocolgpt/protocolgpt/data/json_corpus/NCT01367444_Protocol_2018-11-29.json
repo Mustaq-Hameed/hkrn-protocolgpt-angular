@@ -1,0 +1,885 @@
+{
+    "NCT_Number": "NCT01367444",
+    "EudraCT": "2010-023111-34",
+    "IND_Number": "14639",
+    "Sponsor_Protocol_Number": "TDU13583",
+    "Study_Status": "",
+    "Conditions": "Stargardt’s Macular Degeneration",
+    "Sponsor": "Sanofi Group",
+    "Sex": "",
+    "Age": "6 years to 26 years old",
+    "Phases": "Phase I/IIa",
+    "Enrollment": "",
+    "Study_Type": "Dose Escalation Safety Study",
+    "Study_Design": "Open-label, paired-eye, dose escalation study",
+    "Interventions": "Subretinally Injected SAR422459",
+    "Start_Date": "",
+    "Completion_Date": "",
+    "Primary_Completion_Date": "",
+    "Population_indication": "Patients with Stargardt’s Macular Degeneration",
+    "Protocol_Version": "1",
+    "Protocol_Date": "29-Nov-2018",
+    "Therapeutic_Area": "Ophthalmology",
+    "Drug_Class": "Gene therapy",
+    "Headings": [
+        {
+            "Title": "PROTOCOL AMENDMENT SUMMARY OF CHANGES TABLE",
+            "Normalized_Title": "PROTOCOL AMENDMENT SUMMARY OF CHANGES TABLE",
+            "Content": "The protocol is being amended to reduce the dose of administered study drug and to review number of patients in cohorts yet to recruit, as well as other changed deemed necessary by the Sponsor."
+        },
+        {
+            "Title": "OVERALL RATIONALE FOR THE AMENDMENT",
+            "Normalized_Title": "OVERALL RATIONALE FOR THE AMENDMENT",
+            "Content": "The protocol is being amended to reduce the dose of administered study drug and to review number of patients in cohorts yet to recruit, as well as other changed deemed necessary by the Sponsor."
+        },
+        {
+            "Title": "OBJECTIVES",
+            "Normalized_Title": "OBJECTIVES",
+            "Content": "Primary Objectives: \n Secondary Objective: "
+        },
+        {
+            "Title": "ENDPOINTS",
+            "Normalized_Title": "ENDPOINTS",
+            "Content": "Primary Endpoints: \n Secondary Endpoints: "
+        },
+        {
+            "Title": "7.2.1 Immunology",
+            "Normalized_Title": "7.2.1 IMMUNOLOGY",
+            "Content": "This section discusses the immunology aspects of the study."
+        },
+        {
+            "Title": "7.2.2 Laboratory parameters",
+            "Normalized_Title": "7.2.2 LABORATORY PARAMETERS",
+            "Content": "This section discusses the laboratory parameters of the study."
+        },
+        {
+            "Title": "7.2.3 Other safety parameters",
+            "Normalized_Title": "7.2.3 OTHER SAFETY PARAMETERS",
+            "Content": "This section discusses other safety parameters of the study."
+        },
+        {
+            "Title": "7.2.4 Exploratory efficacy parameters",
+            "Normalized_Title": "7.2.4 EXPLORATORY EFFICACY PARAMETERS",
+            "Content": "This section discusses exploratory efficacy parameters of the study."
+        },
+        {
+            "Title": "7.2.5 Concomitant medication",
+            "Normalized_Title": "7.2.5 CONCOMITANT MEDICATION",
+            "Content": "This section discusses concomitant medication of the study."
+        },
+        {
+            "Title": "7.3 BIODISTRIBUTION ENDPOINT",
+            "Normalized_Title": "7.3 BIODISTRIBUTION ENDPOINT",
+            "Content": "This section discusses the biodistribution endpoint of the study."
+        },
+        {
+            "Title": "7.4 OTHER MEASURES",
+            "Normalized_Title": "7.4 OTHER MEASURES",
+            "Content": "This section discusses other measures of the study."
+        },
+        {
+            "Title": "8 STUDY DESIGN",
+            "Normalized_Title": "8 STUDY DESIGN",
+            "Content": "This section discusses the study design, including study sites."
+        },
+        {
+            "Title": "9 STUDY POPULATION",
+            "Normalized_Title": "9 STUDY POPULATION",
+            "Content": "This section discusses the study population, including entry criteria, withdrawal criteria, and study stopping criteria."
+        },
+        {
+            "Title": "9.1 ENTRY CRITERIA",
+            "Normalized_Title": "9.1 ENTRY CRITERIA",
+            "Content": "This section discusses the main inclusion criteria, specific inclusion criteria for patient groups A to E, and exclusion criteria."
+        },
+        {
+            "Title": "9.2 WITHDRAWAL CRITERIA",
+            "Normalized_Title": "9.2 WITHDRAWAL CRITERIA",
+            "Content": "This section discusses the withdrawal criteria of the study."
+        },
+        {
+            "Title": "9.3 STUDY STOPPING CRITERIA",
+            "Normalized_Title": "9.3 STUDY STOPPING CRITERIA",
+            "Content": "This section discusses the study stopping criteria of the study."
+        },
+        {
+            "Title": "9.4 DOSE-LIMITING TOXICITIES",
+            "Normalized_Title": "9.4 DOSE-LIMITING TOXICITIES",
+            "Content": "This section discusses dose-limiting toxicities of the study."
+        },
+        {
+            "Title": "10 TREATMENT PLAN AND METHODS",
+            "Normalized_Title": "10 TREATMENT PLAN AND METHODS",
+            "Content": "This section discusses the treatment plan, including allocation of treatments, study medication administration, and specific procedures."
+        },
+        {
+            "Title": "10.1 ALLOCATION OF TREATMENTS",
+            "Normalized_Title": "10.1 ALLOCATION OF TREATMENTS",
+            "Content": "This section discusses the allocation of treatments, including dose escalation."
+        },
+        {
+            "Title": "10.2 STUDY MEDICATION ADMINISTRATION",
+            "Normalized_Title": "10.2 STUDY MEDICATION ADMINISTRATION",
+            "Content": "This section discusses the study medication administration, including hospitalization, subretinal injection procedure, and post-surgical monitoring."
+        },
+        {
+            "Title": "10.3 SPECIFIC PROCEDURES",
+            "Normalized_Title": "10.3 SPECIFIC PROCEDURES",
+            "Content": "This section discusses specific procedures, including screening/baseline procedures, surgery, follow-up procedures, and ophthalmological assessments."
+        },
+        {
+            "Title": "11.1.2 Storage and disposition of study medications",
+            "Normalized_Title": "11.1.2 STORAGE AND DISPOSITION OF STUDY MEDICATIONS",
+            "Content": "Storage and disposition of study medications are described in this section."
+        },
+        {
+            "Title": "11.1.3 Precautions/Overdose",
+            "Normalized_Title": "11.1.3 PRECAUTIONS/OVERDOSE",
+            "Content": "Precautions and overdose information are described in this section."
+        },
+        {
+            "Title": "11.2 OTHER STUDY SUPPLIES",
+            "Normalized_Title": "11.2 OTHER STUDY SUPPLIES",
+            "Content": "Other study supplies are described in this section."
+        },
+        {
+            "Title": "12 OBLIGATIONS OF THE INVESTIGATOR REGARDING SAFETY REPORTING",
+            "Normalized_Title": "12 OBLIGATIONS OF THE INVESTIGATOR REGARDING SAFETY REPORTING",
+            "Content": "The investigator's obligations regarding safety reporting are described in this section, including adverse event definition, relationship of an adverse event to the investigational product/protocol procedure, severity of an adverse event, serious adverse event definition, and adverse events of special interest."
+        },
+        {
+            "Title": "12.6 GENERAL GUIDELINES FOR REPORTING ADVERSE EVENTS",
+            "Normalized_Title": "12.6 GENERAL GUIDELINES FOR REPORTING ADVERSE EVENTS",
+            "Content": "General guidelines for reporting adverse events are described in this section, including instructions for reporting serious adverse events and guidelines for reporting adverse events of special interest."
+        },
+        {
+            "Title": "13 DATA SAFETY MONITORING BOARD",
+            "Normalized_Title": "13 DATA SAFETY MONITORING BOARD",
+            "Content": "The role and responsibilities of the data safety monitoring board are described in this section."
+        },
+        {
+            "Title": "14 DEVELOPMENT SAFETY UPDATE REPORTS",
+            "Normalized_Title": "14 DEVELOPMENT SAFETY UPDATE REPORTS",
+            "Content": "Development safety update reports are described in this section."
+        },
+        {
+            "Title": "15 DATA MANAGEMENT AND STATISTICAL ANALYSES",
+            "Normalized_Title": "15 DATA MANAGEMENT AND STATISTICAL ANALYSES",
+            "Content": "Data management and statistical analyses are described in this section, including sample size estimates, statistical analyses, safety endpoints, and other measures."
+        },
+        {
+            "Title": "16 ETHICAL CONSIDERATIONS",
+            "Normalized_Title": "16 ETHICAL CONSIDERATIONS",
+            "Content": "Ethical considerations are described in this section, including patient information leaflets and informed consent forms, and ethics committee/institutional review board review."
+        },
+        {
+            "Title": "17 REGULATORY REQUIREMENTS AND SPONSOR/INVESTIGATOR OBLIGATIONS",
+            "Normalized_Title": "17 REGULATORY REQUIREMENTS AND SPONSOR/INVESTIGATOR OBLIGATIONS",
+            "Content": "Regulatory requirements and sponsor/investigator obligations are described in this section, including study initiation, monitoring, documentation and record keeping, clinical study report, termination of the study, compensation for medicine-induced injury and indemnification requirements, publication and communication, and protocol amendments."
+        },
+        {
+            "Title": "Objectives",
+            "Normalized_Title": "OBJECTIVES",
+            "Content": "The primary objective is to evaluate safety and the secondary objective is to estimate the biological activity of SAR422459."
+        },
+        {
+            "Title": "Endpoints",
+            "Normalized_Title": "ENDPOINTS",
+            "Content": "Primary endpoints include treatment emergent adverse events (TEAE) and secondary endpoints include assessments of visual function (BCVA, microperimetry, static and kinetic perimetry) and retinal structure (OCT and FAF)."
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Normalized_Title": "INCLUSION CRITERIA",
+            "Content": "Patients with SMD are included in the study."
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Normalized_Title": "EXCLUSION CRITERIA",
+            "Content": "Exclusion criteria include past medical history of HIV or hepatitis A, B or C infection, inability to comply with the demands of the study, women who are pregnant or breastfeeding, and history of or signs consistent with unilateral amblyopia."
+        },
+        {
+            "Title": "Schedules",
+            "Normalized_Title": "SCHEDULES",
+            "Content": "The study schedule includes screening visit, baseline visit, surgery, and follow-up visits at weeks 1, 2, 4, 12, 24, 36, and 48."
+        },
+        {
+            "Title": "Safety Information",
+            "Normalized_Title": "SAFETY INFORMATION",
+            "Content": "Safety information includes monitoring of adverse events, vital signs, and laboratory tests such as hematology, chemistry panel, and urinalysis."
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Normalized_Title": "STATISTICAL METHODOLOGY",
+            "Content": "The primary analysis will be based on the treatment emergent adverse events (TEAE) and the number and percentage of patients with TEAE will be summarized."
+        },
+        {
+            "Title": "INTRODUCTION AND RATIONALE",
+            "Normalized_Title": "INTRODUCTION AND RATIONALE",
+            "Content": "Stargardt macular degeneration (SMD) is a rare inherited eye disorder that causes progressive vision loss in children and young adults. The disease is characterized by a deterioration of central vision and the presence of bilateral atrophic appearing foveal lesions, eventually leading to legally defined blindness. The gene responsible for SMD is the ABCA4 gene, which encodes a protein involved in the transport of toxic by-products of the visual cycle out of the photoreceptors."
+        },
+        {
+            "Title": "THERAPEUTIC GENES",
+            "Normalized_Title": "THERAPEUTIC GENES",
+            "Content": "The ABCA4 gene encodes for a ~250 kDa ATP-binding cassette transporter localized to the disk margins of vertebrate photoreceptor outer segments and is involved in the transport of toxic by-products of the visual cycle out of the photoreceptors. The ABCA4 gene is relatively large containing 50 exons which may explain its susceptibility to frequent mutations."
+        },
+        {
+            "Title": "CLINICAL PATHOLOGY",
+            "Normalized_Title": "CLINICAL PATHOLOGY",
+            "Content": "Stargardt Macular Degeneration, caused by mutations in the ABCA4 gene is inherited as an autosomal recessive trait, is the most frequent cause of juvenile macular degeneration. The consequence of the condition is frequently legal blindness. SMD pathophysiology is characterized by the accumulation of lipid rich subretinal deposits (lipofuscin) that frequently appear as yellowish-tinted flecks on ophthalmoscopic examination."
+        },
+        {
+            "Title": "DIAGNOSIS AND MONITORING OF SMD",
+            "Normalized_Title": "DIAGNOSIS AND MONITORING OF SMD",
+            "Content": "In early stages of SMD the macula may appear normal, resulting in a delay in diagnosis. Characteristic changes occur with disease progression which aid diagnosis. In latter stages, SMD is often diagnosed in patients who exhibit bilateral visual loss, following the observation of characteristic atrophic-appearing macular lesions surrounded by yellowish-white legions or flecks."
+        },
+        {
+            "Title": "RATIONALE FOR STUDY",
+            "Normalized_Title": "RATIONALE FOR STUDY",
+            "Content": "The primary objective of the present study is to assess the safety and tolerability of ascending doses of SAR422459 in patients with SMD. The secondary objective is to evaluate for possible biological activity."
+        },
+        {
+            "Title": "RATIONALE FOR INJECTION INTO THE EYE",
+            "Normalized_Title": "RATIONALE FOR INJECTION INTO THE EYE",
+            "Content": "The eye is an ideal target organ for gene therapy. Local gene therapy is ideal for the eye since it is anatomically separated from the rest of the body and creates a natural barrier between itself and surrounding tissues."
+        },
+        {
+            "Title": "RATIONALE FOR UNILATERAL ADMINISTRATION",
+            "Normalized_Title": "RATIONALE FOR UNILATERAL ADMINISTRATION",
+            "Content": "In this study, one study eye will be selected. If both eyes are eligible for the study, the worse eye, as per investigator judgment, will be selected. The rationale for unilateral administration is to minimize the risk to the less advanced eye and thus minimize any risk to the patient's remaining vision."
+        },
+        {
+            "Title": "RATIONALE FOR THE CLINICAL DOSE",
+            "Normalized_Title": "RATIONALE FOR THE CLINICAL DOSE",
+            "Content": "The rationale for the clinical dose is based on the number of transducing units delivered per eye in a fixed volume of formulation buffer. Using ocular allometric scaling and information from the published literature, it was anticipated that a volume of 100 µL of SAR422459 could be safely subretinally dosed to both rabbits and NHPs without the need for vitrectomy."
+        },
+        {
+            "Title": "OBJECTIVES",
+            "Normalized_Title": "OBJECTIVES",
+            "Content": "The primary objective is to assess the safety and tolerability of ascending doses of SAR422459 in patients with Stargardt Disease. The secondary objective is to evaluate for possible biological activity of SAR422459."
+        },
+        {
+            "Title": "ENDPOINTS",
+            "Normalized_Title": "ENDPOINTS",
+            "Content": "The primary endpoint will be considered at Week 48 visit unless otherwise specified. Last available measures before surgery will be considered as baseline value."
+        },
+        {
+            "Title": "INCLUSION CRITERIA",
+            "Normalized_Title": "INCLUSION CRITERIA",
+            "Content": "Patients with advanced Stargardt Disease, VA ≤20/200 in the worst eye and severe cone-rod dysfunction with no detectable or severely abnormal full-field ERG responses. Patients with less advanced disease will be included in subsequent cohorts."
+        },
+        {
+            "Title": "EXCLUSION CRITERIA",
+            "Normalized_Title": "EXCLUSION CRITERIA",
+            "Content": ""
+        },
+        {
+            "Title": "SCHEDULES",
+            "Normalized_Title": "SCHEDULES",
+            "Content": "Patients will be dosed unilaterally on one occasion only. The study will evaluate 3 target dose levels of SAR422459 in a volume of 300 µL."
+        },
+        {
+            "Title": "SAFETY INFORMATION",
+            "Normalized_Title": "SAFETY INFORMATION",
+            "Content": "The dose selection for the FIM study was based on the MTD used in the rabbit and NHP GLP combined toxicology/biodistribution studies. The MTD in the rabbit that was used in the GLP safety study is 1.4 x 10^6 TU/eye. The MTD in the NHP that was used in the GLP safety study is 4.7 x 10^5 TU/eye."
+        },
+        {
+            "Title": "STATISTICAL METHODOLOGY",
+            "Normalized_Title": "STATISTICAL METHODOLOGY",
+            "Content": ""
+        },
+        {
+            "Title": "Patients withdrawing from follow-up monitoring",
+            "Normalized_Title": "PATIENTS WITHDRAWING FROM FOLLOW-UP MONITORING",
+            "Content": "Patients withdrawing from follow-up monitoring before the primary endpoints have been established 6 months after surgery may be replaced. Regardless of the reasons for withdrawal, the sponsor commits to follow the patient for the complete duration of the trial. Individual patients may also be withdrawn under the following circumstances: The patient requests early discontinuation, Investigator’s request, The patient is lost to follow-up."
+        },
+        {
+            "Title": "Study Stopping Criteria",
+            "Normalized_Title": "STUDY STOPPING CRITERIA",
+            "Content": "The following is to be considered stopping enrollment: Prolonged anterior chamber inflammation and/or prolonged posterior chamber inflammation continuing without signs of resolution 28 days after SAR422459 administration. Criteria for suspending enrolment or further study conduct are defined in the DSMB charter and all events will be reviewed by the DSMB."
+        },
+        {
+            "Title": "Dose-Limiting Toxicities",
+            "Normalized_Title": "DOSE-LIMITING TOXICITIES",
+            "Content": "Dosing will stop if a dose-limiting toxicity is encountered in a dosing cohort. Events that constitute a dose-limiting toxicity will be defined in the DSMB charter. Dose limiting toxicities will include: Severe or persistent ocular inflammation, Other significant ocular toxicity, Other systemic toxicities, Any safety issue that has been identified that adversely changes the benefit/risk balance to study participants."
+        },
+        {
+            "Title": "Treatment Plan and Methods",
+            "Normalized_Title": "TREATMENT PLAN AND METHODS",
+            "Content": "Patients will be allocated to treatment in the order in which they are enrolled into the study. Dose escalation or progression to the next patient cohort will be based on safety from the patients of the previous cohorts. The DSMB will thoroughly review and discuss the results from the previous cohort(s) before proceeding with any subsequent dose escalation."
+        },
+        {
+            "Title": "Study Medication Administration",
+            "Normalized_Title": "STUDY MEDICATION ADMINISTRATION",
+            "Content": "Hospitalization is not required but may be necessary for the subretinal injection procedure for convenience of some patients. Patients will not take anything by mouth for a minimum of 8 hours prior to the ocular surgery. The subretinal injection procedure will be performed under general anesthesia or waking sedation at the surgeon’s discretion."
+        },
+        {
+            "Title": "10.2.3 Positioning of the subretinal bleb",
+            "Normalized_Title": "10.2.3 POSITIONING OF THE SUBRETINAL BLEB",
+            "Content": "The site for subretinal injection will be selected to ensure that the existing visual acuity will not be impaired and the treated retinal area can be easily monitored for safety after SAR422459 administration."
+        },
+        {
+            "Title": "10.2.4 SAR422459 preparation",
+            "Normalized_Title": "10.2.4 SAR422459 PREPARATION",
+            "Content": "SAR422459 will be provided in 100 µL aliquots in 0.3 mL type I borosilicate glass ‘V’ vials with a butyl stopper and aluminum crimp seal."
+        },
+        {
+            "Title": "10.2.5 SAR422459 administration",
+            "Normalized_Title": "10.2.5 SAR422459 ADMINISTRATION",
+            "Content": "All disposable surgical supplies will be destroyed by incineration according to hospital policy at the end of the operation."
+        },
+        {
+            "Title": "10.2.6 Post-surgical monitoring",
+            "Normalized_Title": "10.2.6 POST-SURGICAL MONITORING",
+            "Content": "Post-surgical monitoring will be conducted according to standard of care (SOC) according to the clinical site's usual protocols."
+        },
+        {
+            "Title": "10.3 SPECIFIC PROCEDURES",
+            "Normalized_Title": "10.3 SPECIFIC PROCEDURES",
+            "Content": "Ophthalmic procedures will be conducted on both the treated and untreated eye at all visits."
+        },
+        {
+            "Title": "10.3.1 Screening/baseline procedures",
+            "Normalized_Title": "10.3.1 SCREENING/BASELINE PROCEDURES",
+            "Content": "A screening log must be maintained for all patients screened for entry to the study, reasons for screen failure will be documented."
+        },
+        {
+            "Title": "10.3.2 Screening clinical and laboratory/diagnostic measurements",
+            "Normalized_Title": "10.3.2 SCREENING CLINICAL AND LABORATORY/DIAGNOSTIC MEASUREMENTS",
+            "Content": "The following assessments are required 28 ± 10 days prior to administration of SAR422459."
+        },
+        {
+            "Title": "10.3.3 Screening clinical laboratory/diagnostic measurements Day -1",
+            "Normalized_Title": "10.3.3 SCREENING CLINICAL LABORATORY/DIAGNOSTIC MEASUREMENTS DAY -1",
+            "Content": "The following assessments must either be completed on Day-1 or in the preceding 7 days with the exception of the urine pregnancy test that must be negative on Day -1."
+        },
+        {
+            "Title": "10.3.4 Re-screening",
+            "Normalized_Title": "10.3.4 RE-SCREENING",
+            "Content": "Re-screening will be allowed once within 90 day period from initial informed consent, in case patient was eligible by all inclusion – exclusion criteria, but was not treated."
+        },
+        {
+            "Title": "10.3.5 Surgery",
+            "Normalized_Title": "10.3.5 SURGERY",
+            "Content": "The following assessments are performed on the day of surgery."
+        },
+        {
+            "Title": "10.3.6 Follow-up procedures",
+            "Normalized_Title": "10.3.6 FOLLOW-UP PROCEDURES",
+            "Content": "Patient follow-up visits are outlined in the study schedule in Section 3."
+        },
+        {
+            "Title": "10.3.7 Follow-up Day 1 clinical and laboratory/diagnostic measurements",
+            "Normalized_Title": "10.3.7 FOLLOW-UP DAY 1 CLINICAL AND LABORATORY/DIAGNOSTIC MEASUREMENTS",
+            "Content": "The following assessments are performed on Day 1 after surgery."
+        },
+        {
+            "Title": "10.3.8 Follow-up Week 1, 2, 4, 12, 24, 36 and 48 clinical and laboratory/diagnostic measurements",
+            "Normalized_Title": "10.3.8 FOLLOW-UP WEEK 1, 2, 4, 12, 24, 36 AND 48 CLINICAL AND LABORATORY/DIAGNOSTIC MEASUREMENTS",
+            "Content": "The following assessments are performed at the specified follow-up visits."
+        },
+        {
+            "Title": "Ophthalmological Assessments",
+            "Normalized_Title": "OPHTHALMOLOGICAL ASSESSMENTS",
+            "Content": "Ophthalmological assessments will be carried out by certified individuals at the study site. As far as possible, for each patient, assessments will be performed by the same individual at each visit. Technical details of all ophthalmological assessments will be provided in the investigator site file. All findings will to be documented in the source documentation and the appropriate electronic Case Report Form (eCRF)."
+        },
+        {
+            "Title": "Best-corrected Early Treatment Diabetic Retinopathy Study (ETDRS) Visual Acuity",
+            "Normalized_Title": "BEST-CORRECTED EARLY TREATMENT DIABETIC RETINOPATHY STUDY (ETDRS) VISUAL ACUITY",
+            "Content": "A BCVA examination will be performed using the EVA (electronic VA) testing system according to the recommended protocol. Early Treatment Diabetic Retinopathy Study (ETDRS) chart testing will be used as a back-up in case the EVA is not functioning or available."
+        },
+        {
+            "Title": "Contrast Sensitivity",
+            "Normalized_Title": "CONTRAST SENSITIVITY",
+            "Content": "A contrast sensitivity assessment will be performed using the Sloan Low Contrast Letter acuity chart according to the recommended protocol/manual. The 100%, 2.5%, and 1.5% contrast level Sloan Low Contrast Acuity charts will be used for testing."
+        },
+        {
+            "Title": "Slit Lamp Examination",
+            "Normalized_Title": "SLIT LAMP EXAMINATION",
+            "Content": "Slit lamp examination will be performed using the investigator’s standard procedure. This procedure will be the same for all patients examined. Observations will be made to indicate the absence or presence of findings for ocular adnexa, anterior and posterior segments."
+        },
+        {
+            "Title": "Fundoscopy/Indirect Ophthalmoscopy",
+            "Normalized_Title": "FUNDOSCOPY/INDIRECT OPHTHALMOSCOPY",
+            "Content": "Dilated fundoscopy/indirect ophthalmoscopic will be performed according to the investigator’s standard practice. Investigators will specifically document the presence or absence of retinal detachment, retinal tears or holes, subretinal hemorrhage, exudation, fluid or fibrosis."
+        },
+        {
+            "Title": "Intraocular Pressure Measurement",
+            "Normalized_Title": "INTRAOCULAR PRESSURE MEASUREMENT",
+            "Content": "Applanation tonometry is the preferred method to be used for IOP measurements after dilation, however, for Cohorts 6-9, Tonopen or noncontact methods are acceptable. The same method of IOP measurement must be used in each subject throughout the study."
+        },
+        {
+            "Title": "Optical Coherence Tomography",
+            "Normalized_Title": "OPTICAL COHERENCE TOMOGRAPHY",
+            "Content": "OCT is a non-invasive technique that provides high resolution axial images of the retina. A low coherence infrared source is used to image the retina and a portion of coherent backscattered light is detected using an optical interferometer. Depth and intensity information can be captured digitally to visualize the structural morphology of the intraretinal layers."
+        },
+        {
+            "Title": "Fundus Photography",
+            "Normalized_Title": "FUNDUS PHOTOGRAPHY",
+            "Content": "Fundus photography (color and infrared reflectance images) remains an invaluable tool to record the characteristics of the retina at any one stage of the disease and is used in combination with other imaging modalities (eg, autofluorescence) to accurately map the appearance of atrophy."
+        },
+        {
+            "Title": "10.3.19 Electroretinogram",
+            "Normalized_Title": "10.3.19 ELECTRORETINOGRAM",
+            "Content": "Full-field electroretinography (ERG) measures the electrical responses of various cell types in the retina, including the PRs, inner retinal cells bipolar and amacrine cells, and the ganglion cells. A full-field electroretinogram will be conducted after dilation using the standard procedure according to the ERG Standardisation Committee of the International Society for Clinical Electrophysiology of Vision (ISCEV)."
+        },
+        {
+            "Title": "10.3.20 Perimetry",
+            "Normalized_Title": "10.3.20 PERIMETRY",
+            "Content": "Semi-automated Kinetic Perimetry (SKP) and Full-field Static Perimetry are non-invasive, psychophysical tests that can rapidly and accurately assess the visual fields and create a detailed map of the retina documenting any scotoma and the level of retinal function at individual loci. Perimetry will be performed prior to dilation using the Haag Streit Octopus 900."
+        },
+        {
+            "Title": "10.3.21 Microperimetry",
+            "Normalized_Title": "10.3.21 MICROPERIMETRY",
+            "Content": "Microperimetry will be performed on the MP1 following dilation to provide a quantitative assessment of fixation by tracking fundus movements while the patient looks steadily at the fixation target. The MP1 can also accurately map a scotoma by delineating the absolute or relative non-seeing areas within the visual field."
+        },
+        {
+            "Title": "10.3.22 Fundus Autofluorescence imaging",
+            "Normalized_Title": "10.3.22 FUNDUS AUTOFLOURESCENCE IMAGING",
+            "Content": "Fundus autofluorescence imaging of the retina will be performed following dilation to document the distribution of lipofuscin and degenerative geography using the Spectralis system (Heidelberg Engineering). Abnormally increased FAF suggests RPE dysfunction, while decreased FAF indicates RPE atrophy and PR death."
+        },
+        {
+            "Title": "10.3.23 Adaptive optics",
+            "Normalized_Title": "10.3.23 ADAPTIVE OPTICS",
+            "Content": "Adaptive optics is a non-invasive technique in which a light-illuminated ophthalmoscope system or a scanning laser ophthalmoscope utilizes a deformable mirror to form a high resolution image of the retina capable of imaging individual cones and other cellular structures. Adaptive optics can be used in inherited retinal degenerative disease to identify both normal and abnormal areas of cone mosaic."
+        },
+        {
+            "Title": "10.3.24 Reading speed",
+            "Normalized_Title": "10.3.24 READING SPEED",
+            "Content": "Reading speed is a good predictor of everyday visual function. Standard charts have been developed to evaluate reading acuity as well as reading speed. For Cohorts 6-9, reading speed will be performed prior to dilation when possible."
+        },
+        {
+            "Title": "10.3.25 Visual Function Questionnaires VFQ-25/CVAQC-25",
+            "Normalized_Title": "10.3.25 VISUAL FUNCTION QUESTIONNAIRES VFQ-25/CVAQC-25",
+            "Content": "The National Eye Institute (NEI) Visual Function Questionnaire (VFQ-25) was developed to measure vision-specific health-related quality of life. The VFQ-25 assesses difficulty with near vision activities, difficulty with distance vision activities, limitations in social functioning due to vision, role limitations due to vision, dependency on others due to vision, mental health symptoms due to vision, future expectations for vision, driving difficulties, pain and discomfort in or around the eyes, limitations with peripheral vision and color vision."
+        },
+        {
+            "Title": "10.3.26 Medication, adverse event and concomitant medication review",
+            "Normalized_Title": "10.3.26 MEDICATION, ADVERSE EVENT AND CONCOMITANT MEDICATION REVIEW",
+            "Content": "Review of concomitant medication and adverse events will be conducted by an ophthalmologist/designee at all visits."
+        },
+        {
+            "Title": "10.3.27 Post-surgical ophthalmological adverse events",
+            "Normalized_Title": "10.3.27 POST-SURGICAL OPHTHALMOLOGICAL ADVERSE EVENTS",
+            "Content": "Patients who develop post-surgical complications such as intraocular inflammation and raised IOP should be treated according to local standard of care procedures."
+        },
+        {
+            "Title": "10.3.28 Clinical laboratory tests",
+            "Normalized_Title": "10.3.28 CLINICAL LABORATORY TESTS",
+            "Content": "Clinical laboratory safety tests will be performed in a clinical laboratory. Urinalysis may be performed by microscope in a clinical lab or using a multistick strip for protein, blood and ketones."
+        },
+        {
+            "Title": "10.3.29 Flexibility of assessment data capture",
+            "Normalized_Title": "10.3.29 FLEXIBILITY OF ASSESSMENT DATA CAPTURE",
+            "Content": "A certain degree of flexibility is required for capturing the data at the various time points throughout the study primarily as not all tests can be carried out on the same day to reduce burden of the study on the patient and investigator availability and time."
+        },
+        {
+            "Title": "10.3.30 Surgery video-recording and intra-operative OCT",
+            "Normalized_Title": "10.3.30 SURGERY VIDEO-RECORDING AND INTRA-OPERATIVE OCT",
+            "Content": "In addition to intraoperative photographs, to explore further the treatment effect (safety and biological activity) at the bleb level, video of the surgery and/or intra-operative OCT will be collected, where the equipment is available, in order to define as precisely as possible to the area of the bleb and consequently the zone of cell transduction."
+        },
+        {
+            "Title": "OBLIGATIONS OF THE INVESTIGATOR REGARDING SAFETY REPORTING",
+            "Normalized_Title": "OBLIGATIONS OF THE INVESTIGATOR REGARDING SAFETY REPORTING",
+            "Content": "The investigator is required to provide an assessment of relationship of AEs and SAEs to the investigational product. An adverse event (AE) is any untoward medical occurrence in a patient that develops or worsens in severity during the conduct of a clinical study of a pharmaceutical product and does not necessarily have a causal relationship to the investigational product."
+        },
+        {
+            "Title": "ADVERSE EVENT DEFINITION",
+            "Normalized_Title": "ADVERSE EVENT DEFINITION",
+            "Content": "An adverse event (AE) is any untoward medical occurrence in a patient that develops or worsens in severity during the conduct of a clinical study of a pharmaceutical product and does not necessarily have a causal relationship to the investigational product. This can, therefore, be any unfavorable and unintended physical sign, symptom, or laboratory parameter that develops or worsens in severity during the course of the study, whether or not considered related to the investigational product."
+        },
+        {
+            "Title": "RELATIONSHIP OF AN ADVERSE EVENT TO THE INVESTIGATIONAL PRODUCT/PROTOCOL PROCEDURE",
+            "Normalized_Title": "RELATIONSHIP OF AN ADVERSE EVENT TO THE INVESTIGATIONAL PRODUCT/PROTOCOL PROCEDURE",
+            "Content": "The investigator is required to provide an assessment of relationship of AEs and SAEs to the investigational product. An event will be considered “not related” to use of the investigational product if any of the following tests are met: an unreasonable temporal relationship between administration of the investigational product and the onset of the event, a causal relationship between the investigational product and the event is biologically implausible, or a clearly more likely alternative explanation for the event is present."
+        },
+        {
+            "Title": "SEVERITY OF AN ADVERSE EVENT",
+            "Normalized_Title": "SEVERITY OF AN ADVERSE EVENT",
+            "Content": "For each AE, the severity must be recorded as one of the following: Mild: Discomfort noticed but does not interfere with the patient’s daily routines (an annoyance). Moderate: Some impairment of function, not hazardous to health (uncomfortable or embarrassing). Severe: Significant impairment of function, hazardous to health (incapacitating)."
+        },
+        {
+            "Title": "SERIOUS ADVERSE EVENT DEFINITION",
+            "Normalized_Title": "SERIOUS ADVERSE EVENT DEFINITION",
+            "Content": "A serious adverse event (SAE) is any untoward medical occurrence that at any dose: results in death, or is life-threatening, or requires inpatient hospitalization or prolongation of existing hospitalization, or results in persistent or significant disability/incapacity, or is a congenital anomaly/birth defect, or is a medically important event."
+        },
+        {
+            "Title": "ADVERSE EVENTS OF SPECIAL INTEREST",
+            "Normalized_Title": "ADVERSE EVENTS OF SPECIAL INTEREST",
+            "Content": "An adverse event of special interest (AESI) is an AE (serious or non-serious) of scientific and medical concern specific to the Sponsor’s product or program, for which ongoing monitoring and rapid communication by the Investigator to the Sponsor may be appropriate. The following AEs are considered as AESI: Acute hypersensitivity/ anaphylaxis, Pregnancy of a female subject occurring at any time after treatment with SAR422459, Symptomatic overdose (serious or non-serious) with IMP."
+        },
+        {
+            "Title": "DEVELOPMENT SAFETY UPDATE REPORTS",
+            "Normalized_Title": "DEVELOPMENT SAFETY UPDATE REPORTS",
+            "Content": "The Sponsor will make provision for a harmonized International Birth date for SAR422459; this will serve as a data lock point from which all development safety update reports will be generated."
+        },
+        {
+            "Title": "DATA MANAGEMENT AND STATISTICAL ANALYSES",
+            "Normalized_Title": "DATA MANAGEMENT AND STATISTICAL ANALYSES",
+            "Content": "This is an exploratory study with no formal sample size calculation. Data will be analyzed by descriptive statistics and exploratory figures. A statistical analysis plan will be finalized prior to database lock."
+        },
+        {
+            "Title": "SAFETY ENDPOINTS",
+            "Normalized_Title": "SAFETY ENDPOINTS",
+            "Content": "The number and percentage of patients with treatment emergent adverse events will be summarized. Adverse events recorded prior to SAR422459 administration will not be summarized and will be separated from the adverse events that are recorded post SAR422459 administration in the final listings."
+        },
+        {
+            "Title": "OPHTHALMOLOGICAL SAFETY ENDPOINTS",
+            "Normalized_Title": "OPHTHALMOLOGICAL SAFETY ENDPOINTS",
+            "Content": "Changes in other safety endpoints will be summarized at each visit; in addition, where appropriate, individual profile plots and mean plot of changes in the variable against time will be presented."
+        },
+        {
+            "Title": "SECONDARY ENDPOINTS",
+            "Normalized_Title": "SECONDARY ENDPOINTS",
+            "Content": "Secondary endpoints will be summarized at each visit; in addition, where appropriate, individual profile plots and mean plot of changes in the variable against time will be presented."
+        },
+        {
+            "Title": "IMMUNOLOGY ENDPOINT",
+            "Normalized_Title": "IMMUNOLOGY ENDPOINT",
+            "Content": "The number and percentage of patients with antibody response to SAR422459 administration at all time points will be tabulated."
+        },
+        {
+            "Title": "LABORATORY PARAMETERS",
+            "Normalized_Title": "LABORATORY PARAMETERS",
+            "Content": "Hematology, biochemistry and other laboratory data will be listed at each time point by treatment group and, for appropriate values, will be flagged as ‘High’ or ‘Low’ if outside the laboratory normal range."
+        },
+        {
+            "Title": "OTHER SAFETY PARAMETERS",
+            "Normalized_Title": "OTHER SAFETY PARAMETERS",
+            "Content": "All other safety parameters (vital signs, physical examination, ECG) will be listed by patient, treatment assignment, and cohort. New abnormalities will be recorded and summarized under adverse events."
+        },
+        {
+            "Title": "CONCOMITANT MEDICATION",
+            "Normalized_Title": "CONCOMITANT MEDICATION",
+            "Content": "Concomitant medication will be listed by patient, cohort, and study visit."
+        },
+        {
+            "Title": "BIODISTRIBUTION ENDPOINT",
+            "Normalized_Title": "BIODISTRIBUTION ENDPOINT",
+            "Content": "The number and percentage of patients with SAR422459 detected in the blood and urine by polymerase chain reaction (PCR) at all time points will be tabulated."
+        },
+        {
+            "Title": "OTHER MEASURES",
+            "Normalized_Title": "OTHER MEASURES",
+            "Content": "Patient demographic data will be summarized by cohort. The number of patients meeting each inclusion/exclusion criteria will be tabulated."
+        },
+        {
+            "Title": "ELECTRONIC CASE REPORT FORMS AND DATA COLLECTION",
+            "Normalized_Title": "ELECTRONIC CASE REPORT FORMS AND DATA COLLECTION",
+            "Content": "Data must be transcribed from the patient’s notes and entered onto the eCRF completely, legibly and in a timely fashion by the PI or his designees."
+        },
+        {
+            "Title": "DOUBLE-BLINDED CODES",
+            "Normalized_Title": "DOUBLE-BLINDED CODES",
+            "Content": "Double-blind codes are not required as only one treatment is administered in all patients."
+        },
+        {
+            "Title": "INTERIM ANALYSIS",
+            "Normalized_Title": "INTERIM ANALYSIS",
+            "Content": "No formal interim analysis is planned. An independent DSMB will monitor and review safety data of patients participating in the study and advise on study termination as appropriate."
+        },
+        {
+            "Title": "ETHICAL CONSIDERATIONS",
+            "Normalized_Title": "ETHICAL CONSIDERATIONS",
+            "Content": "All patients invited to participate in a clinical study are entitled to make their decision based on the maximum amount of information available at the time."
+        },
+        {
+            "Title": "ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD REVIEW",
+            "Normalized_Title": "ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD REVIEW",
+            "Content": "Prior approval must also be obtained by the relevant IRB of the local hospital. The EC/IRB will conform to the standards of ICH E6, EU Directives 2001/20/EC and 2005/28/EC or the Code of Federal Regulations, specifically 21 CFR Part 56."
+        },
+        {
+            "Title": "REGULATORY REQUIREMENTS AND SPONSOR/INVESTIGATOR OBLIGATIONS",
+            "Normalized_Title": "REGULATORY REQUIREMENTS AND SPONSOR/INVESTIGATOR OBLIGATIONS",
+            "Content": "This study will be conducted in accordance with the GCP Guidelines as issued by the International Conference for Harmonisation (ICH 135/95, 1996), the Declaration of Helsinki the Code of Federal Regulations Title 21."
+        },
+        {
+            "Title": "STUDY INITIATION",
+            "Normalized_Title": "STUDY INITIATION",
+            "Content": "It is essential that all personnel concerned with the study understand their duties and responsibilities fully. In order to facilitate this process, site initiation visits will be conducted by the Sponsor or designee prior to first patient recruitment and after EC/IRB has been obtained."
+        },
+        {
+            "Title": "MONITORING",
+            "Normalized_Title": "MONITORING",
+            "Content": "The purposes of clinical study monitoring are to verify that the rights and wellbeing of patients are protected, that reported study data are accurate, complete and verifiable from source documents and that the conduct of the study is in accordance with current GCP and regulatory requirements."
+        },
+        {
+            "Title": "DOCUMENTATION AND RECORD KEEPING",
+            "Normalized_Title": "DOCUMENTATION AND RECORD KEEPING",
+            "Content": "Essential records must be retained by the study site for at least 5 years after the last approval in an ICH region and until there are no pending or contemplated marketing applications in an ICH region OR at least 2 years have elapsed since the formal discontinuation of clinical development of the investigational product."
+        },
+        {
+            "Title": "CLINICAL STUDY REPORT",
+            "Normalized_Title": "CLINICAL STUDY REPORT",
+            "Content": "This clinical study will be summarized by the Sponsor (or designated CRO) and a final audited report must be retained on file. This report will include discussions of the study objectives, methodology, findings, and conclusions."
+        },
+        {
+            "Title": "TERMINATION OF THE STUDY",
+            "Normalized_Title": "TERMINATION OF THE STUDY",
+            "Content": "The study may be terminated at any time at the request of regulatory agencies, the EC/IRB or the PI. The study may be terminated at any time by the Sponsor on the basis of any safety concern, inadequate enrolment or developments in a related study or program which would challenge the clinical and ethical justification for continued enrolment."
+        },
+        {
+            "Title": "COMPENSATION FOR MEDICINE-INDUCED INJURY AND INDEMNIFICATION REQUIREMENTS",
+            "Normalized_Title": "COMPENSATION FOR MEDICINE-INDUCED INJURY AND INDEMNIFICATION REQUIREMENTS",
+            "Content": "The Sponsor will purchase and maintain no fault compensation for clinical trial insurance sufficient to meet local regulatory requirements. In the event of a proven investigational product-induced injury, proof of guilt or negligence will not be required."
+        },
+        {
+            "Title": "PUBLICATION AND COMMUNICATION",
+            "Normalized_Title": "PUBLICATION AND COMMUNICATION",
+            "Content": "The Sponsor actively encourages publication of clinical trial data in reputable peer reviewed journals. Authorship will be discussed and agreed in advance."
+        },
+        {
+            "Title": "PROTOCOL AMENDMENTS",
+            "Normalized_Title": "PROTOCOL AMENDMENTS",
+            "Content": "All items in this protocol must be followed exactly. If any deviations occur, they must be documented and explained. If an amendment is required, this will be enacted through a formal documented protocol amendment procedure and must receive approval from all the authorities who approved the original protocol."
+        },
+        {
+            "Title": "REFERENCES",
+            "Normalized_Title": "REFERENCES",
+            "Content": "The section lists 50 references related to Stargardt macular dystrophy, including studies on the disease's genetic pathway, clinical classification, and treatment options."
+        },
+        {
+            "Title": "Ocular inflammation grading",
+            "Normalized_Title": "OCULAR INFLAMMATION GRADING",
+            "Content": "Slit lamp examination will be performed throughout the study to monitor for ocular inflammation. The objective assessment of inflammation will comprise separate assessment of the anterior segment, vitreous and fundus. Active inflammation only will be assessed and any signs of previous inflammation will not be included in the evaluation of the severity score."
+        },
+        {
+            "Title": "World Medical Association Declaration of Helsinki",
+            "Normalized_Title": "WORLD MEDICAL ASSOCIATION DECLARATION OF HELSINKI",
+            "Content": "The Declaration of Helsinki is a statement of ethical principles for medical research involving human subjects. It is intended to be read as a whole and each of its constituent paragraphs should not be applied without consideration of all other relevant paragraphs."
+        },
+        {
+            "Title": "MEDICAL RESEARCH",
+            "Normalized_Title": "MEDICAL RESEARCH",
+            "Content": "It is the duty of physicians who participate in medical research to protect the life, health, dignity, integrity, right to self-determination, privacy, and confidentiality of personal information of research subjects. Medical research involving human subjects must conform to generally accepted scientific principles, be based on a thorough knowledge of the scientific literature, other relevant sources of information, and adequate laboratory and, as appropriate, animal experimentation."
+        },
+        {
+            "Title": "Research Protocol",
+            "Normalized_Title": "RESEARCH PROTOCOL",
+            "Content": "The design and performance of each research study involving human subjects must be clearly described in a research protocol. The protocol should contain a statement of the ethical considerations involved and should indicate how the principles in this Declaration have been addressed."
+        },
+        {
+            "Title": "Informed Consent",
+            "Normalized_Title": "INFORMED CONSENT",
+            "Content": "Every precaution must be taken to protect the privacy of research subjects and the confidentiality of their personal information and to minimize the impact of the study on their physical, mental and social integrity. In medical research involving competent human subjects, each potential subject must be adequately informed of the aims, methods, sources of funding, any possible conflicts of interest, institutional affiliations of the researcher, the anticipated benefits and potential risks of the study and the discomfort it may entail, and any other relevant aspects of the study."
+        },
+        {
+            "Title": "Vulnerable Populations",
+            "Normalized_Title": "VULNERABLE POPULATIONS",
+            "Content": "Medical research involving a disadvantaged or vulnerable population or community is only justified if the research is responsive to the health needs and priorities of this population or community and if there is a reasonable likelihood that this population or community stands to benefit from the results of the research."
+        },
+        {
+            "Title": "Research Ethics Committee",
+            "Normalized_Title": "RESEARCH ETHICS COMMITTEE",
+            "Content": "The research protocol must be submitted for consideration, comment, guidance and approval to a research ethics committee before the study begins. This committee must be independent of the researcher, the sponsor and any other undue influence."
+        },
+        {
+            "Title": "General Guidance for the Follow-up of Laboratory Abnormalities",
+            "Normalized_Title": "GENERAL GUIDANCE FOR THE FOLLOW-UP OF LABORATORY ABNORMALITIES",
+            "Content": "This General Guidance is provided by Sanofi as a help to ensure the appropriate documentation of the following laboratory abnormalities if they are observed during the course of the study."
+        },
+        {
+            "Title": "Low-Contrast Sloan Letter Chart Testing",
+            "Normalized_Title": "LOW-CONTRAST SLOAN LETTER CHART TESTING",
+            "Content": "The following are instructions for testing patients using the front illuminated Low-Contrast Sloan Letter Charts (LCSLC; Precision Vision, LaSalle, IL). A standardized script with instructions to be read to the patient by the examiner is included below."
+        },
+        {
+            "Title": "Radner Reading Charts",
+            "Normalized_Title": "RADNER READING CHARTS",
+            "Content": "The 'Radner Reading Charts' have been developed on the basis of the concept of 'sentence optotypes' for the standardized examination of reading acuity and reading speed. Print sizes are logarithmically scaled (logRAD) to permit statistical analysis, and the results obtained can be compared to other logarithmically scaled vision systems (eg, logMAR)."
+        },
+        {
+            "Title": "Protocol Amendment 11",
+            "Normalized_Title": "PROTOCOL AMENDMENT 11",
+            "Content": "Additional Cohort 7 is added to allow a separate analysis of patients 6-17 years of age with visual acuity ≥20/100. The inclusion criterion of rapid deterioration was reviewed to better define the period of reference assessments and to avoid misinterpretations."
+        },
+        {
+            "Title": "Protocol Amendment 10",
+            "Normalized_Title": "PROTOCOL AMENDMENT 10",
+            "Content": "The protocol defined anti-inflammatory regimen was modified to include treatment with systemic corticosteroids following the subretinal injection procedure. A new study inclusion criterion was added: patients must agree to not donate blood, organs, tissues or cells for at least 3 months following SAR422459 administration."
+        },
+        {
+            "Title": "Protocol Amendment 9",
+            "Normalized_Title": "PROTOCOL AMENDMENT 9",
+            "Content": "Changes to the specific inclusion criteria for Cohort 6 were made to make the enrollment for the pediatric population more homogeneous. A 28 day observation period will be imposed between the first and second pediatric patients enrolled in Cohort 6 to assess the safety and tolerability of SAR422459."
+        },
+        {
+            "Title": "Protocol Amendment 8",
+            "Normalized_Title": "PROTOCOL AMENDMENT 8",
+            "Content": "Every occurrence of StarGen shall be replaced by SAR422459. Changes to the inclusion/exclusion criteria were made to allow enrollment of an additional cohort of patients with a less advanced stage of disease, including children ≥6 years of age."
+        },
+        {
+            "Title": "Introduction",
+            "Normalized_Title": "INTRODUCTION",
+            "Content": "The study is a clinical trial to evaluate the safety and efficacy of SAR422459 in pediatric patients with Stargardt disease. The treatment objective is to introduce the correct ABCA4 complementary deoxyribonucleic acid (cDNA) into photoreceptors to halt or slow down the degenerative loss of retinal pigment epithelial cells and photoreceptors."
+        },
+        {
+            "Title": "Rationale",
+            "Normalized_Title": "RATIONALE",
+            "Content": "The rationale for the study is to evaluate the safety and efficacy of SAR422459 in pediatric patients with Stargardt disease. The study will enroll patients who are 6 years and older and have a confirmed diagnosis of Stargardt disease."
+        },
+        {
+            "Title": "Objectives",
+            "Normalized_Title": "OBJECTIVES",
+            "Content": "The objective of the study is to evaluate the safety and efficacy of SAR422459 in pediatric patients with Stargardt disease. The study will assess the treatment's ability to halt or slow down the degenerative loss of retinal pigment epithelial cells and photoreceptors."
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Normalized_Title": "INCLUSION CRITERIA",
+            "Content": "Patients must be 6 years and older, have a confirmed diagnosis of Stargardt disease, and meet other eligibility criteria. The investigators will identify patients anticipated to experience rapid deterioration based on consideration of age, family history, genotype, best-corrected visual acuity, ophthalmic examination, fundus photography, fundus autofluorescence, electroretinogram, optical coherence tomography, microperimetry, static and kinetic perimetry."
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Normalized_Title": "EXCLUSION CRITERIA",
+            "Content": "Asymptomatic patients carrying a mutant ABCA4 gene with normal visual function and retinal structure are not eligible for enrollment."
+        },
+        {
+            "Title": "Safety Information",
+            "Normalized_Title": "SAFETY INFORMATION",
+            "Content": "The study will monitor patients for adverse events, including those related to the subretinal injection procedure. The study will also assess the long-term safety of the treatment."
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Normalized_Title": "STATISTICAL METHODOLOGY",
+            "Content": "The study will use statistical methods to analyze the data, but the specific methods are not specified in the protocol."
+        },
+        {
+            "Title": "Safety",
+            "Normalized_Title": "SAFETY",
+            "Content": "From safety and tolerability data collected from Cohorts #1-4, StarGen appears to be safe and well-tolerated. The Data Safety Monitoring Board (DSMB) evaluated the safety available data and recommended continuing the study with the inclusion of patients in cohort 5."
+        },
+        {
+            "Title": "Specific issues related to enrollment of pediatric patients",
+            "Normalized_Title": "SPECIFIC ISSUES RELATED TO ENROLLMENT OF PEDIATRIC PATIENTS",
+            "Content": "The immune system in children of 6-18 years can be considered mature and is not expected to respond differently to viral particles or gene product from that of adults. The eye anatomy and surgery procedure are also considered similar to that of adults."
+        },
+        {
+            "Title": "Experience of ocular gene therapy in pediatric patients",
+            "Normalized_Title": "EXPERIENCE OF OCULAR GENE THERAPY IN PEDIATRIC PATIENTS",
+            "Content": "Recent Phase I/II studies in Leber’s Congenital Amaurosis (LCA) conducted in the US and EU enrolled patients as young as 5 years and older, and evaluated subretinally injected adeno-associated virus vectors expressing the human gene RPE65."
+        },
+        {
+            "Title": "Informed consent process",
+            "Normalized_Title": "INFORMED CONSENT PROCESS",
+            "Content": "The process of informed assent of pediatric patients and the consent from their parents, guardians or other legal representatives will ensure that all parties understand the unique risks associated with gene therapy and the specific risks associated with ocular gene therapy."
+        },
+        {
+            "Title": "Introduction",
+            "Normalized_Title": "INTRODUCTION",
+            "Content": "The study aims to evaluate the safety and biological activity of StarGen in patients with Stargardt Macular Degeneration. Administering treatment in patients with less advanced stage of the disease offers the promise of maintaining patients at a higher level of visual functioning."
+        },
+        {
+            "Title": "Objectives",
+            "Normalized_Title": "OBJECTIVES",
+            "Content": "The objectives of the study are not explicitly stated, but the study aims to evaluate the safety and biological activity of StarGen in patients with Stargardt Macular Degeneration."
+        },
+        {
+            "Title": "Endpoints",
+            "Normalized_Title": "ENDPOINTS",
+            "Content": "The endpoints of the study include safety and biological activity of StarGen, as well as evaluation of the treatment effect at the bleb level."
+        },
+        {
+            "Title": "Inclusion Criteria",
+            "Normalized_Title": "INCLUSION CRITERIA",
+            "Content": "Patients with Stargardt Macular Degeneration, aged 18 years or older, with visual acuity ≤20/200 in the worst eye, and severe cone-rod dysfunction with no detectable or severely abnormal full-field ERG responses. Pediatric patients (6 years or older) with less advanced disease will be enrolled in Cohort 6."
+        },
+        {
+            "Title": "Exclusion Criteria",
+            "Normalized_Title": "EXCLUSION CRITERIA",
+            "Content": "Not explicitly stated, but patients with advanced disease may be excluded from certain cohorts."
+        },
+        {
+            "Title": "Schedules",
+            "Normalized_Title": "SCHEDULES",
+            "Content": "The study consists of 6 cohorts, with different dosing regimens and patient populations. Cohort 6 will enroll pediatric and adult patients with less advanced disease."
+        },
+        {
+            "Title": "Safety Information",
+            "Normalized_Title": "SAFETY INFORMATION",
+            "Content": "The study will evaluate the safety and tolerability of StarGen, including adverse events, adverse events of special interest, and pre-specified lab abnormalities."
+        },
+        {
+            "Title": "Statistical Methodology",
+            "Normalized_Title": "STATISTICAL METHODOLOGY",
+            "Content": "Not explicitly stated."
+        },
+        {
+            "Title": "Section 3. Study Schedule",
+            "Normalized_Title": "SECTION 3. STUDY SCHEDULE",
+            "Content": "The study schedule and associated sections have been updated to remove Autofluorescence imaging at visits: Day 1 and Weeks 1, 2 and 36. Fundus photography has been removed from visits: Weeks 1 and 12. An infra-red fundus montage has been added to OCT time points to provide comparable information to autofluorescence imaging."
+        },
+        {
+            "Title": "Section 9.3.1 Screening/Baseline Procedures",
+            "Normalized_Title": "SECTION 9.3.1 SCREENING/BASELINE PROCEDURES",
+            "Content": "Patient screening will take place in the 28 days prior to StarGen administration. Full-field Kinetic and Static perimetry and BCVA will be performed on 3 occasions during the screening period, (once at Day -28 and twice at Day -1)."
+        },
+        {
+            "Title": "Section 9.3.2 Screening Clinical and Laboratory/Diagnostic Measurements",
+            "Normalized_Title": "SECTION 9.3.2 SCREENING CLINICAL AND LABORATORY/DIAGNOSTIC MEASUREMENTS",
+            "Content": "Day -28 (Screening) has a visit window of ±10 days."
+        },
+        {
+            "Title": "Section 11.3 Adverse Events of Special Interest",
+            "Normalized_Title": "SECTION 11.3 ADVERSE EVENTS OF SPECIAL INTEREST",
+            "Content": "AEs of special interest include the following: Infection, particularly any opportunistic infection, Immunological reactions (eg, new incidence or exacerbation of rheumatologic or other autoimmune disorder), New incidence or exacerbation/recurrence of a hematological disorder."
+        },
+        {
+            "Title": "Section 8.2 Withdrawal Criteria",
+            "Normalized_Title": "SECTION 8.2 WITHDRAWAL CRITERIA",
+            "Content": "This section has been updated to briefly describe a long term follow-up safety study which will be submitted as a separate protocol to regulatory agencies and ethics committees for approval. Patients taking part in the current study will be encouraged to participate in the follow-up study."
+        },
+        {
+            "Title": "Section 9.3.1 Screening/Baseline Procedures",
+            "Normalized_Title": "SECTION 9.3.1 SCREENING/BASELINE PROCEDURES",
+            "Content": "Patient screening will take place in the 28 days prior to StarGen™ administration. BCVA and perimetry will be performed on 3 occasions during the screening period, (once at Day -28 and twice at Day -1). These measures are subject to broad intra-individual variability thus to ensure eligibility of the patient an average value in each case will be used."
+        },
+        {
+            "Title": "Section 9.3.3 Screening Clinical Laboratory/Diagnostic Measurements Day -1",
+            "Normalized_Title": "SECTION 9.3.3 SCREENING CLINICAL LABORATORY/DIAGNOSTIC MEASUREMENTS DAY -1",
+            "Content": "ERG (Multifocal and Full-Field) assessments will be performed."
+        },
+        {
+            "Title": "Section 9.3.7 Follow-Up Week 1, 2, 4, 12, 24, 36 and 48 Clinical and Laboratory/Diagnostic Measurements",
+            "Normalized_Title": "SECTION 9.3.7 FOLLOW-UP WEEK 1, 2, 4, 12, 24, 36 AND 48 CLINICAL AND LABORATORY/DIAGNOSTIC MEASUREMENTS",
+            "Content": "An ERG assessment has been included at Week 4 at the request of AFSSAPS to assess early signs of safety and biological activity."
+        },
+        {
+            "Title": "Section 2.1.1 and 8.1.1 Main Inclusion Criteria",
+            "Normalized_Title": "SECTION 2.1.1 AND 8.1.1 MAIN INCLUSION CRITERIA",
+            "Content": "Inclusion criteria 2 and 3 have been updated to rectify inconsistencies in wording between both sections."
+        },
+        {
+            "Title": "Section 8.1.5 Exclusion Criteria",
+            "Normalized_Title": "SECTION 8.1.5 EXCLUSION CRITERIA",
+            "Content": "Exclusion criteria 7 has been revised to include any known allergy to topical, injected or systemic corticosteroids."
+        },
+        {
+            "Title": "Section 4.9 Rationale for the Clinical Dose",
+            "Normalized_Title": "SECTION 4.9 RATIONALE FOR THE CLINICAL DOSE",
+            "Content": "The dose selection for the FIM study will be based on the MTD used in the rabbit and NHP GLP combined toxicology/biodistribution studies."
+        },
+        {
+            "Title": "Section 6.1.4 Laboratory Parameters and Section 8.1.5 Exclusion Criteria",
+            "Normalized_Title": "SECTION 6.1.4 LABORATORY PARAMETERS AND SECTION 8.1.5 EXCLUSION CRITERIA",
+            "Content": "Blood for immunology and blood for PCR will also be taken at multiple time points throughout the study, as will urine samples for biodistribution assessment."
+        },
+        {
+            "Title": "Section 8.3 Study Stopping Criteria",
+            "Normalized_Title": "SECTION 8.3 STUDY STOPPING CRITERIA",
+            "Content": "Prolonged anterior chamber inflammation and/or prolonged posterior chamber inflammation continuing without signs of resolution 28 days after StarGen administration."
+        },
+        {
+            "Title": "Section 9.2.2 Intraocular Injection",
+            "Normalized_Title": "SECTION 9.2.2 INTRAOCULAR INJECTION",
+            "Content": "The retinotomy will be temporal to the optic nerve and located outside the major arcade vessels such that the subretinal bleb produced may be expanded towards the macula."
+        },
+        {
+            "Title": "Section 9.2.3 Positioning of the Subretinal Bleb",
+            "Normalized_Title": "SECTION 9.2.3 POSITIONING OF THE SUBRETINAL BLEB",
+            "Content": "In all patients, the site for subretinal injection will be selected as to ensure that the existing visual acuity will not be impaired and the treated retinal area can be easily monitored for safety after StarGen administration."
+        }
+    ],
+    "Source_PDF": "NCT01367444_Protocol_2018-11-29.pdf",
+    "Source_Page_Count": 136,
+    "Extracted_At": "2026-06-08",
+    "Extraction_Confidence": 0.9
+}

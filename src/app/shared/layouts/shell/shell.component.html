@@ -1,0 +1,25 @@
+<a class="pgpt-skip-link" href="#pgpt-main">Skip to main content</a>
+
+<div
+  class="pgpt-shell"
+  [class.pgpt-shell--collapsed]="collapsed()"
+  [class.pgpt-shell--mobile-open]="mobileOpen()"
+>
+  <div class="pgpt-shell__sidebar">
+    <pgpt-sidebar [collapsed]="collapsed()" (toggleCollapse)="onToggle()" />
+  </div>
+
+  @if (mobileOpen()) {
+    <div class="pgpt-shell__scrim" (click)="closeMobile()" aria-hidden="true"></div>
+  }
+
+  <div class="pgpt-shell__main">
+    <pgpt-topbar (menuToggle)="openMobile()" />
+    <main class="pgpt-shell__content" id="pgpt-main" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<pgpt-toast-host />
+

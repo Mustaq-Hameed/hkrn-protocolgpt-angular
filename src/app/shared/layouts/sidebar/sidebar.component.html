@@ -1,0 +1,75 @@
+<aside class="pgpt-sidebar" [class.pgpt-sidebar--collapsed]="collapsed()">
+  <a class="pgpt-sidebar__brand" routerLink="/dashboard" aria-label="ProtocolGPT — home">
+    <span class="pgpt-sidebar__logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M5 4h8a5 5 0 0 1 0 10H9v6H5V4Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+    @if (!collapsed()) {
+      <span class="pgpt-sidebar__brand-name">Protocol<strong>GPT</strong></span>
+    }
+  </a>
+
+  <nav class="pgpt-sidebar__nav" aria-label="Primary navigation">
+    @for (group of groups(); track group.label ?? group.items[0].route) {
+      <div class="pgpt-sidebar__group">
+        @if (group.label && !collapsed()) {
+          <p class="pgpt-sidebar__group-label">{{ group.label }}</p>
+        }
+        @for (item of group.items; track item.route) {
+          <a
+            class="pgpt-sidebar__link"
+            [routerLink]="item.route"
+            routerLinkActive="pgpt-sidebar__link--active"
+            [attr.title]="collapsed() ? item.label : null"
+          >
+            <svg
+              class="pgpt-sidebar__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path [attr.d]="item.icon" />
+            </svg>
+            @if (!collapsed()) {
+              <span class="pgpt-sidebar__label">{{ item.label }}</span>
+            }
+          </a>
+        }
+      </div>
+    }
+  </nav>
+
+  <button
+    type="button"
+    class="pgpt-sidebar__collapse"
+    (click)="toggleCollapse.emit()"
+    [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    [attr.aria-expanded]="!collapsed()"
+  >
+    <svg
+      class="pgpt-sidebar__collapse-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+    @if (!collapsed()) {
+      <span>Collapse</span>
+    }
+  </button>
+</aside>

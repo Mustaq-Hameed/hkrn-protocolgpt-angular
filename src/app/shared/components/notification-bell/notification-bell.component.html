@@ -1,0 +1,51 @@
+<div class="pgpt-bell">
+  <button
+    type="button"
+    class="pgpt-bell__btn"
+    (click)="toggle()"
+    [attr.aria-expanded]="open()"
+    aria-haspopup="true"
+    aria-label="Notifications"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linejoin="round" />
+      <path d="M13.7 21a2 2 0 0 1-3.4 0" stroke-linecap="round" />
+    </svg>
+    @if (count() > 0) {
+      <span class="pgpt-bell__badge" aria-hidden="true">{{ count() }}</span>
+      <span class="pgpt-sr-only">{{ count() }} notifications</span>
+    }
+  </button>
+
+  @if (open()) {
+    <div class="pgpt-bell__backdrop" (click)="close()" aria-hidden="true"></div>
+    <div class="pgpt-bell__panel" role="menu">
+      <header class="pgpt-bell__panel-head">
+        <span class="pgpt-bell__panel-title">Notifications</span>
+        @if (count() > 0) {
+          <button type="button" class="pgpt-bell__clear" (click)="clearAll()">Clear all</button>
+        }
+      </header>
+
+      @if (count() === 0) {
+        <p class="pgpt-bell__empty">You're all caught up.</p>
+      } @else {
+        <ul class="pgpt-bell__list">
+          @for (item of items(); track item.id) {
+            <li class="pgpt-bell__item" [class]="'pgpt-bell__item--' + item.kind">
+              <div class="pgpt-bell__item-body">
+                <p class="pgpt-bell__item-title">{{ item.title }}</p>
+                @if (item.message) {
+                  <p class="pgpt-bell__item-message">{{ item.message }}</p>
+                }
+              </div>
+              <button type="button" class="pgpt-bell__item-close" (click)="dismiss(item.id)" aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,23 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+}
+
+.pgpt-soa-grid {
+  &__scroll {
+    overflow: auto;
+    max-block-size: 70vh;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    @include mx.custom-scrollbar;
+    &:focus-visible {
+      outline: 2px solid var(--color-blue);
+      outline-offset: 2px;
+    }
+  }
+
+  inline-size: max-content;
+  min-inline-size: 100%;
+}

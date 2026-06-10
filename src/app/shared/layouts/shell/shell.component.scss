@@ -1,0 +1,71 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+.pgpt-shell {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  block-size: 100%;
+  background: var(--background);
+
+  &__sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100vh;
+    block-size: 100dvh;
+    z-index: var(--z-sidebar);
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    block-size: 100vh;
+    block-size: 100dvh;
+    overflow: hidden;
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    @include mx.custom-scrollbar;
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__scrim {
+    display: none;
+  }
+
+  // --- Mobile: sidebar becomes an off-canvas drawer ------------------------
+  @media (max-width: 1023.98px) {
+    grid-template-columns: 1fr;
+
+    .pgpt-shell__sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      transform: translateX(-100%);
+      transition: transform var(--duration-slow) var(--ease-out);
+      box-shadow: var(--shadow-xl);
+    }
+
+    &.pgpt-shell--mobile-open .pgpt-shell__sidebar {
+      transform: translateX(0);
+    }
+
+    &.pgpt-shell--mobile-open .pgpt-shell__scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-overlay);
+      background: var(--overlay-scrim);
+      animation: pgpt-fade-in var(--duration-base) var(--ease-out);
+    }
+  }
+}
