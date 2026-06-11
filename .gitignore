@@ -1,77 +1,52 @@
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# ─────────────────────────────────────────────────────────────
+#  Monorepo root ignore — applies to frontend/ + backend/
+#  (frontend/ also has its own Angular-CLI .gitignore)
+# ─────────────────────────────────────────────────────────────
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
-.pnpm-debug.log
+# Dependencies & build output
+**/node_modules/
+**/dist/
+**/out-tsc/
+**/.angular/cache/
 
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/*
-
-# Angular / build cache
-.angular/cache
-.sass-cache/
-connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-
-# Playwright
-/test-results/
-/playwright-report/
-/playwright/.cache/
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Environment secrets (never commit real secrets)
+# Environment secrets — NEVER commit real secrets
+**/.env
+**/.env.*
+!**/.env.example
 *.local
-.env
-.env.*
-!.env.example
 
-# Python / FastAPI backend (protocolgpt/)
-__pycache__/
+# Python / FastAPI backend
+**/__pycache__/
 *.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.ipynb_checkpoints/
+**/.venv/
+**/venv/
+**/env/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.ipynb_checkpoints/
 *.egg-info/
 
-# Logs (frontend + backend)
+# Logs
 *.log
 
-# Local vector index / model artifacts
+# Local vector index / model & database artifacts
 *.faiss
 *.index
 **/faiss_index/
-
-# Local databases
 *.db
 *.sqlite
 *.sqlite3
+
+# IDE / editor / OS
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Playwright
+**/test-results/
+**/playwright-report/
+**/playwright/.cache/

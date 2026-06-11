@@ -24,7 +24,7 @@ class ClaudeProvider:
                     raise ValueError("ANTHROPIC_API_KEY is not set in .env!")
             else:
                 logger.info("Fetching Claude API Key from Azure Key Vault...")
-                api_key = await self.kv_service.get_secret("prod-claude-api-key")
+                api_key = await self.kv_service.get_secret("protocol-claude-api-key")
                 
             self.client = AsyncAnthropic(
                 api_key=api_key,
