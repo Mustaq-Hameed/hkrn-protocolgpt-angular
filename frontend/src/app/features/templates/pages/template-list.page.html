@@ -38,7 +38,7 @@
         <h2 class="pgpt-templates__heading">Featured</h2>
         <div class="pgpt-grid-cards">
           @for (template of featured(); track template.id) {
-            <pgpt-template-card [template]="template" (use)="use($event)" />
+            <pgpt-template-card [template]="template" (preview)="preview($event)" (remove)="requestDelete($event)" />
           }
         </div>
       </section>
@@ -50,36 +50,38 @@
         {{ activeCategory() === 'all' ? 'All templates' : activeCategory() }}
       </h2>
       <div class="pgpt-grid-cards">
-        <!-- Upload your own template document -->
-        <button type="button" class="pgpt-upload-card" (click)="fileInput.click()">
-          <span class="pgpt-upload-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 16V4m0 0 4 4m-4-4-4 4" />
-              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-            </svg>
-          </span>
-          <span class="pgpt-upload-card__title">Add your file</span>
-          <span class="pgpt-upload-card__hint">Upload a Word, PDF, or text protocol document</span>
-        </button>
-        <input
-          #fileInput
-          type="file"
-          class="pgpt-upload-card__input"
-          accept=".doc,.docx,.pdf,.txt,.md,.rtf"
-          (change)="onFile($event)"
-          hidden
-        />
-
         @for (template of filtered(); track template.id) {
-          <pgpt-template-card [template]="template" (use)="use($event)" />
+          <pgpt-template-card [template]="template" (preview)="preview($event)" (remove)="requestDelete($event)" />
         }
       </div>
     </section>
   }
 
-  <pgpt-template-create-modal
-    [open]="creating()"
-    (openChange)="creating.set($event)"
-    (created)="onCreate($event)"
-  />
+  <!-- Delete confirmation -->
+  @if (pendingDelete(); as tpl) {
+    <div class="pgpt-tdelete">
+      <button type="button" class="pgpt-tdelete__scrim" aria-label="Cancel" (click)="cancelDelete()"></button>
+      <div
+        class="pgpt-tdelete__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tdelete-title"
+        cdkTrapFocus
+        cdkTrapFocusAutoCapture
+        (keydown.escape)="cancelDelete()"
+      >
+        <span class="pgpt-tdelete__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6" /></svg>
+        </span>
+        <h2 id="tdelete-title" class="pgpt-tdelete__title">Delete template?</h2>
+        <p class="pgpt-tdelete__body">
+          “{{ tpl.name }}” will be permanently removed from your library. This can’t be undone.
+        </p>
+        <div class="pgpt-tdelete__actions">
+          <button type="button" class="pgpt-btn pgpt-btn--ghost" (click)="cancelDelete()">Cancel</button>
+          <button type="button" class="pgpt-btn pgpt-btn--primary pgpt-tdelete__confirm" cdkFocusInitial (click)="confirmDelete()">Delete</button>
+        </div>
+      </div>
+    </div>
+  }
 </div>

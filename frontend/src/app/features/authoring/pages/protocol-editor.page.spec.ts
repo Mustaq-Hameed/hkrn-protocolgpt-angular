@@ -45,7 +45,7 @@ describe('ProtocolEditorPage', () => {
     expect(fixture.componentInstance['activeSectionId']()).toBe('s4');
   }));
 
-  it('hides the recommendation panel for fully descriptive sections (e.g. References)', fakeAsync(() => {
+  it('shows the recommendation panel for content sections, including References', fakeAsync(() => {
     fixture.detectChanges();
     tick(450);
     const store = TestBed.inject(AuthoringStore);
@@ -53,8 +53,8 @@ describe('ProtocolEditorPage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('pgpt-recommendation-panel')).not.toBeNull();
 
-    store.setActive('s15'); // References — fully descriptive → panel hidden
+    store.setActive('s15'); // References — now recommendation-enabled → panel shown
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('pgpt-recommendation-panel')).toBeNull();
+    expect(fixture.nativeElement.querySelector('pgpt-recommendation-panel')).not.toBeNull();
   }));
 });

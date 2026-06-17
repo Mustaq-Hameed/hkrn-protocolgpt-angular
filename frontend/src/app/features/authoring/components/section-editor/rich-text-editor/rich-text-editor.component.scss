@@ -5,35 +5,66 @@
 }
 
 .pgpt-rte {
-  border: 1px solid var(--border-strong);
+  // Reads as flowing document text; becomes an "editor" only when focused.
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: transparent;
   overflow: hidden;
-  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-out);
+
+  &:hover {
+    border-color: var(--border-subtle);
+  }
 
   &:focus-within {
     border-color: var(--color-blue);
+    background: var(--surface);
     box-shadow: var(--shadow-focus);
   }
 
   &__toolbar {
     display: flex;
-    gap: var(--space-1);
-    padding: var(--space-1);
-    border-block-end: 1px solid var(--border);
+    align-items: center;
+    gap: 2px;
+    padding-inline: var(--space-3);
+    border-block-end: 1px solid var(--border-subtle);
     background: var(--surface-sunken);
+    // Collapsed until the editor is focused — keeps the document clean.
+    max-block-size: 0;
+    padding-block: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-block-size var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      padding-block var(--duration-base) var(--ease-out);
+  }
+
+  &:focus-within &__toolbar {
+    max-block-size: 48px;
+    padding-block: var(--space-2);
+    opacity: 1;
   }
 
   &__tool {
+    display: grid;
+    place-items: center;
     min-inline-size: 30px;
-    block-size: 28px;
+    block-size: 30px;
     padding-inline: var(--space-2);
     border-radius: var(--radius-sm);
     color: var(--text-secondary);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
     &:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
+      background: var(--surface-active);
+      color: var(--brand-accent);
     }
   }
 

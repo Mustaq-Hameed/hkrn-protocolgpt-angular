@@ -23,9 +23,8 @@ describe('SidebarComponent', () => {
     expect(labels).toEqual(
       jasmine.arrayContaining([
         'Dashboard',
-        'Projects',
+        'Protocols',
         'Templates',
-        'Protocol Sections',
       ]),
     );
   });

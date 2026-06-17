@@ -5,8 +5,8 @@
 .pgpt-citation-chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 2px var(--space-2) 2px 2px;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--ai-accent-bg);
   border: 1px solid transparent;
@@ -20,18 +20,21 @@
     border-color: var(--ai-citation);
   }
 
+  // Bracketed mono marker — reads as an inline citation superscript: [12].
   &__index {
-    display: grid;
-    place-items: center;
-    inline-size: 18px;
-    block-size: 18px;
     flex: none;
-    border-radius: var(--radius-pill);
-    background: var(--ai-citation);
-    color: #fff;
-    font-size: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--ai-citation);
+    &::before {
+      content: "[";
+    }
+    &::after {
+      content: "]";
+    }
   }
 
   &__source {

@@ -12,7 +12,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     icon: 'M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z',
   },
   {
-    label: 'Projects',
+    label: 'Protocols',
     route: '/projects',
     icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z',
   },
@@ -20,16 +20,6 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: 'Templates',
     route: '/templates',
     icon: 'M4 5h16M4 12h16M4 19h10',
-  },
-  {
-    label: 'Protocol Studio',
-    items: [
-      {
-        label: 'Protocol Sections',
-        route: '/protocol-studio',
-        icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M9 13h6M9 17h6',
-      },
-    ],
   },
   {
     label: 'Clinical',

@@ -1,0 +1,138 @@
+<div class="pgpt-tnew">
+  <!-- Top bar -->
+  <header class="pgpt-tnew__bar">
+    <div class="pgpt-tnew__bar-lead">
+      <button type="button" class="pgpt-tnew__back" (click)="discard()" aria-label="Back to templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <span class="pgpt-tnew__logo" aria-hidden="true">P</span>
+      <div class="pgpt-tnew__titles">
+        <h1 class="pgpt-tnew__title">Create New Template</h1>
+        <p class="pgpt-tnew__mode">Build mode</p>
+      </div>
+    </div>
+
+    <div class="pgpt-tnew__bar-actions">
+      <span class="pgpt-tnew__autosave">Changes saved automatically</span>
+      <button type="button" class="pgpt-btn pgpt-btn--ghost" (click)="discard()">Discard</button>
+      <button type="button" class="pgpt-btn pgpt-btn--primary" (click)="submit()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+        Submit
+      </button>
+    </div>
+  </header>
+
+  <div class="pgpt-tnew__body">
+    <!-- Left: blueprint -->
+    <section class="pgpt-tnew__form-pane">
+      <header class="pgpt-tnew__pane-head">
+        <h2 class="pgpt-tnew__pane-title">Protocol Blueprint</h2>
+        <p class="pgpt-tnew__pane-sub">Start from a document or configure the metadata.</p>
+      </header>
+
+      <!-- Import a template document -->
+      @if (importedFile(); as fileName) {
+        <div class="pgpt-tnew__imported">
+          <span class="pgpt-tnew__imported-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" /><path d="M14 2v6h6" /></svg>
+          </span>
+          <span class="pgpt-tnew__imported-text">
+            <span class="pgpt-tnew__imported-name">{{ fileName }}</span>
+            <span class="pgpt-tnew__imported-hint">Imported — review the details, then submit.</span>
+          </span>
+          <button type="button" class="pgpt-tnew__imported-remove" (click)="clearFile()" aria-label="Remove imported file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="pgpt-tnew__dropzone"
+          [class.pgpt-tnew__dropzone--active]="dragActive()"
+          (click)="fileInput.click()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave()"
+          (drop)="onDrop($event)"
+        >
+          <span class="pgpt-tnew__dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4-4 4" /><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          </span>
+          <span class="pgpt-tnew__dropzone-title">Drop a template document</span>
+          <span class="pgpt-tnew__dropzone-hint">Word, PDF, or text — or click to browse</span>
+        </button>
+        <input #fileInput type="file" class="pgpt-tnew__file-input" [accept]="fileAccept" (change)="onFileInput($event)" hidden />
+      }
+
+      <div class="pgpt-tnew__or"><span>or configure manually</span></div>
+
+      <form class="pgpt-tnew__form" [formGroup]="form" novalidate>
+        <div class="pgpt-field">
+          <label class="pgpt-field__label" for="tnew-name">Template name <span class="pgpt-tnew__req" aria-hidden="true">*</span></label>
+          <input
+            id="tnew-name"
+            type="text"
+            class="pgpt-field__input"
+            [class.pgpt-field__input--error]="showError('name')"
+            formControlName="name"
+            placeholder="e.g. Ophthalmology Phase II Template"
+            autocomplete="off"
+          />
+          @if (showError('name')) { <p class="pgpt-field__error">{{ errorFor('name') }}</p> }
+        </div>
+
+        <div class="pgpt-field">
+          <label class="pgpt-field__label" for="tnew-description">
+            Description <span class="pgpt-tnew__optional">(optional)</span>
+            <span class="pgpt-tnew__counter" [class.pgpt-tnew__counter--over]="descriptionLength() > 280">{{ descriptionLength() }}/280</span>
+          </label>
+          <textarea
+            id="tnew-description"
+            class="pgpt-field__input pgpt-field__textarea"
+            [class.pgpt-field__input--error]="showError('description')"
+            formControlName="description"
+            rows="2"
+            placeholder="What is this template for? Which studies should use it?"
+          ></textarea>
+          @if (showError('description')) { <p class="pgpt-field__error">{{ errorFor('description') }}</p> }
+        </div>
+
+        <div class="pgpt-field pgpt-tnew__version">
+          <label class="pgpt-field__label" for="tnew-version">Version</label>
+          <input
+            id="tnew-version"
+            type="text"
+            class="pgpt-field__input"
+            [class.pgpt-field__input--error]="showError('version')"
+            formControlName="version"
+          />
+          @if (showError('version')) { <p class="pgpt-field__error">{{ errorFor('version') }}</p> }
+        </div>
+      </form>
+
+      <!-- Section & field editing — coming soon -->
+      <div class="pgpt-tnew__soon">
+        <span class="pgpt-tnew__soon-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        </span>
+        <span class="pgpt-tnew__soon-text">
+          <strong>Section &amp; field editing</strong>
+          <span>Add, remove and reorder sections and fields — coming soon. New templates use the standard {{ totalSections }}-section structure shown on the right.</span>
+        </span>
+        <span class="pgpt-tnew__soon-badge">Coming soon</span>
+      </div>
+    </section>
+
+    <!-- Right: live document preview -->
+    <section class="pgpt-tnew__preview-pane">
+      <div class="pgpt-tnew__preview-inner">
+        <p class="pgpt-tnew__preview-eyebrow">Live document preview</p>
+
+        <pgpt-template-document
+          [title]="previewName()"
+          [version]="form.controls.version.value"
+          [description]="form.controls.description.value"
+        />
+      </div>
+    </section>
+  </div>
+</div>

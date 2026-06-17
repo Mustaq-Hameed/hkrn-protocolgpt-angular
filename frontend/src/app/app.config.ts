@@ -12,6 +12,9 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { tenantInterceptor } from './core/interceptors/tenant.interceptor';
 import { auditInterceptor } from './core/interceptors/audit.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
+// Frontend-only: serves backend POSTs from @mock when environment.useMockData
+// is true. Remove this (and the mock/ folder) when integrating the real backend.
+import { mockBackendInterceptor } from '@mock';
 
 /**
  * Root application providers.
@@ -33,7 +36,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(
       withFetch(),
-      withInterceptors([authInterceptor, tenantInterceptor, auditInterceptor, errorInterceptor]),
+      withInterceptors([authInterceptor, tenantInterceptor, auditInterceptor, errorInterceptor, mockBackendInterceptor]),
     ),
     provideAnimationsAsync(),
   ],

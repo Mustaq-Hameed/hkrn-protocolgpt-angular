@@ -1,21 +1,21 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { TemplateStore, CategoryFilter, NewTemplateInput } from '@stores/template.store';
+import { A11yModule } from '@angular/cdk/a11y';
+import { TemplateStore, CategoryFilter } from '@stores/template.store';
 import { NotificationService } from '@core/services/notification.service';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { TemplateCardComponent } from '@shared/components/template-card/template-card.component';
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
 import { ProtocolTemplate } from '@shared/types/protocol.model';
-import { TemplateCreateModalComponent } from '../components/template-create-modal/template-create-modal.component';
 
 @Component({
   selector: 'pgpt-template-list-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    A11yModule,
     PageHeaderComponent,
     TemplateCardComponent,
     SkeletonLoaderComponent,
-    TemplateCreateModalComponent,
   ],
   templateUrl: './template-list.page.html',
   styleUrl: './template-list.page.scss',
@@ -29,7 +29,9 @@ export class TemplateListPage implements OnInit {
   protected readonly featured = this.store.featured;
   protected readonly filtered = this.store.filtered;
   protected readonly activeCategory = this.store.category;
-  protected readonly creating = signal(false);
+
+  /** Template pending deletion (drives the confirm dialog). */
+  protected readonly pendingDelete = signal<ProtocolTemplate | null>(null);
 
   protected readonly categoryChips = computed<readonly CategoryFilter[]>(() => [
     'all',
@@ -46,39 +48,32 @@ export class TemplateListPage implements OnInit {
     this.store.setCategory(category);
   }
 
-  protected use(template: ProtocolTemplate): void {
-    this.notify.info('Using template', `${template.name} will seed a new protocol.`);
-    // Carry the chosen template into the existing new-protocol route (no routing
-    // architecture change — just a query param the create flow can read).
-    void this.router.navigate(['/projects/new'], { queryParams: { template: template.id } });
+  /** Open the read-only preview (AC-1) so authors can review the full template
+   *  before committing — navigates to the dedicated, non-editable preview route. */
+  protected preview(template: ProtocolTemplate): void {
+    void this.router.navigate(['/templates', template.id, 'preview']);
   }
 
   protected openCreate(): void {
-    this.creating.set(true);
+    void this.router.navigate(['/templates/new']);
   }
 
-  protected onCreate(input: NewTemplateInput): void {
-    const template = this.store.addTemplate(input);
-    this.notify.success('Template added', `${template.name} is now in your library.`);
+  /** Ask for confirmation before deleting a user-created template. */
+  protected requestDelete(template: ProtocolTemplate): void {
+    this.pendingDelete.set(template);
   }
 
-  /** Add a template from an uploaded document (Word / PDF / text). */
-  protected onFile(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) {
+  protected cancelDelete(): void {
+    this.pendingDelete.set(null);
+  }
+
+  protected confirmDelete(): void {
+    const template = this.pendingDelete();
+    if (!template) {
       return;
     }
-    const baseName = file.name.replace(/\.[^./\\]+$/, '').trim() || 'Uploaded template';
-    const template = this.store.addTemplate({
-      name: baseName,
-      description: `Uploaded protocol document (${file.name}).`,
-      category: 'General',
-      phase: 'Phase III',
-      sectionCount: 15,
-      version: '1.0',
-    });
-    this.notify.success('Template uploaded', `${template.name} was added to your library.`);
-    input.value = ''; // allow re-uploading the same file
+    this.store.removeTemplate(template.id);
+    this.notify.success('Template deleted', `${template.name} was removed from your library.`);
+    this.pendingDelete.set(null);
   }
 }

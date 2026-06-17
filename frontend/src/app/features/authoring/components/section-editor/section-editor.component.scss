@@ -9,32 +9,61 @@
   display: block;
   block-size: 100%;
 
+  // The authoring canvas reads as a floating document "sheet".
   &__body {
     inline-size: 100%;
     max-inline-size: var(--section-max-width);
     margin-inline: auto;
-    padding: var(--space-8) var(--space-8) var(--space-12);
+    margin-block: var(--space-6) var(--space-5);
+    padding: var(--space-8) var(--space-10) var(--space-10);
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
-    animation: pgpt-fade-in var(--duration-base) var(--ease-out);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-md);
+    animation: pgpt-fade-in-up var(--duration-base) var(--ease-out);
   }
 
   &__heading {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+    padding-block-end: var(--space-5);
+    border-block-end: 2px solid var(--border-subtle);
+  }
+
+  // Document breadcrumb — "§4 › Section 4 of 14".
+  &__crumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-tertiary);
+    margin-block-end: var(--space-1);
+
+    svg {
+      inline-size: 13px;
+      block-size: 13px;
+    }
+  }
+
+  &__crumb-sec {
+    color: var(--brand-accent);
+    font-weight: var(--font-weight-bold);
   }
 
   &__title {
     font-size: var(--text-3xl);
     font-weight: var(--font-weight-bold);
     letter-spacing: -0.025em;
+    color: var(--text-primary);
   }
 
   &__desc {
     font-size: var(--text-base);
-    font-style: italic;
     color: var(--text-secondary);
     max-inline-size: 68ch;
   }
@@ -75,11 +104,13 @@
 
   &__sub-title {
     font-size: var(--text-xl);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     letter-spacing: -0.02em;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-3);
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--border-subtle);
   }
 
   &__child-title {
@@ -87,20 +118,80 @@
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-2);
   }
 
+  // Numeral badge (e.g. "1.1.1") rendered as a brand-tinted pill.
   &__num {
-    font-size: var(--text-sm);
-    color: var(--text-tertiary);
-    font-weight: var(--font-weight-medium);
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+    color: var(--brand-accent);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.01em;
   }
 
   &__leaf {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+  }
+
+  // --- Data source provenance ----------------------------------------------
+  &__sources {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--ai-accent-bg);
+    border: 1px solid color-mix(in srgb, var(--ai-accent) 22%, transparent);
+  }
+
+  &__sources-icon {
+    inline-size: 15px;
+    block-size: 15px;
+    flex: none;
+    color: var(--ai-accent);
+  }
+
+  &__sources-label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ai-accent);
+  }
+
+  &__source {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+
+    &[data-kind="corpus"] {
+      color: var(--ai-citation);
+      border-color: color-mix(in srgb, var(--ai-citation) 30%, transparent);
+    }
+    &[data-kind="guideline"] {
+      color: var(--brand-accent);
+      border-color: color-mix(in srgb, var(--brand-accent) 30%, transparent);
+    }
+    &[data-kind="protocol"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    }
   }
 
   &__leaf-head {
@@ -133,7 +224,6 @@
   &__sub-desc {
     font-size: var(--text-sm);
     color: var(--text-secondary);
-    font-style: italic;
   }
 
   // --- SoA AI suggestion ---------------------------------------------------
@@ -195,7 +285,7 @@
     background: var(--surface);
     border: 1px solid var(--border-subtle);
     font-size: var(--text-sm);
-    line-height: var(--line-height-relaxed);
+    line-height: var(--leading-normal);
     color: var(--text-primary);
 
     h2,
@@ -253,7 +343,7 @@
     }
 
     tbody tr:nth-child(even) {
-      background: color-mix(in srgb, var(--surface-muted, #f5f5f5) 60%, transparent);
+      background: color-mix(in srgb, var(--surface-hover) 60%, transparent);
     }
   }
 
@@ -263,14 +353,17 @@
     gap: var(--space-5);
   }
 
-  // --- Section footer: Previous · Reset · Next ----------------------------
+  // --- Section footer: a cohesive action bar (Previous · Reset · Next) -----
   &__footer {
     inline-size: 100%;
     max-inline-size: var(--section-max-width);
     margin-inline: auto;
-    margin-block-end: var(--space-12);
-    padding: var(--space-5) var(--space-8) 0;
-    border-block-start: 1px solid var(--border);
+    margin-block: 0 var(--space-12);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -282,10 +375,17 @@
     }
   }
 
+  &__footer-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
   &__reset {
     color: var(--text-secondary);
     &:hover {
-      color: var(--color-danger, var(--text-primary));
+      color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 10%, transparent);
     }
   }
 

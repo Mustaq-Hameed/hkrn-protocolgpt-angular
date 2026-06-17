@@ -1,0 +1,13 @@
+<div class="pgpt-perror" role="alert">
+  <div class="pgpt-perror__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+      <path d="M12 9v4" /><path d="M12 17h.01" />
+    </svg>
+  </div>
+  <p class="pgpt-perror__message">{{ message() }}</p>
+  <div class="pgpt-perror__actions">
+    <button type="button" class="pgpt-btn pgpt-btn--secondary" (click)="back.emit()">Back</button>
+    <button type="button" class="pgpt-btn pgpt-btn--primary" (click)="retry.emit()">Retry</button>
+  </div>
+</div>

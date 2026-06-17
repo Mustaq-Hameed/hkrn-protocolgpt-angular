@@ -4,6 +4,7 @@ import { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   production: false,
   name: 'uat',
+  useMockData: true,
   apiBaseUrl: 'https://uat-api.protocolgpt.karithera.com/api/v1',
   agentBaseUrl: 'https://uat-agent.protocolgpt.karithera.com/api/v1',
   keycloakUrl: 'https://uat-auth.karithera.com',

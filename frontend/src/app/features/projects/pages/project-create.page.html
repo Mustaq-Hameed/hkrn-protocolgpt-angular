@@ -6,6 +6,24 @@
   />
 
   <form class="pgpt-create pgpt-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <!-- Starting point: blank or from a library template -->
+    <div class="pgpt-field pgpt-create__template">
+      <label class="pgpt-field__label" for="templateId">Start from</label>
+      <select id="templateId" class="pgpt-field__select" formControlName="templateId" (change)="onTemplateChange()">
+        <option value="">Blank — standard 15-section structure</option>
+        @for (t of templateOptions(); track t.id) {
+          <option [value]="t.id">{{ t.name }}</option>
+        }
+      </select>
+      @if (selectedTemplate(); as tpl) {
+        <p class="pgpt-create__from">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          Starting from <strong>{{ tpl.name }}</strong>
+          <span class="pgpt-chip">{{ tpl.category }}</span>
+        </p>
+      }
+    </div>
+
     <div class="pgpt-create__grid">
       <div class="pgpt-field pgpt-create__span-2">
         <label class="pgpt-field__label" for="title">
@@ -61,6 +79,61 @@
         <label class="pgpt-field__label" for="sponsor">Sponsor</label>
         <input id="sponsor" class="pgpt-field__input" formControlName="sponsor"
                placeholder="Sponsor organization" />
+      </div>
+
+      <!-- SME (multi-select dropdown with chips, mandatory) -->
+      <div class="pgpt-field pgpt-create__span-2 pgpt-create__ms">
+        <label class="pgpt-field__label" for="sme">
+          Subject-matter expert (SME)<span class="pgpt-create__req" aria-hidden="true"> *</span>
+        </label>
+        <button
+          id="sme"
+          type="button"
+          class="pgpt-field__select pgpt-create__ms-trigger"
+          [class.pgpt-field__input--error]="reviewersInvalid()"
+          (click)="toggleReviewers()"
+          aria-haspopup="listbox"
+          [attr.aria-expanded]="reviewersOpen()"
+        >
+          @if (selectedItems().length > 0) {
+            <span class="pgpt-create__ms-chips">
+              @for (s of selectedItems(); track s.id) {
+                <span class="pgpt-create__ms-chip">
+                  {{ s.name }}
+                  <span class="pgpt-create__ms-chip-x" role="button" tabindex="-1" [attr.aria-label]="'Remove ' + s.name" (click)="removeSelected(s.id, $event)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                  </span>
+                </span>
+              }
+            </span>
+          } @else {
+            <span class="pgpt-create__ms-placeholder">Select SMEs…</span>
+          }
+          <svg class="pgpt-create__ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+
+        @if (reviewersOpen()) {
+          <button type="button" class="pgpt-create__ms-backdrop" aria-label="Close" (click)="closeReviewers()"></button>
+          <div class="pgpt-create__ms-panel" role="listbox" aria-multiselectable="true">
+            @for (r of reviewerOptions; track r.id) {
+              <button
+                type="button"
+                class="pgpt-create__ms-option"
+                role="option"
+                [attr.aria-selected]="isReviewer(r.id)"
+                (click)="toggleReviewer(r.id)"
+              >
+                <span class="pgpt-create__ms-check" [class.pgpt-create__ms-check--on]="isReviewer(r.id)" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+                {{ r.name }}
+              </button>
+            }
+          </div>
+        }
+        @if (reviewersInvalid()) {
+          <p class="pgpt-field__error">Select at least one SME.</p>
+        }
       </div>
     </div>
 

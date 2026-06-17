@@ -1,0 +1,279 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+}
+
+// Stack of A4-style document pages.
+.pgpt-tdoc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+
+  // --- A single page sheet --------------------------------------------------
+  &__page {
+    inline-size: 100%;
+    max-inline-size: 794px; // ~A4 at 96dpi
+    min-block-size: 1040px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    line-height: var(--leading-normal);
+    overflow: hidden;
+    animation: pgpt-fade-in-up var(--duration-base) var(--ease-out);
+  }
+
+  // --- Running header / footer (page chrome) --------------------------------
+  &__pagehead,
+  &__pagefoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex: none;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  &__pagehead {
+    padding: var(--space-5) var(--space-10) var(--space-3);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  &__pagehead-doc {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-secondary);
+    @include mx.truncate;
+  }
+
+  &__pagehead-conf {
+    flex: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--status-review);
+  }
+
+  &__pagefoot {
+    margin-block-start: auto;
+    padding: var(--space-3) var(--space-10) var(--space-5);
+    border-block-start: 1px solid var(--border-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__pagefoot-doc {
+    @include mx.truncate;
+  }
+
+  &__page-inner {
+    flex: 1 1 auto;
+    padding: var(--space-8) var(--space-10);
+  }
+
+  // --- Cover page -----------------------------------------------------------
+  &__page--cover &__page-inner {
+    display: grid;
+    place-items: center;
+  }
+
+  &__cover {
+    inline-size: 100%;
+    max-inline-size: 60ch;
+    text-align: center;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px var(--space-3);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--status-review);
+    background: var(--status-review-bg);
+    &::before {
+      content: "";
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+
+  &__eyebrow {
+    margin-block-start: var(--space-6);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--brand-accent);
+  }
+
+  &__title {
+    margin-block-start: var(--space-3);
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+    line-height: var(--leading-tight);
+  }
+
+  &__desc {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+  }
+
+  &__cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-8);
+    margin-block-start: var(--space-8);
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--border);
+    font-family: var(--font-sans);
+
+    dt {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+    }
+    dd {
+      margin-block-start: 4px;
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+    }
+  }
+
+  &__confidential {
+    margin-block-start: var(--space-8);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-style: italic;
+    color: var(--text-tertiary);
+  }
+
+  // --- Section content ------------------------------------------------------
+  &__section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__crumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-tertiary);
+    margin-block-end: var(--space-2);
+    svg {
+      inline-size: 13px;
+      block-size: 13px;
+    }
+  }
+
+  &__crumb-sec {
+    color: var(--brand-accent);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--border-strong);
+  }
+
+  &__num {
+    color: var(--brand-accent);
+  }
+
+  &__lead {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-base);
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  &__sub {
+    margin-block-start: var(--space-6);
+  }
+
+  &__h3 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  &__h4 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-block-start: var(--space-5);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+
+  &__subnum {
+    flex: none;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--brand-accent);
+  }
+
+  &__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-block: var(--space-3) var(--space-2);
+
+    span {
+      block-size: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-sunken);
+      box-shadow: inset 0 0 0 1px var(--border-subtle);
+    }
+  }
+
+  &__lines--short {
+    inline-size: 55%;
+  }
+
+  @media (max-width: 575.98px) {
+    &__page {
+      min-block-size: 0;
+    }
+    &__pagehead,
+    &__pagefoot {
+      padding-inline: var(--space-5);
+    }
+    &__page-inner {
+      padding: var(--space-6) var(--space-5);
+    }
+  }
+}

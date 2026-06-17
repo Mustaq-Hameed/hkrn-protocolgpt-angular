@@ -8,8 +8,11 @@ import { RelativeDatePipe } from '@shared/pipes/relative-date.pipe';
 import { SectionNavComponent } from '../components/section-nav/section-nav.component';
 import { SectionEditorComponent } from '../components/section-editor/section-editor.component';
 import { RecommendationPanelComponent } from '../components/recommendation-panel/recommendation-panel.component';
+import { GenerationPipelineComponent } from '../components/generation-pipeline/generation-pipeline.component';
 import { sectionHasRecommendations } from '../data/recommendation-sections.data';
+import { flattenSubsections } from '../models/protocol-template.model';
 import { AuthoringStore } from '../stores/authoring.store';
+import { GenerationPipelineStore, PipelineItem } from '../stores/generation-pipeline.store';
 
 const DEFAULT_PROJECT = 'p-1';
 
@@ -38,16 +41,20 @@ const SI_PHASE: Record<ProtocolPhase, string> = {
     SectionNavComponent,
     SectionEditorComponent,
     RecommendationPanelComponent,
+    GenerationPipelineComponent,
   ],
   templateUrl: './protocol-editor.page.html',
   styleUrl: './protocol-editor.page.scss',
 })
 export class ProtocolEditorPage implements OnInit {
   readonly projectId = input<string>();
+  /** `?generate=1` (set by the create flow) auto-starts the generation pipeline. */
+  readonly generate = input<string>();
 
   private readonly store = inject(AuthoringStore);
   private readonly projects = inject(ProjectStore);
   private readonly soa = inject(SoaService);
+  private readonly pipeline = inject(GenerationPipelineStore);
 
   protected readonly navItems = this.store.navItems;
   protected readonly activeSectionId = this.store.activeSectionId;
@@ -105,6 +112,37 @@ export class ProtocolEditorPage implements OnInit {
     if (!this.soa.loaded()) {
       this.soa.load();
     }
+    // Arriving from "New protocol" (?generate=1) → auto-draft the whole protocol.
+    if (this.generate() === '1' && !this.pipeline.hasItems()) {
+      this.autoGenerate();
+    }
+  }
+
+  /** Draft every subsection in the background (live pipeline). */
+  private autoGenerate(): void {
+    if (this.pipeline.running()) {
+      return;
+    }
+    this.store.createStructure();
+    const items: PipelineItem[] = [];
+    for (const section of this.store.sections()) {
+      if (section.group === 'front-matter') {
+        continue;
+      }
+      for (const leaf of flattenSubsections(section.subsections)) {
+        if (leaf.embed === 'soa') {
+          continue;
+        }
+        items.push({
+          id: leaf.id,
+          title: leaf.title ?? '',
+          sectionNumber: section.number ?? 0,
+          sectionTitle: section.title,
+          status: 'queued',
+        });
+      }
+    }
+    this.pipeline.start(items);
   }
 
   protected onSelect(id: string): void {

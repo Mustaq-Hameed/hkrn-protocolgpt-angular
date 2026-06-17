@@ -51,7 +51,9 @@
 
   // --- Typography ----------------------------------------------------------
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Georgia", "Times New Roman", serif;
+  // Times New Roman first — matches the typography of the source clinical
+  // protocol documents these previews/exports emulate.
+  --font-serif: "Times New Roman", "Times", "Georgia", serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 
   --text-xs: 0.75rem; // 12

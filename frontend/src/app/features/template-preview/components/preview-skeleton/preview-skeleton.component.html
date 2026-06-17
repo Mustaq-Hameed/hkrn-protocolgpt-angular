@@ -1,0 +1,21 @@
+<div class="pgpt-pskel" aria-hidden="true">
+  @for (s of sections; track s) {
+    <div class="pgpt-pskel__section">
+      <div class="pgpt-pskel__head">
+        <pgpt-skeleton-loader variant="avatar" />
+        <div class="pgpt-pskel__head-text">
+          <pgpt-skeleton-loader variant="line" width="40%" />
+          <pgpt-skeleton-loader variant="line" width="70%" />
+        </div>
+      </div>
+      <div class="pgpt-pskel__grid">
+        @for (f of fields; track f) {
+          <div class="pgpt-pskel__field">
+            <pgpt-skeleton-loader variant="line" width="50%" />
+            <pgpt-skeleton-loader variant="block" />
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

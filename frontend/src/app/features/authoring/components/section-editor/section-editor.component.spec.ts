@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Router, provideRouter } from '@angular/router';
 import { AuthoringStore } from '../../stores/authoring.store';
 import { ProtocolAiStore } from '../../stores/protocol-ai.store';
 import { RecommendationStore } from '../../stores/recommendation.store';
-import { ProtocolExportService } from '../../services/protocol-export.service';
 import { SectionEditorComponent } from './section-editor.component';
 
 const AUTO_RESP = {
@@ -23,7 +23,7 @@ describe('SectionEditorComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SectionEditorComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
     authoring = TestBed.inject(AuthoringStore);
     ai = TestBed.inject(ProtocolAiStore);
@@ -39,25 +39,27 @@ describe('SectionEditorComponent', () => {
     fixture.detectChanges();
   }
 
-  it('renders one editor per subsection with Generate (no field editors)', () => {
+  it('renders one document editor per subsection (no per-subsection Generate, no field editors)', () => {
     authoring.setActive('s1');
     render();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('.pgpt-section-editor__title')?.textContent).toContain('Introduction');
-    const actions = el.querySelector('.pgpt-section-editor__leaf-actions');
-    expect(actions?.textContent).toContain('Generate');
+    expect(el.querySelector('.pgpt-section-editor__leaf-actions')).toBeNull(); // generation is automatic now
     expect(el.querySelectorAll('pgpt-rich-text-editor').length).toBeGreaterThan(0);
     expect(el.querySelector('pgpt-field-renderer')).toBeNull();
   });
 
-  it('Generate triggers backend generation for the subsection and scopes the chat', () => {
+  it('shows the document breadcrumb (Section N of M)', () => {
     authoring.setActive('s1');
     render();
-    fixture.nativeElement.querySelector('.pgpt-section-editor__leaf-actions .pgpt-btn--secondary').click();
-    expect(recommendations.subsectionId()).toBe('1.1.1');
-    expect(recommendations.generating()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.pgpt-section-editor__crumb')?.textContent).toContain('Section 1 of');
+  });
+
+  it('focusing a subsection scopes the AI chat to it', () => {
+    authoring.setActive('s1');
+    render();
+    fixture.nativeElement.querySelector('.pgpt-section-editor__leaf').dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(ai.scopedSubsectionId()).toBe('1.1.1');
-    flushAuto(); // settle the backend call
   });
 
   it('footer Next moves to the following section', () => {
@@ -79,18 +81,16 @@ describe('SectionEditorComponent', () => {
     expect(authoring.values()['1.1.1']).toBeUndefined();
   });
 
-  it('the last section sends to draft and reveals export options', () => {
+  it('the last section shows a Preview button that opens the document preview', () => {
+    const router = TestBed.inject(Router);
+    const nav = spyOn(router, 'navigate').and.resolveTo(true);
     authoring.setActive('s15'); // References — the final section
     render();
     const footer: HTMLElement = fixture.nativeElement.querySelector('.pgpt-section-editor__footer');
-    expect(footer.textContent).toContain('Send to Draft');
+    expect(footer.textContent).toContain('Preview');
     footer.querySelector<HTMLButtonElement>('.pgpt-btn--primary')?.click();
-    fixture.detectChanges();
-    expect(authoring.sentToDraft()).toBe(true);
-    const complete: HTMLElement = fixture.nativeElement.querySelector('.pgpt-section-editor__complete');
-    expect(complete).not.toBeNull();
-    expect(complete.textContent).toContain('Export to PDF');
-    expect(complete.textContent).toContain('Export to Word');
+    expect(nav).toHaveBeenCalled();
+    expect(nav.calls.mostRecent().args[0]).toEqual(['preview']);
   });
 
   it('the SoA section generates an AI-suggested schedule', () => {
@@ -106,19 +106,5 @@ describe('SectionEditorComponent', () => {
     const panel: HTMLElement = fixture.nativeElement.querySelector('.pgpt-section-editor__soa-suggestion');
     expect(panel).not.toBeNull();
     expect(panel.textContent).toContain('BCVA');
-  });
-
-  it('export buttons call the export service', () => {
-    const exporter = TestBed.inject(ProtocolExportService);
-    const pdf = spyOn(exporter, 'exportPdf');
-    const word = spyOn(exporter, 'exportWord');
-    authoring.setActive('s15');
-    authoring.sendToDraft();
-    render();
-    const complete: HTMLElement = fixture.nativeElement.querySelector('.pgpt-section-editor__complete');
-    complete.querySelector<HTMLButtonElement>('.pgpt-btn--primary')?.click();
-    complete.querySelector<HTMLButtonElement>('.pgpt-btn--secondary')?.click();
-    expect(pdf).toHaveBeenCalled();
-    expect(word).toHaveBeenCalled();
   });
 });

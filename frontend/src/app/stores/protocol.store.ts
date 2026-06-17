@@ -5,7 +5,7 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Observable, catchError, delay, map, of, pipe, switchMap, tap } from 'rxjs';
 import { environment } from '@env/environment';
 import { ApiResponse } from '@core/models/api-response.model';
-import { SECTION_FIXTURES } from '@core/dev/fixtures';
+import { SECTION_FIXTURES } from '@mock';
 import { ProtocolSection } from '@shared/types/protocol.model';
 
 interface ProtocolState {
@@ -39,9 +39,10 @@ function countWords(html: string): number {
 }
 
 function fetchSections(http: HttpClient, projectId: string): Observable<readonly ProtocolSection[]> {
-  if (!environment.production) {
+  if (environment.useMockData) {
     return of(SECTION_FIXTURES).pipe(delay(400));
   }
+  // TODO(backend): real endpoint — active when useMockData = false.
   return http
     .get<ApiResponse<ProtocolSection[]>>(`${environment.apiBaseUrl}/projects/${projectId}/sections`)
     .pipe(map((r) => r.data));

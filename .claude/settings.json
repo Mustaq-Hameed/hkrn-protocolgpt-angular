@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"auto-generate \\(Disease Overview\\): HTTP %{http_code} in %{time_total}s\\\\n\" -X POST http://127.0.0.1:8001/api/v1/generation/ui/auto-generate -H \"Content-Type: application/json\" -d '{\"disease_name\":\"Stargardt Disease\",\"phase\":\"Phase 2\",\"section_name\":\"1.1.1 Disease Overview\",\"target_area\":\"DISEASE_BACKGROUND\"}')",
+      "Bash(break)",
+      "Bash(git commit -q -m ' *)",
+      "Bash(grep -iE 'skip_keyvault|anthropic|port|host' __TRACKED_VAR__/.env)",
+      "Bash(./venv/Scripts/python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload)",
+      "Bash(npm start *)",
+      "Bash(py -0p)",
+      "Bash(rm -rf venv)",
+      "Bash(\"/c/Users/Mustaq Hameed/AppData/Local/Programs/Python/Python311/python\" -m venv venv)",
+      "Bash(./venv/Scripts/python.exe -m pip install --upgrade pip)",
+      "Bash(./venv/Scripts/python.exe -m pip install -r requirements.txt)",
+      "Bash(curl -s -o /dev/null -w \"backend /docs: %{http_code}\\\\n\" http://127.0.0.1:8000/docs)",
+      "Bash(curl -s -o /dev/null -w \"frontend 4200: %{http_code}\\\\n\" http://localhost:4200/)",
+      "Bash(npx ng *)",
+      "Bash(grep -niA3 \"cross-feature\\\\|feature boundary\\\\|import.*another feature\\\\|features must not\\\\|barrel\\\\|@features\" .claude/ARCH.md)",
+      "Bash(sed 's/\\\\x1b\\\\[[0-9;]*m//g' \"C:\\\\Users\\\\MUSTAQ~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-Mustaq-Hameed-OneDrive---Motivity-Labs-Desktop-Project-Hikarion-Protocol-GPT-01\\\\6f2f264f-8c62-4bbc-98e7-dd88cfe876e3\\\\tasks\\\\bj9a7v6du.output\" | grep -iE \"error|generation \\(complete|failed\\)|protocol-preview\" | tail -6)",
+      "Bash(sed 's/\\\\x1b\\\\[[0-9;]*m//g' \"C:\\\\Users\\\\MUSTAQ~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-Mustaq-Hameed-OneDrive---Motivity-Labs-Desktop-Project-Hikarion-Protocol-GPT-01\\\\6f2f264f-8c62-4bbc-98e7-dd88cfe876e3\\\\tasks\\\\bj9a7v6du.output\" | grep -iE \"error|generation \\(complete|failed\\)|template-create\" | tail -5)",
+      "Bash(sed 's/\\\\x1b\\\\[[0-9;]*m//g' \"C:\\\\Users\\\\MUSTAQ~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-Mustaq-Hameed-OneDrive---Motivity-Labs-Desktop-Project-Hikarion-Protocol-GPT-01\\\\6f2f264f-8c62-4bbc-98e7-dd88cfe876e3\\\\tasks\\\\bj9a7v6du.output\" | grep -iE \"generation \\(complete|failed\\)|error TS\" | tail -3)",
+      "Bash(npm run *)",
+      "Bash(node -e \"const fs=require\\('fs'\\);const t=fs.readFileSync\\('tsconfig.json','utf8'\\).replace\\(/\\\\/\\\\/.*$/gm,''\\).replace\\(/\\\\/\\\\*[\\\\s\\\\S]*?\\\\*\\\\//g,''\\);const j=JSON.parse\\(t\\);console.log\\(JSON.stringify\\(j.compilerOptions.paths,null,2\\)\\)\")",
+      "Bash(mv frontend/src/app/features/template-preview/data/template-preview.mock.ts frontend/src/app/mock/template-preview.mock.ts)",
+      "Bash(rmdir frontend/src/app/core/dev)",
+      "Bash(rm -rf backend)",
+      "Bash(echo \"exit:$?\")",
+      "PowerShell(Set-Location \"c:\\\\Users\\\\Mustaq Hameed\\\\OneDrive - Motivity Labs\\\\Desktop\\\\Project\\\\Hikarion\\\\Protocol-GPT_01\"; try { Remove-Item -Path backend -Recurse -Force -ErrorAction Stop; \"removed\" } catch { \"FAILED: $\\($_.Exception.Message\\)\" }; \"exists: $\\(Test-Path backend\\)\")",
+      "Bash(git check-ignore *)",
+      "Bash(stat -c '%y %n' dist frontend/dist)",
+      "Bash(rm -rf dist)",
+      "Bash(ls -d dist)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:4200/)",
+      "Bash(curl -s http://localhost:4200/)",
+      "Bash(sed 's/\\\\x1b\\\\[[0-9;]*m//g' \"C:\\\\Users\\\\MUSTAQ~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-Mustaq-Hameed-OneDrive---Motivity-Labs-Desktop-Project-Hikarion-Protocol-GPT-01\\\\6f2f264f-8c62-4bbc-98e7-dd88cfe876e3\\\\tasks\\\\bj9a7v6du.output\" 2>/dev/null | grep -iE \"generation \\(complete|failed\\)|error TS|auth\" | tail -4)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\MUSTAQ~1\\AppData\\Local\\Temp\\claude\\c--Users-Mustaq-Hameed-OneDrive---Motivity-Labs-Desktop-Project-Hikarion-Protocol-GPT-01\\6f2f264f-8c62-4bbc-98e7-dd88cfe876e3\\tasks"
+    ]
+  }
+}

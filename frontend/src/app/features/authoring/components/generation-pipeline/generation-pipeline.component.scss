@@ -1,0 +1,226 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+  flex: none;
+  position: relative;
+  z-index: var(--z-sticky);
+}
+
+.pgpt-pipe {
+  position: relative;
+  inline-size: 100%;
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  animation: pgpt-fade-in var(--duration-base) var(--ease-out);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+  }
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    flex: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--ai-accent), var(--ai-citation));
+    color: #fff;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--ai-accent) 40%, transparent);
+
+    &--done {
+      background: var(--success);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--success) 40%, transparent);
+    }
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+  }
+
+  &__badge-spin {
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-block-start-color: #fff;
+    animation: pgpt-spin 0.7s linear infinite;
+  }
+
+  &__title-wrap {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  &__title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+  }
+
+  &__sub {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 2px;
+    flex: none;
+  }
+
+  &__icon-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    &:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+    svg {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+  }
+
+  &__chevron {
+    transition: transform var(--duration-base) var(--ease-out);
+    &--up {
+      transform: rotate(180deg);
+    }
+  }
+
+  // --- Progress bar ---------------------------------------------------------
+  &__track {
+    block-size: 4px;
+    background: var(--surface-active);
+    overflow: hidden;
+  }
+
+  &__fill {
+    display: block;
+    block-size: 100%;
+    background: linear-gradient(90deg, var(--ai-accent), var(--color-teal));
+    transition: width var(--duration-slow) var(--ease-out);
+  }
+
+  // --- Checklist body (drops down from the bar) ----------------------------
+  &__body {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    max-block-size: 52vh;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface);
+    border-block-end: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    animation: pgpt-fade-in var(--duration-fast) var(--ease-out);
+    @include mx.custom-scrollbar;
+  }
+
+  &__group {
+    & + & {
+      margin-block-start: var(--space-3);
+    }
+  }
+
+  &__group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-secondary);
+  }
+
+  &__group-num {
+    display: grid;
+    place-items: center;
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
+    color: var(--brand-accent);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 3px var(--space-2) 3px 26px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+
+    &[data-status="running"] {
+      color: var(--text-primary);
+      background: color-mix(in srgb, var(--ai-accent) 8%, transparent);
+    }
+    &[data-status="done"] {
+      color: var(--text-secondary);
+    }
+  }
+
+  &__item-label {
+    @include mx.truncate;
+  }
+
+  &__status {
+    display: grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+  }
+
+  &__dot {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  &__spin {
+    inline-size: 13px;
+    block-size: 13px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    border-block-start-color: var(--ai-accent);
+    animation: pgpt-spin 0.7s linear infinite;
+  }
+
+  &__item[data-status="done"] &__status {
+    color: var(--success);
+  }
+  &__item[data-status="error"] &__status {
+    color: var(--danger);
+  }
+  &__status svg {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__spin,
+    &__badge-spin {
+      animation: none;
+    }
+  }
+}

@@ -165,6 +165,21 @@
   border: 1px solid var(--border);
 }
 
+// Phase pill — brand gradient border (navy → blue → teal) over a surface fill.
+// Scoped modifier: only chips explicitly tagged `--phase` get the gradient,
+// generic chips stay flat. Two-layer background paints the fill (padding-box)
+// and the gradient ring (border-box) without losing the pill radius.
+.pgpt-chip--phase {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(120deg, var(--color-navy) 0%, var(--color-blue) 55%, var(--color-teal) 100%) border-box;
+}
+
 // --- Toggle switch (boolean field) ------------------------------------------
 .pgpt-switch {
   position: relative;

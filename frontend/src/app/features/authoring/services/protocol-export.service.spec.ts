@@ -38,13 +38,18 @@ describe('ProtocolExportService', () => {
     expect(toc).toContain('Table of Contents');
     expect(toc).toContain('1. Introduction (Background &amp; Rationale)');
     expect(toc).toContain('15. References');
-    expect(toc).toContain('1.1 Disease Background'); // first-level subsection
+    expect(toc).toContain('Disease Overview'); // leaf subsection (matches the preview)
+  });
+
+  it('includes estimated page numbers in the table of contents when provided', () => {
+    const toc = service.tableOfContentsHtml(new Map([['s1', 3]]));
+    expect(toc).toContain('<span class="page">3</span>');
   });
 
   it('assembles the section body from authored content', () => {
-    authoring.setValue('1.1.1', '<p>Drafted overview.</p>');
+    authoring.setValue('1.1.1', 'Drafted overview.');
     const body = service.assembleBody();
-    expect(body).toContain('1. Introduction (Background &amp; Rationale)');
+    expect(body).toContain('Introduction (Background &amp; Rationale)');
     expect(body).toContain('Drafted overview.');
   });
 

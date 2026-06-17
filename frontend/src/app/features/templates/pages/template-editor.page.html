@@ -5,13 +5,14 @@
     eyebrow="Template editor"
     [description]="template()?.description ?? ''"
   >
+    <a actions [routerLink]="['/templates', id(), 'preview']" class="pgpt-btn pgpt-btn--secondary">Preview</a>
     <button actions type="button" class="pgpt-btn pgpt-btn--primary" (click)="save()">Save changes</button>
   </pgpt-page-header>
 
   @if (template(); as t) {
     <div class="pgpt-tpl-meta">
       <span class="pgpt-chip">{{ t.category }}</span>
-      <span class="pgpt-chip">{{ t.phase }}</span>
+      <span class="pgpt-chip pgpt-chip--phase">{{ t.phase }}</span>
       <span class="pgpt-chip pgpt-mono">{{ t.sectionCount }} sections</span>
       <span class="pgpt-chip pgpt-mono">v{{ t.version }}</span>
     </div>

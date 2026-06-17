@@ -5,7 +5,7 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Observable, catchError, delay, map, of, pipe, switchMap, tap } from 'rxjs';
 import { environment } from '@env/environment';
 import { ApiResponse } from '@core/models/api-response.model';
-import { PROJECT_FIXTURES } from '@core/dev/fixtures';
+import { PROJECT_FIXTURES } from '@mock';
 import { Project, ProjectStatus, ProtocolPhase } from '@shared/types/protocol.model';
 
 export type ProjectStatusFilter = ProjectStatus | 'all';
@@ -84,9 +84,10 @@ const initialState: ProjectState = {
 };
 
 function fetchProjects(http: HttpClient): Observable<readonly Project[]> {
-  if (!environment.production) {
+  if (environment.useMockData) {
     return of(PROJECT_FIXTURES).pipe(delay(450));
   }
+  // TODO(backend): real endpoint — active when useMockData = false.
   return http
     .get<ApiResponse<Project[]>>(`${environment.apiBaseUrl}/projects`)
     .pipe(map((r) => r.data));

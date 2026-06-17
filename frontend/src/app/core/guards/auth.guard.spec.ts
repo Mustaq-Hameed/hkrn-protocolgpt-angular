@@ -1,10 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import {
-  UrlTree,
-  RouterStateSnapshot,
-  ActivatedRouteSnapshot,
-  provideRouter,
-} from '@angular/router';
+import { RouterStateSnapshot, ActivatedRouteSnapshot, UrlTree, provideRouter } from '@angular/router';
 import { authGuard } from './auth.guard';
 import { AuthService } from '../services/auth.service';
 
@@ -14,7 +9,7 @@ function run(url: string): boolean | UrlTree {
   ) as boolean | UrlTree;
 }
 
-describe('authGuard', () => {
+describe('authGuard (login removed — auto-seeds a session)', () => {
   let auth: AuthService;
 
   beforeEach(() => {
@@ -22,14 +17,13 @@ describe('authGuard', () => {
     auth = TestBed.inject(AuthService);
   });
 
-  it('redirects unauthenticated users to login with returnUrl', () => {
-    const result = run('/projects');
-    expect(result instanceof UrlTree).toBe(true);
-    expect((result as UrlTree).toString()).toContain('/auth/login');
-    expect((result as UrlTree).toString()).toContain('returnUrl=%2Fprojects');
+  it('seeds a session and allows access when unauthenticated', () => {
+    expect(auth.isAuthenticated()).toBe(false);
+    expect(run('/dashboard')).toBe(true);
+    expect(auth.isAuthenticated()).toBe(true);
   });
 
-  it('allows authenticated users', () => {
+  it('allows access when already authenticated', () => {
     auth.setSession({
       accessToken: 't',
       expiresAt: Date.now() + 60_000,

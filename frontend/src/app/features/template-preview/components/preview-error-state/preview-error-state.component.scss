@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.pgpt-perror {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  max-inline-size: 420px;
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-6);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border-radius: var(--radius-lg);
+    background: var(--status-revoked-bg);
+    color: var(--status-revoked);
+    svg {
+      inline-size: 28px;
+      block-size: 28px;
+    }
+  }
+
+  &__message {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--space-3);
+  }
+}

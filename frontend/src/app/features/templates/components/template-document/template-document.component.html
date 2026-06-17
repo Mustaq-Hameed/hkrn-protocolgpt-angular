@@ -1,0 +1,88 @@
+<div class="pgpt-tdoc">
+  <!-- Cover page -->
+  <article class="pgpt-tdoc__page pgpt-tdoc__page--cover">
+    <div class="pgpt-tdoc__page-inner">
+      <div class="pgpt-tdoc__cover">
+        <span class="pgpt-tdoc__badge">Review</span>
+        <p class="pgpt-tdoc__eyebrow">Clinical Trial Protocol Template</p>
+        <h1 class="pgpt-tdoc__title">{{ title() }}</h1>
+        @if (description()) {
+          <p class="pgpt-tdoc__desc">{{ description() }}</p>
+        }
+
+        <dl class="pgpt-tdoc__cover-meta">
+          <div><dt>Sections</dt><dd>{{ totalSections }}</dd></div>
+          <div><dt>Version</dt><dd class="pgpt-mono">v{{ version() }}</dd></div>
+          <div><dt>Status</dt><dd>Review</dd></div>
+        </dl>
+
+        <p class="pgpt-tdoc__confidential">
+          Confidential Document — not for distribution without the sponsor's prior written consent.
+        </p>
+      </div>
+    </div>
+    <footer class="pgpt-tdoc__pagefoot">
+      <span class="pgpt-tdoc__pagefoot-doc">{{ title() }}</span>
+      <span>Page 1 of {{ totalPages }}</span>
+    </footer>
+  </article>
+
+  <!-- One page per section -->
+  @for (section of sections; track section.id; let i = $index) {
+    <article class="pgpt-tdoc__page">
+      <header class="pgpt-tdoc__pagehead">
+        <span class="pgpt-tdoc__pagehead-doc">{{ title() }}</span>
+        <span class="pgpt-tdoc__pagehead-conf">Confidential</span>
+      </header>
+
+      <div class="pgpt-tdoc__page-inner">
+        <section class="pgpt-tdoc__section">
+          <p class="pgpt-tdoc__crumb">
+            <span class="pgpt-tdoc__crumb-sec pgpt-mono">Sec {{ section.number }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            Section {{ i + 1 }} of {{ totalSections }}
+          </p>
+
+          <h2 class="pgpt-tdoc__h2">
+            <span class="pgpt-tdoc__num">{{ section.number }}.</span> {{ section.title }}
+          </h2>
+          @if (section.description) {
+            <p class="pgpt-tdoc__lead">{{ section.description }}</p>
+          }
+
+          @for (sub of section.subsections; track sub.id) {
+            <div class="pgpt-tdoc__sub">
+              @if (sub.title) {
+                <h3 class="pgpt-tdoc__h3">
+                  <span class="pgpt-tdoc__subnum">{{ sub.number }}</span> {{ sub.title }}
+                </h3>
+              }
+
+              @if (sub.children?.length) {
+                @for (child of sub.children ?? []; track child.id) {
+                  @if (child.title) {
+                    <h4 class="pgpt-tdoc__h4">
+                      <span class="pgpt-tdoc__subnum">{{ child.number }}</span> {{ child.title }}
+                    </h4>
+                  }
+                  <div class="pgpt-tdoc__lines" aria-hidden="true">
+                    <span></span><span></span><span class="pgpt-tdoc__lines--short"></span>
+                  </div>
+                }
+              } @else {
+                <div class="pgpt-tdoc__lines" aria-hidden="true">
+                  <span></span><span></span><span class="pgpt-tdoc__lines--short"></span>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      </div>
+
+      <footer class="pgpt-tdoc__pagefoot">
+        <span class="pgpt-mono">v{{ version() }}</span>
+        <span>Page {{ i + 2 }} of {{ totalPages }}</span>
+      </footer>
+    </article>
+  }
+</div>

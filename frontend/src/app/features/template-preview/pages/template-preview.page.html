@@ -1,0 +1,85 @@
+<div class="pgpt-tpreview">
+  <!-- Polite live region — announces publish state transitions to assistive tech. -->
+  <span class="pgpt-sr-only" role="status" aria-live="polite">{{ publishAnnouncement() }}</span>
+
+  @if (preview(); as p) {
+    <pgpt-preview-header
+      [name]="p.meta.name"
+      [status]="p.meta.status"
+      [version]="p.meta.version"
+      [updatedAt]="p.meta.updatedDate"
+      [publishing]="publishing()"
+      (back)="back()"
+      (publish)="requestPublish()"
+      (closePreview)="close()"
+    />
+
+    <main class="pgpt-tpreview__content" tabindex="-1">
+      @if (sections().length === 0) {
+        <pgpt-preview-empty-state />
+      } @else {
+        <pgpt-template-document
+          [title]="p.meta.name"
+          [version]="p.meta.version"
+          [description]="p.meta.description ?? ''"
+        />
+      }
+    </main>
+  } @else if (viewStatus() === 'error') {
+    <main class="pgpt-tpreview__content" tabindex="-1">
+      <pgpt-preview-error-state [message]="errorMessage()" (retry)="load()" (back)="back()" />
+    </main>
+  } @else {
+    <main class="pgpt-tpreview__content" tabindex="-1" aria-busy="true">
+      <pgpt-preview-skeleton />
+    </main>
+  }
+
+  <!-- Publish confirmation dialog (AC publish-integration) -->
+  @if (dialogOpen()) {
+    <button type="button" class="pgpt-tpreview__scrim" aria-label="Cancel publish" (click)="cancelPublish()"></button>
+    <div
+      class="pgpt-tpreview__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pgpt-publish-title"
+      tabindex="-1"
+      cdkTrapFocus
+      cdkTrapFocusAutoCapture
+      (keydown.escape)="cancelPublish()"
+    >
+      <h2 id="pgpt-publish-title" class="pgpt-tpreview__dialog-title">Publish this template?</h2>
+      <p class="pgpt-tpreview__dialog-body">
+        Publishing makes “{{ preview()?.meta?.name }}” available to authors. Its structure can’t be edited
+        once published.
+      </p>
+      @if (publishState() === 'failed') {
+        <p class="pgpt-tpreview__dialog-error" role="alert">Publish failed. Please try again.</p>
+      }
+      <div class="pgpt-tpreview__dialog-actions">
+        <button
+          type="button"
+          class="pgpt-btn pgpt-btn--ghost"
+          (click)="cancelPublish()"
+          [disabled]="publishing()"
+        >
+          Cancel
+        </button>
+        <button
+          cdkFocusInitial
+          type="button"
+          class="pgpt-btn pgpt-btn--primary"
+          (click)="confirmPublish()"
+          [disabled]="publishing()"
+        >
+          @if (publishing()) {
+            <span class="pgpt-tpreview__spinner" aria-hidden="true"></span>
+            Publishing…
+          } @else {
+            Publish
+          }
+        </button>
+      </div>
+    </div>
+  }
+</div>

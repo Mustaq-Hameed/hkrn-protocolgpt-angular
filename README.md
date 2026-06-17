@@ -8,12 +8,12 @@ historical trials.
 
 ## Repository structure
 
-This is a monorepo with two independent applications:
+Frontend-only repository (the FastAPI backend has been removed; the UI runs on
+mock data — see below).
 
 | Path        | Stack | Description |
 |-------------|-------|-------------|
 | [`frontend/`](frontend/) | Angular 21 | Single-page authoring UI — standalone components, signals, NgRx SignalStore, OnPush, SCSS BEM, strict TypeScript |
-| [`backend/`](backend/)   | Python FastAPI | API service — retrieval (FAISS), drafting, recommendations and Schedule-of-Activities generation |
 
 ## Frontend — Angular 21 SPA
 
@@ -32,38 +32,19 @@ Useful scripts (run from `frontend/`):
 | `npm test` | Unit tests (Karma/Jasmine) |
 | `npm run lint` | ESLint |
 
-The frontend calls the backend API at `http://localhost:8001/api/v1`.
+## Running without a backend (mock data)
 
-## Backend — FastAPI (Python 3.11)
+The app runs **entirely on mock/dummy data** — no backend required. Every store
+and service reads from a single folder, [`frontend/src/app/mock/`](frontend/src/app/mock/),
+gated behind the `useMockData` flag in `src/environments/*.ts` (`true` for
+dev/qa/uat). The original HTTP calls remain as a dormant integration seam,
+marked with `TODO(backend)`.
 
-```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1        # Windows PowerShell  (bash: source .venv/bin/activate)
-pip install -r requirements.txt
-uvicorn backend.main:app --host 127.0.0.1 --port 8001
-```
-
-API docs (dev): `http://localhost:8001/docs`
-
-### Configuration & secrets
-
-Backend configuration lives in `backend/.env` (git-ignored — never commit it).
-The Claude API key is fetched at runtime from **Azure Key Vault**
-(`hkrn-ai-ml-keyvault`, secret `prod-claude-api-key`) via `DefaultAzureCredential`,
-so run `az login` first.
-
-To bypass Key Vault for local development, set in `backend/.env`:
-
-```env
-SKIP_KEYVAULT=true
-ANTHROPIC_API_KEY=sk-ant-...
-```
-
-Embeddings run locally (HuggingFace `all-MiniLM-L6-v2` + `faiss-cpu`) — no API key required.
+To integrate a real backend later: flip `useMockData` to `false`, point
+`apiBaseUrl` at the service, re-enable the `TODO(backend)` calls, and delete the
+`mock/` folder. See [`frontend/src/app/mock/README.md`](frontend/src/app/mock/README.md).
 
 ## Notes
 
-- `node_modules/`, `dist/`, virtualenvs, logs and all `.env` files are git-ignored
-  (see the root `.gitignore` and `frontend/.gitignore`).
-- The reference protocol corpus ships under `backend/data/`.
+- `node_modules/`, `dist/` and all `.env` files are git-ignored (see the root
+  `.gitignore` and `frontend/.gitignore`).

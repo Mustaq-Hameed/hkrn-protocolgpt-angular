@@ -1,6 +1,6 @@
 <div class="pgpt-page">
   <pgpt-page-header
-    heading="Projects"
+    heading="Protocols"
     eyebrow="Workspace"
     description="Every clinical protocol in your tenant. Search, filter and open in Protocol Studio."
   >
@@ -19,7 +19,7 @@
       [value]="query()"
       (valueChange)="onQuery($event)"
       placeholder="Search by title, code or indication…"
-      ariaLabel="Search projects"
+      ariaLabel="Search protocols"
     />
 
     <div class="pgpt-projects__toolbar-right">
@@ -106,7 +106,7 @@
           <button type="button" class="pgpt-projects__row" (click)="open(project)">
             <span class="pgpt-projects__row-code pgpt-mono">{{ project.code }}</span>
             <span class="pgpt-projects__row-title">{{ project.title }}</span>
-            <span class="pgpt-projects__row-phase pgpt-chip">{{ project.phase }}</span>
+            <span class="pgpt-projects__row-phase pgpt-chip pgpt-chip--phase">{{ project.phase }}</span>
             <pgpt-status-badge [status]="project.status" />
             <span class="pgpt-projects__row-progress pgpt-mono">{{ project.progress }}%</span>
           </button>

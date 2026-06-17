@@ -19,7 +19,9 @@
     padding: var(--space-3) var(--space-5);
     border-block-end: 1px solid var(--border);
     background: var(--surface);
+    box-shadow: var(--shadow-xs);
     flex: none;
+    z-index: var(--z-sticky);
   }
 
   &__context {
@@ -62,8 +64,9 @@
   }
 
   &__project {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
     @include mx.truncate;
   }
 

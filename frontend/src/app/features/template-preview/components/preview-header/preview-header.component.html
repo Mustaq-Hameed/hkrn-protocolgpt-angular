@@ -1,0 +1,31 @@
+<header class="pgpt-pheader">
+  <div class="pgpt-pheader__lead">
+    <button type="button" class="pgpt-pheader__back" (click)="back.emit()" aria-label="Back to template editor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <div class="pgpt-pheader__id">
+      <p class="pgpt-pheader__eyebrow">Template preview</p>
+      <h1 class="pgpt-pheader__name">{{ name() }}</h1>
+    </div>
+  </div>
+
+  <div class="pgpt-pheader__meta">
+    <pgpt-status-badge [status]="status()" />
+    <pgpt-version-indicator [version]="version()" [draft]="isDraft()" />
+    <span class="pgpt-pheader__updated">Updated {{ updatedAt() | relativeDate }}</span>
+  </div>
+
+  <div class="pgpt-pheader__actions">
+    <button type="button" class="pgpt-btn pgpt-btn--ghost" (click)="closePreview.emit()">Close</button>
+    <button
+      type="button"
+      class="pgpt-btn pgpt-btn--primary"
+      (click)="publish.emit()"
+      [disabled]="publishing()"
+    >
+      {{ publishing() ? 'Publishing…' : 'Publish' }}
+    </button>
+  </div>
+</header>

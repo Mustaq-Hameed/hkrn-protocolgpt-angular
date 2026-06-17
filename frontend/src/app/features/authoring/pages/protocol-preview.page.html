@@ -1,0 +1,165 @@
+@let d = doc();
+
+<div class="pgpt-pdoc">
+  <!-- Sticky action bar -->
+  <header class="pgpt-pdoc__bar">
+    <div class="pgpt-pdoc__bar-lead">
+      <button type="button" class="pgpt-pdoc__back" (click)="back()" aria-label="Back to Protocol Studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <div class="pgpt-pdoc__bar-titles">
+        <p class="pgpt-pdoc__eyebrow">Protocol Preview</p>
+        <h1 class="pgpt-pdoc__bar-title">{{ d.title }}</h1>
+      </div>
+    </div>
+
+    <div class="pgpt-pdoc__bar-actions">
+      <span class="pgpt-pdoc__progress" aria-hidden="true">{{ draftedCount() }}/{{ totalCount() }} drafted</span>
+
+      <div class="pgpt-pdoc__export">
+        <button
+          type="button"
+          class="pgpt-btn pgpt-btn--secondary pgpt-pdoc__export-btn"
+          (click)="toggleExportMenu()"
+          [attr.aria-expanded]="exportMenuOpen()"
+          aria-haspopup="menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+          Export
+          <svg class="pgpt-pdoc__caret" [class.pgpt-pdoc__caret--open]="exportMenuOpen()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+
+        @if (exportMenuOpen()) {
+          <button type="button" class="pgpt-pdoc__export-backdrop" aria-label="Close export menu" (click)="closeExportMenu()"></button>
+          <div class="pgpt-pdoc__menu" role="menu" tabindex="-1" (keydown.escape)="closeExportMenu()">
+            <button type="button" class="pgpt-pdoc__menu-item" role="menuitem" (click)="exportPdf()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6" /><path d="M9 15h6M12 12v6" /></svg>
+              <span class="pgpt-pdoc__menu-text">
+                <span class="pgpt-pdoc__menu-label">PDF document</span>
+                <span class="pgpt-pdoc__menu-hint">Print-ready, paginated</span>
+              </span>
+            </button>
+            <button type="button" class="pgpt-pdoc__menu-item" role="menuitem" (click)="exportWord()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 13l1.5 5 1.5-3.5L12.5 18 14 13" /></svg>
+              <span class="pgpt-pdoc__menu-text">
+                <span class="pgpt-pdoc__menu-label">Word document</span>
+                <span class="pgpt-pdoc__menu-hint">Editable .doc</span>
+              </span>
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (reviewers().length > 0) {
+        <span class="pgpt-pdoc__reviewers" [title]="'Routed to ' + reviewers().length + ' reviewer(s)'">
+          @for (r of reviewers(); track r.id) {
+            <span class="pgpt-pdoc__reviewer-avatar" [attr.title]="r.name + ' · ' + r.role">{{ r.initials }}</span>
+          }
+        </span>
+      }
+
+      <button
+        type="button"
+        class="pgpt-btn pgpt-btn--primary pgpt-pdoc__submit"
+        [class.pgpt-pdoc__submit--done]="submitted()"
+        [disabled]="submitted()"
+        (click)="submit()"
+      >
+        @if (submitted()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          Submitted for review
+        } @else {
+          Review
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M21 12a9 9 0 1 1-6.2-8.5" /></svg>
+        }
+      </button>
+    </div>
+  </header>
+
+  <!-- Document canvas -->
+  <div class="pgpt-pdoc__canvas">
+    <article #sheet class="pgpt-pdoc__sheet">
+      <!-- Title page -->
+      <section class="pgpt-pdoc__title-page">
+        <p class="pgpt-pdoc__doc-eyebrow">Clinical Trial Protocol</p>
+        <h2 class="pgpt-pdoc__doc-title">{{ d.title }}</h2>
+        @if (d.metaRows.length > 0) {
+          <table class="pgpt-pdoc__meta">
+            <tbody>
+              @for (row of d.metaRows; track row.label) {
+                <tr>
+                  <td class="pgpt-pdoc__meta-k">{{ row.label }}</td>
+                  <td class="pgpt-pdoc__meta-v">{{ row.value }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+        <p class="pgpt-pdoc__confidential">
+          Confidential — this document contains confidential information and may not be disclosed
+          without the prior written consent of the sponsor.
+        </p>
+      </section>
+
+      <!-- Table of contents -->
+      <section class="pgpt-pdoc__toc">
+        <h3 class="pgpt-pdoc__toc-title">Table of Contents</h3>
+        <ul class="pgpt-pdoc__toc-list">
+          @for (section of d.sections; track section.id) {
+            <li>
+              <button type="button" class="pgpt-pdoc__toc-row pgpt-pdoc__toc-row--section" (click)="goToAnchor(section.id)">
+                <span class="pgpt-pdoc__toc-label">{{ section.number }}. {{ section.title }}</span>
+                <span class="pgpt-pdoc__toc-dots" aria-hidden="true"></span>
+                <span class="pgpt-pdoc__toc-page">{{ pageOf(section.id) ?? '·' }}</span>
+              </button>
+            </li>
+            @for (sub of section.subsections; track sub.id) {
+              @if (sub.title) {
+                <li>
+                  <button type="button" class="pgpt-pdoc__toc-row pgpt-pdoc__toc-row--sub" (click)="goToAnchor(sub.id)">
+                    <span class="pgpt-pdoc__toc-label">
+                      @if (sub.number) {
+                        <span class="pgpt-pdoc__toc-num">{{ sub.number }}</span>
+                      }
+                      {{ sub.title }}
+                    </span>
+                    <span class="pgpt-pdoc__toc-dots" aria-hidden="true"></span>
+                    <span class="pgpt-pdoc__toc-page">{{ pageOf(sub.id) ?? '·' }}</span>
+                  </button>
+                </li>
+              }
+            }
+          }
+        </ul>
+      </section>
+
+      <!-- Body -->
+      <section class="pgpt-pdoc__body">
+        @for (section of d.sections; track section.id) {
+          <section class="pgpt-pdoc__section">
+            <h2 [id]="'doc-' + section.id" [attr.data-page-anchor]="section.id" class="pgpt-pdoc__h2">
+              <span class="pgpt-pdoc__h2-num">{{ section.number }}</span>
+              {{ section.title }}
+            </h2>
+
+            @for (sub of section.subsections; track sub.id) {
+              <div class="pgpt-pdoc__sub">
+                <h3 [id]="'doc-' + sub.id" [attr.data-page-anchor]="sub.id" class="pgpt-pdoc__h3">
+                  @if (sub.number) {
+                    <span class="pgpt-pdoc__h3-num">{{ sub.number }}</span>
+                  }
+                  {{ sub.title }}
+                </h3>
+                @if (sub.drafted) {
+                  <p class="pgpt-pdoc__content">{{ sub.content }}</p>
+                } @else {
+                  <p class="pgpt-pdoc__undrafted">Not yet drafted.</p>
+                }
+              </div>
+            }
+          </section>
+        }
+      </section>
+    </article>
+  </div>
+</div>

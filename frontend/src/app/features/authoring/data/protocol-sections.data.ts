@@ -16,21 +16,19 @@ const repeater = (
 ): FieldDef => ({ id, label, type: 'repeater', rowFields, repeaterStyle });
 
 /** Subsection holding fields. */
-const sub = (number: string, title: string, fields: readonly FieldDef[], complianceNote?: string): SubsectionDef => ({
+const sub = (number: string, title: string, fields: readonly FieldDef[]): SubsectionDef => ({
   id: number,
   number,
   title,
   fields,
-  complianceNote,
 });
 /** Rich-text-only subsection ("X — [rich_text]"). */
-const rsub = (number: string, title: string, description?: string, complianceNote?: string): SubsectionDef => ({
+const rsub = (number: string, title: string, description?: string): SubsectionDef => ({
   id: number,
   number,
   title,
   description,
   fields: [rt(`${number}.v`, title)],
-  complianceNote,
 });
 /** Parent label that only renders nested children. */
 const parent = (number: string, title: string, children: readonly SubsectionDef[]): SubsectionDef => ({
@@ -137,7 +135,7 @@ const NUMBERED: readonly ProtocolSectionDef[] = [
         rsub('2.3.3', 'Quality of Life'),
       ]),
       parent('2.4', 'Endpoints', [
-        rsub('2.4.1', 'Primary Endpoint', undefined, 'Per ICH E9(R1), specify the estimand (population, variable, intercurrent-event handling, summary measure).'),
+        rsub('2.4.1', 'Primary Endpoint'),
         rsub('2.4.2', 'Key Secondary Endpoints'),
         rsub('2.4.3', 'Secondary Endpoints'),
         rsub('2.4.4', 'Exploratory Endpoints'),
@@ -249,12 +247,9 @@ const NUMBERED: readonly ProtocolSectionDef[] = [
     title: 'Study Population',
     description: 'Eligibility criteria, restrictions, and withdrawal provisions.',
     subsections: [
-      sub(
-        '4.1',
-        'Inclusion Criteria',
-        [repeater('4.1.criteria', 'Inclusion Criteria', [ta('criterion', 'Criterion')], 'numbered')],
-        'Criteria must be objective, verifiable, and consistent with the analysis populations (ICH E6(R3)).',
-      ),
+      sub('4.1', 'Inclusion Criteria', [
+        repeater('4.1.criteria', 'Inclusion Criteria', [ta('criterion', 'Criterion')], 'numbered'),
+      ]),
       sub('4.2', 'Exclusion Criteria', [
         repeater('4.2.criteria', 'Exclusion Criteria', [ta('criterion', 'Criterion')], 'numbered'),
       ]),
@@ -395,13 +390,13 @@ const NUMBERED: readonly ProtocolSectionDef[] = [
     subsections: [
       parent('9.1', 'Safety Definitions', [
         rsub('9.1.1', 'Adverse Event (AE) Definition'),
-        rsub('9.1.2', 'Serious Adverse Event (SAE) Definition', undefined, 'SAE criteria must align with ICH E2A; confirm 24-hour sponsor notification timelines.'),
+        rsub('9.1.2', 'Serious Adverse Event (SAE) Definition'),
         rsub('9.1.3', 'SUSAR Definition'),
         rsub('9.1.4', 'Dose-Limiting Toxicity (DLT) Definition'),
       ]),
       rsub('9.2', 'Severity Assessment', 'CTCAE grading.'),
       rsub('9.3', 'Causality Assessment'),
-      rsub('9.5', 'SAE Reporting Procedures', undefined, 'Expedited reporting timelines (7/15-day) must be specified per ICH E2A.'),
+      rsub('9.5', 'SAE Reporting Procedures'),
       parent('9.11', 'Safety Monitoring', [
         rsub('9.11.1', 'Laboratory Monitoring'),
         rsub('9.11.2', 'ECG Monitoring'),
@@ -424,7 +419,7 @@ const NUMBERED: readonly ProtocolSectionDef[] = [
       ]),
       parent('10.3', 'Sample Size Determination', [
         rsub('10.3.1', 'Assumptions'),
-        rsub('10.3.2', 'Power Calculations', undefined, 'State the target power, alpha, effect size, and dropout assumptions explicitly.'),
+        rsub('10.3.2', 'Power Calculations'),
       ]),
       rsub('10.4', 'Primary Efficacy Analysis'),
       parent('10.12', 'Missing Data Handling', [

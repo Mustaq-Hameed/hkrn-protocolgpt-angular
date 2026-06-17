@@ -31,6 +31,7 @@ describe('ProjectCreatePage', () => {
     const projects = TestBed.inject(ProjectStore);
     const authoring = TestBed.inject(AuthoringStore);
     fixture.componentInstance['form'].setValue({
+      templateId: '',
       title: 'Adjuvant Olaparib in Pancreatic Carcinoma',
       productName: 'Olaparib',
       indication: 'Pancreatic Carcinoma',
@@ -38,6 +39,7 @@ describe('ProjectCreatePage', () => {
       therapeuticArea: 'Oncology',
       sponsor: 'Karithera',
     });
+    fixture.componentInstance['toggleReviewer']('rv-mara'); // reviewers are mandatory
     fixture.nativeElement.querySelector('button[type="submit"]').click();
 
     // Project created (code auto-generated).
@@ -48,6 +50,9 @@ describe('ProjectCreatePage', () => {
     expect(authoring.values()['si.studyPhase']).toBe('Phase 3');
     // Structure unlocked + studio opened.
     expect(authoring.structureCreated()).toBe(true);
-    expect(nav).toHaveBeenCalledWith(['/protocol-studio', jasmine.any(String)]);
+    expect(nav).toHaveBeenCalledWith(
+      ['/protocol-studio', jasmine.any(String)],
+      { queryParams: { generate: 1 } },
+    );
   });
 });

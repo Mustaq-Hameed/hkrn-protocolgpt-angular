@@ -1,0 +1,79 @@
+@let s = section();
+
+<section class="pgpt-psection" [class.pgpt-psection--open]="!collapsed()">
+  <header class="pgpt-psection__head">
+    <button
+      type="button"
+      class="pgpt-psection__toggle"
+      (click)="toggle()"
+      [attr.aria-expanded]="!collapsed()"
+      [attr.aria-controls]="bodyId()"
+    >
+      <span class="pgpt-psection__number pgpt-mono" aria-hidden="true">{{ seq() }}</span>
+      <span class="pgpt-psection__titles">
+        <span class="pgpt-psection__title">{{ s.title }}</span>
+        @if (s.description) {
+          <span class="pgpt-psection__desc">{{ s.description }}</span>
+        }
+      </span>
+      @if (groupCount() > 0) {
+        <span class="pgpt-psection__summary" aria-hidden="true">
+          <span class="pgpt-psection__count">{{ groupCount() }} subsections</span>
+          <span class="pgpt-psection__count pgpt-psection__count--fields">{{ fieldCount() }} fields</span>
+        </span>
+      }
+      <span class="pgpt-psection__chevron-wrap" [class.pgpt-psection__chevron-wrap--open]="!collapsed()">
+        <svg
+          class="pgpt-psection__chevron"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
+    </button>
+  </header>
+
+  @if (!collapsed()) {
+    <div class="pgpt-psection__body" [id]="bodyId()">
+      @if (isEmpty()) {
+        <p class="pgpt-psection__empty">No fields configured.</p>
+      } @else {
+        @if (fields().length > 0) {
+          <div class="pgpt-psection__grid" [class.pgpt-psection__grid--2]="columns() === 2">
+            @for (f of fields(); track f.id) {
+              <div class="pgpt-psection__cell" [class.pgpt-psection__cell--span2]="fullWidth(f)">
+                <pgpt-preview-field-renderer [field]="f" />
+              </div>
+            }
+          </div>
+        }
+
+        @for (g of groups(); track g.id) {
+          @if (g.fields.length > 0) {
+            <div class="pgpt-psection__group">
+              @if (g.name) {
+                <div class="pgpt-psection__group-head">
+                  @if (g.num) {
+                    <span class="pgpt-psection__group-num pgpt-mono">{{ g.num }}</span>
+                  }
+                  <h4 class="pgpt-psection__group-title">{{ g.name }}</h4>
+                </div>
+              }
+              @if (g.description) {
+                <p class="pgpt-psection__group-desc">{{ g.description }}</p>
+              }
+              <div class="pgpt-psection__grid" [class.pgpt-psection__grid--2]="g.columns === 2">
+                @for (f of g.fields; track f.id) {
+                  <div class="pgpt-psection__cell" [class.pgpt-psection__cell--span2]="fullWidth(f)">
+                    <pgpt-preview-field-renderer [field]="f" />
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+  }
+</section>

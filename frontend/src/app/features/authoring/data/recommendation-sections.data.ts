@@ -30,10 +30,16 @@ export const RECOMMENDATION_SUBSECTION_IDS: ReadonlySet<string> = new Set<string
   '9.11.1', '9.11.2', '9.11.3', '9.11.4',
   // 10 Statistical Methods (all decision-making)
   '10.2.1', '10.2.2', '10.2.3', '10.2.4', '10.3.1', '10.3.2', '10.4', '10.12.1', '10.12.2', '10.13',
+  // 11 Ethical and Regulatory Considerations
+  '11.1', '11.3', '11.5', '11.8',
+  // 12 Data Handling and Record Keeping
+  '12.1', '12.3', '12.6',
   // 13 Quality Management and Quality Assurance
   '13.1', '13.2', '13.4',
   // 14 Administrative — committees, amendments, termination
   '14.4.1', '14.4.2', '14.4.3', '14.5', '14.9',
+  // 15 References
+  '15.1', '15.2', '15.3',
 ]);
 
 /** True when a subsection surfaces recommendations (decision-making content). */

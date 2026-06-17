@@ -15,7 +15,13 @@ describe('recommendation-sections mapping', () => {
     expect(isRecommendationSubsection('1.1.1')).toBe(false); // Disease Overview
     expect(isRecommendationSubsection('1.2.2')).toBe(false); // Mechanism of Action
     expect(isRecommendationSubsection('9.1.1')).toBe(false); // AE Definition
-    expect(isRecommendationSubsection('15.1')).toBe(false); // Scientific References
+    expect(isRecommendationSubsection('1.2.1')).toBe(false); // Product Description
+  });
+
+  it('enables Ethics, Data Handling and References subsections', () => {
+    expect(isRecommendationSubsection('11.1')).toBe(true); // Declaration of Helsinki
+    expect(isRecommendationSubsection('12.3')).toBe(true); // Electronic Data Capture
+    expect(isRecommendationSubsection('15.1')).toBe(true); // Scientific References
   });
 
   it('flags sections that contain decision-making subsections', () => {
@@ -23,9 +29,9 @@ describe('recommendation-sections mapping', () => {
     expect(sectionHasRecommendations(section('s1'))).toBe(true); // mixed (1.3/1.4)
   });
 
-  it('flags fully descriptive sections as having no recommendations', () => {
-    expect(sectionHasRecommendations(section('s11'))).toBe(false); // Ethics
-    expect(sectionHasRecommendations(section('s12'))).toBe(false); // Data Handling
-    expect(sectionHasRecommendations(section('s15'))).toBe(false); // References
+  it('flags Ethics, Data Handling and References sections as having recommendations', () => {
+    expect(sectionHasRecommendations(section('s11'))).toBe(true); // Ethics
+    expect(sectionHasRecommendations(section('s12'))).toBe(true); // Data Handling
+    expect(sectionHasRecommendations(section('s15'))).toBe(true); // References
   });
 });

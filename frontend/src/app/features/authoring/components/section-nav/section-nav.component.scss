@@ -107,15 +107,29 @@
     border-radius: var(--radius-md);
     text-align: start;
     color: var(--text-secondary);
-    transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
     &:hover {
       background: var(--surface-hover);
       color: var(--text-primary);
     }
     &--active {
-      background: var(--surface-active);
+      background: color-mix(in srgb, var(--brand-accent) 10%, var(--surface-hover));
       color: var(--text-primary);
-      font-weight: var(--font-weight-medium);
+      font-weight: var(--font-weight-semibold);
+
+      // Accent rail marking the active section.
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 6px;
+        inset-inline-start: 0;
+        inline-size: 3px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(var(--brand), var(--brand-accent));
+      }
     }
     &--fm {
       padding-inline-start: var(--space-3);
@@ -123,6 +137,8 @@
     &--locked {
       opacity: 0.5;
       cursor: not-allowed;
+      // Purple ring — instant "section locked" regulatory cue.
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-locked) 40%, transparent);
       &:hover {
         background: transparent;
         color: var(--text-secondary);
@@ -130,11 +146,33 @@
     }
   }
 
+  // --- Compliance glow ------------------------------------------------------
+  // The one signature element: each section item carries a 1px ring + soft glow
+  // in its status colour so regulatory state reads at a glance. Draft stays
+  // clean (no rule → no glow). Driven entirely off the existing status-dot /
+  // --locked classes via :has(), so no template bindings change. Motion (the
+  // generating pulse) is covered by the global prefers-reduced-motion block.
+  &__item:has(.pgpt-section-nav__dot--approved) {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--status-approved) 42%, transparent),
+      0 1px 7px color-mix(in srgb, var(--status-approved) 20%, transparent);
+  }
+  &__item:has(.pgpt-section-nav__dot--in_review) {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--status-review) 44%, transparent),
+      0 1px 7px color-mix(in srgb, var(--status-review) 20%, transparent);
+  }
+  &__item:has(.pgpt-section-nav__dot--generating) {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--status-generating) 48%, transparent),
+      0 1px 8px color-mix(in srgb, var(--status-generating) 26%, transparent);
+  }
+
   &__locked-hint {
     padding: 0 var(--space-3) var(--space-2);
     font-size: var(--text-xs);
     color: var(--text-tertiary);
-    line-height: var(--line-height-snug);
+    line-height: var(--leading-snug);
   }
 
   &__icon {
@@ -146,8 +184,16 @@
     border-radius: var(--radius-sm);
     background: var(--surface-sunken);
     font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     color: var(--text-secondary);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  &__item--active &__icon {
+    background: linear-gradient(135deg, var(--brand), var(--brand-accent));
+    color: #fff;
   }
 
   &__label {
@@ -182,6 +228,20 @@
     }
     &--approved {
       background: var(--status-approved);
+    }
+    &--locked {
+      background: var(--status-locked);
+    }
+    &--generating {
+      background: var(--status-generating);
+      // Live pulse while AI is generating this section.
+      animation: pgpt-pulse 1.4s var(--ease-in-out) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__dot--generating {
+      animation: none;
     }
   }
 

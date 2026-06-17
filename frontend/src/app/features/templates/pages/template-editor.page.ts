@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TemplateStore } from '@stores/template.store';
 import { NotificationService } from '@core/services/notification.service';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
@@ -18,7 +19,7 @@ const OUTLINE = [
 @Component({
   selector: 'pgpt-template-editor-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeaderComponent],
+  imports: [PageHeaderComponent, RouterLink],
   templateUrl: './template-editor.page.html',
   styleUrl: './template-editor.page.scss',
 })

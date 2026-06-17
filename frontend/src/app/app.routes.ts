@@ -5,19 +5,14 @@ import { roleGuard } from './core/guards/role.guard';
 /**
  * Top-level routing. Every feature is lazy-loaded (ARCH.md Rule 6.1.6).
  *
- * The authenticated app lives under the Shell layout (gated by `authGuard`);
- * `/auth/*` renders outside the shell. Per-route role/part11 gating is applied
- * inside the relevant feature route files.
+ * The app lives under the Shell layout. `authGuard` seeds a local session so the
+ * app opens straight into the dashboard (the login flow has been removed).
  *
  * PROJECT_SPEC feature mapping:
  *   /protocol-studio → features/authoring
  *   /ai-review       → features/ai-generation
  */
 export const routes: Routes = [
-  {
-    path: 'auth',
-    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
-  },
   {
     path: '',
     canActivate: [authGuard],

@@ -30,10 +30,24 @@ describe('TemplateCardComponent', () => {
     expect(el.querySelector('.pgpt-template-card__featured')).not.toBeNull();
   });
 
-  it('emits use when the action is clicked', () => {
-    let used: ProtocolTemplate | undefined;
-    fixture.componentInstance.use.subscribe((t) => (used = t));
-    fixture.nativeElement.querySelector('.pgpt-btn').click();
-    expect(used?.id).toBe('t-1');
+  it('emits preview when the preview action is clicked', () => {
+    let previewed: ProtocolTemplate | undefined;
+    fixture.componentInstance.preview.subscribe((t) => (previewed = t));
+    fixture.nativeElement.querySelector('.pgpt-template-card__actions .pgpt-btn').click();
+    expect(previewed?.id).toBe('t-1');
+  });
+
+  it('hides delete for built-in templates and shows + emits it for custom ones', () => {
+    // Built-in id (not "custom-") → no delete button.
+    expect(fixture.nativeElement.querySelector('.pgpt-template-card__delete')).toBeNull();
+
+    let removed: ProtocolTemplate | undefined;
+    fixture.componentInstance.remove.subscribe((t) => (removed = t));
+    fixture.componentRef.setInput('template', { ...TEMPLATE, id: 'custom-my-tpl', featured: false });
+    fixture.detectChanges();
+    const del: HTMLButtonElement = fixture.nativeElement.querySelector('.pgpt-template-card__delete');
+    expect(del).not.toBeNull();
+    del.click();
+    expect(removed?.id).toBe('custom-my-tpl');
   });
 });

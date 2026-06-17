@@ -1,0 +1,47 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+}
+
+.pgpt-pskel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  &__section {
+    @include mx.card;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  &__head-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+
+    @include mx.respond-to("md") {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

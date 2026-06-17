@@ -5,9 +5,45 @@
         <path d="M12 3l2.09 4.26L19 8.27l-3.5 3.41.83 4.82L12 14.77l-4.33 1.93.83-4.82L5 8.27l4.91-1.01L12 3Z" />
       </svg>
     </span>
-    <h2 class="pgpt-recop__title">AI Recommendations</h2>
+    <span class="pgpt-recop__head-text">
+      <h2 class="pgpt-recop__title">AI Recommendations</h2>
+      <span class="pgpt-recop__subtitle">Grounded in comparable trials</span>
+    </span>
+    @if (hasItems()) {
+      <span class="pgpt-recop__count" aria-hidden="true">{{ items().length }}</span>
+    }
   </header>
 
+  <div class="pgpt-recop__tabs" role="tablist">
+    <button
+      type="button"
+      class="pgpt-recop__tab"
+      [class.pgpt-recop__tab--active]="tab() === 'recommendations'"
+      role="tab"
+      [attr.aria-selected]="tab() === 'recommendations'"
+      (click)="setTab('recommendations')"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.09 4.26L19 8.27l-3.5 3.41.83 4.82L12 14.77l-4.33 1.93.83-4.82L5 8.27l4.91-1.01L12 3Z" /></svg>
+      Recommendations
+    </button>
+    <button
+      type="button"
+      class="pgpt-recop__tab"
+      [class.pgpt-recop__tab--active]="tab() === 'chat'"
+      role="tab"
+      [attr.aria-selected]="tab() === 'chat'"
+      (click)="setTab('chat')"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></svg>
+      Ask Kari
+    </button>
+  </div>
+
+  @if (tab() === 'chat') {
+    <div class="pgpt-recop__chat">
+      <pgpt-ai-chat-panel />
+    </div>
+  } @else {
   <div class="pgpt-recop__reco" aria-live="polite">
     @if (generating()) {
       <div class="pgpt-recop__loading" role="status">
@@ -28,21 +64,31 @@
                 [checked]="selectedIndex() === i"
                 (change)="onSelect(i)"
               />
+              <span class="pgpt-recop__rank" aria-hidden="true">{{ i + 1 }}</span>
               <span class="pgpt-recop__option-body">
                 <span class="pgpt-recop__option-text">{{ item.value }}</span>
                 @if (item.recommendation_type || item.frequency || item.supporting_protocols?.length) {
-                  <span class="pgpt-recop__source">
+                  <span class="pgpt-recop__chips">
                     @if (item.recommendation_type) {
-                      <span class="pgpt-recop__source-type">{{ item.recommendation_type }}</span>
+                      <span class="pgpt-recop__chip pgpt-recop__chip--type">{{ item.recommendation_type }}</span>
                     }
                     @if (item.frequency) {
-                      · seen in {{ item.frequency }} protocols
+                      <span class="pgpt-recop__chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m7 14 4-4 4 4 4-6" /></svg>
+                        {{ item.frequency }} protocols
+                      </span>
                     }
                     @if (item.supporting_protocols?.length) {
-                      · {{ item.supporting_protocols!.length }} sources
+                      <span class="pgpt-recop__chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" /><path d="M14 2v6h6" /></svg>
+                        {{ item.supporting_protocols!.length }} sources
+                      </span>
                     }
                   </span>
                 }
+              </span>
+              <span class="pgpt-recop__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
               </span>
             </label>
           </li>
@@ -55,7 +101,7 @@
         (click)="onRegenerate()"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-        {{ regenerating() ? 'Regenerating…' : 'Regenerate' }}
+        {{ regenerating() ? 'Regenerating…' : 'Regenerate from selection' }}
       </button>
     } @else if (descriptive()) {
       <div class="pgpt-recop__empty">
@@ -64,7 +110,7 @@
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M9 13h6M9 17h6" />
           </svg>
         </span>
-        <p>
+        <p class="pgpt-recop__empty-text">
           @if (subsectionTitle()) {
             <strong>{{ subsectionTitle() }}</strong> is descriptive content.
           } @else {
@@ -80,14 +126,12 @@
             <path d="M12 3l2.09 4.26L19 8.27l-3.5 3.41.83 4.82L12 14.77l-4.33 1.93.83-4.82L5 8.27l4.91-1.01L12 3Z" />
           </svg>
         </span>
-        <p>Generate a subsection to view recommendations.</p>
+        <p class="pgpt-recop__empty-text">No recommendations yet</p>
+        <p class="pgpt-recop__empty-hint">
+          Click <strong>Generate</strong> on a subsection to draft it and surface evidence-backed suggestions from comparable protocols.
+        </p>
       </div>
     }
   </div>
-
-  <!-- TEMPORARILY DISABLED — docked AI chat hidden for now (keep for re-enable).
-  <div class="pgpt-recop__chat">
-    <pgpt-ai-chat-panel />
-  </div>
-  -->
+  }
 </div>

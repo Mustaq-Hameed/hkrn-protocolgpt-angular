@@ -42,7 +42,7 @@ describe('RecommendationPanelComponent', () => {
       'AI Recommendations',
     );
     expect(fixture.nativeElement.querySelector('.pgpt-recop__empty').textContent).toContain(
-      'Generate a subsection to view recommendations',
+      'No recommendations yet',
     );
   });
 
@@ -59,7 +59,7 @@ describe('RecommendationPanelComponent', () => {
     const checkboxes: NodeListOf<HTMLInputElement> =
       fixture.nativeElement.querySelectorAll('.pgpt-recop__checkbox');
     expect(checkboxes.length).toBeGreaterThan(1);
-    expect(fixture.nativeElement.querySelector('.pgpt-recop__source')).not.toBeNull(); // source metadata
+    expect(fixture.nativeElement.querySelector('.pgpt-recop__chips')).not.toBeNull(); // source metadata chips
     const regenerate: HTMLButtonElement = fixture.nativeElement.querySelector('.pgpt-recop__regenerate');
     expect(regenerate.disabled).toBe(true);
     checkboxes[1].click();

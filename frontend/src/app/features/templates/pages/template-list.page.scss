@@ -36,60 +36,80 @@
   }
 }
 
-// "Add your file" upload card — sits alongside the template cards.
-.pgpt-upload-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-block-size: 180px;
-  padding: var(--space-6);
-  text-align: center;
-  border: 1.5px dashed var(--border-strong);
-  border-radius: var(--radius-card);
-  background: var(--surface-sunken);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    background var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+// --- Delete confirmation dialog --------------------------------------------
+.pgpt-tdelete {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
 
-  &:hover {
-    border-color: var(--accent);
-    color: var(--text-primary);
-    background: var(--surface-hover);
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-scrim);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    animation: pgpt-fade-in var(--duration-base) var(--ease-out);
   }
-  &:focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 2px;
+
+  &__dialog {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    animation: pgpt-scale-in var(--duration-base) var(--ease-spring) both;
   }
 
   &__icon {
     display: grid;
     place-items: center;
-    inline-size: 44px;
-    block-size: 44px;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--accent);
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
     svg {
-      inline-size: 22px;
-      block-size: 22px;
+      inline-size: 24px;
+      block-size: 24px;
     }
   }
 
   &__title {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-semibold);
-    color: var(--text-primary);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
   }
 
-  &__hint {
-    font-size: var(--text-xs);
-    color: var(--text-tertiary);
-    max-inline-size: 24ch;
+  &__body {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+    inline-size: 100%;
+  }
+
+  &__confirm.pgpt-btn--primary {
+    background: var(--danger);
+    border-color: var(--danger);
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--danger) 88%, black);
+    }
   }
 }
+

@@ -25,6 +25,8 @@ export class SoaGenerationService {
 
   generate(): void {
     this.generating.set(true);
+    // Frontend-only: mockBackendInterceptor (@mock) serves this POST from mock
+    // data when environment.useMockData is true — service stays a pure HTTP client.
     this.http
       .post<SoaResponse>(this.endpoint, {
         disease_name: this.studyValue('si.indication', 'the target indication'),

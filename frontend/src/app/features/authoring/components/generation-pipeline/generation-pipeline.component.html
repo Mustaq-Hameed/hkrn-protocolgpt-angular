@@ -1,0 +1,71 @@
+@if (hasItems()) {
+  <section class="pgpt-pipe" [class.pgpt-pipe--collapsed]="collapsed()" role="status" aria-live="polite">
+    <header class="pgpt-pipe__head">
+      <span class="pgpt-pipe__badge" [class.pgpt-pipe__badge--done]="!running()" aria-hidden="true">
+        @if (running()) {
+          <span class="pgpt-pipe__badge-spin"></span>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+        }
+      </span>
+
+      <span class="pgpt-pipe__title-wrap">
+        <span class="pgpt-pipe__title">
+          {{ running() ? 'Generating protocol…' : 'Protocol generated' }}
+        </span>
+        <span class="pgpt-pipe__sub">
+          {{ completed() }} / {{ total() }} sections
+          @if (current(); as c) {
+            · drafting <strong>{{ c.title }}</strong>
+          } @else if (errorCount() > 0) {
+            · {{ errorCount() }} failed
+          }
+        </span>
+      </span>
+
+      <div class="pgpt-pipe__actions">
+        <button type="button" class="pgpt-pipe__icon-btn" (click)="toggle()" [attr.aria-label]="collapsed() ? 'Expand' : 'Collapse'">
+          <svg class="pgpt-pipe__chevron" [class.pgpt-pipe__chevron--up]="collapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        @if (!running()) {
+          <button type="button" class="pgpt-pipe__icon-btn" (click)="dismiss()" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        }
+      </div>
+    </header>
+
+    <div class="pgpt-pipe__track" aria-hidden="true">
+      <span class="pgpt-pipe__fill" [style.width.%]="progress()"></span>
+    </div>
+
+    @if (!collapsed()) {
+      <div class="pgpt-pipe__body">
+        @for (group of groups(); track group.sectionNumber) {
+          <div class="pgpt-pipe__group">
+            <p class="pgpt-pipe__group-title">
+              <span class="pgpt-pipe__group-num">{{ group.sectionNumber }}</span>{{ group.sectionTitle }}
+            </p>
+            @for (item of group.items; track item.id) {
+              <div class="pgpt-pipe__item" [attr.data-status]="item.status">
+                <span class="pgpt-pipe__status" aria-hidden="true">
+                  @switch (item.status) {
+                    @case ('running') { <span class="pgpt-pipe__spin"></span> }
+                    @case ('done') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                    }
+                    @case ('error') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16h.01" /><circle cx="12" cy="12" r="9" /></svg>
+                    }
+                    @default { <span class="pgpt-pipe__dot"></span> }
+                  }
+                </span>
+                <span class="pgpt-pipe__item-label">{{ item.title }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

@@ -51,8 +51,6 @@ export interface SubsectionDef {
   readonly fields?: readonly FieldDef[];
   /** Nested subsections (rendered one heading level deeper). */
   readonly children?: readonly SubsectionDef[];
-  /** ICH compliance note → renders an amber, dismissible guardrail callout. */
-  readonly complianceNote?: string;
   /** Embedded widget marker (e.g. the SoA grid at §8.1). */
   readonly embed?: 'soa';
 }

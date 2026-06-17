@@ -1,0 +1,170 @@
+@use "mixins" as mx;
+
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+.pgpt-tpreview {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+  background: var(--background);
+
+  &__content {
+    inline-size: 100%;
+    max-inline-size: 1400px;
+    margin-inline: auto;
+    padding: var(--space-8) var(--page-padding) var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    animation: pgpt-fade-in-up var(--duration-slow) var(--ease-out) both;
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__intro {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--text-secondary);
+    max-inline-size: 80ch;
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid color-mix(in srgb, var(--brand-accent) 50%, transparent);
+  }
+
+  // --- Metadata facts strip --------------------------------------------------
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-3);
+  }
+
+  &__fact {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-4);
+    padding-block-start: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--brand-accent) 5%, var(--surface)), var(--surface));
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+
+    // Accent bar along the top edge.
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 3px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-accent), var(--accent));
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    dt {
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-tertiary);
+    }
+    dd {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+  }
+
+  &__sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @include mx.respond-to("md") {
+    &__content {
+      padding-inline: var(--space-8);
+    }
+  }
+
+  // --- Publish confirmation dialog ------------------------------------------
+  &__scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: var(--overlay-scrim);
+    animation: pgpt-fade-in var(--duration-base) var(--ease-out);
+  }
+
+  &__dialog {
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    z-index: var(--z-modal);
+    inline-size: min(440px, calc(100vw - var(--space-8)));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    animation: pgpt-scale-in var(--duration-base) var(--ease-spring) both;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__dialog-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__dialog-body {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  &__dialog-error {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--status-revoked);
+  }
+
+  &__dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  &__spinner {
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-block-start-color: #fff;
+    animation: pgpt-spin 0.7s linear infinite;
+    flex: none;
+  }
+}
+

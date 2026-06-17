@@ -1,41 +1,45 @@
 import { Injectable, inject } from '@angular/core';
 import { FieldValue, flattenSubsections } from '../models/protocol-template.model';
+import { DocMetaRow, ProtocolDocument } from '../models/protocol-document.model';
 import { AuthoringStore } from '../stores/authoring.store';
 
 const escapeHtml = (value: string): string =>
   value.replace(/[&<>]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'));
 
+/** Page-number lookup (section/subsection id → page), as estimated by the preview. */
+type PageMap = ReadonlyMap<string, number>;
+
 /**
  * Assembles the authored protocol into a single document and exports it as PDF
- * (via the browser print dialog → Save as PDF) or Word (.doc). Real server-side
- * DOCX/PDF rendering is a backend concern (BRD Export Service); this gives a
- * working client-side export from the authored content.
+ * (via the browser print dialog → Save as PDF) or Word (.doc). The exported
+ * document mirrors the on-screen Protocol Preview (same title page, table of
+ * contents, numbered headings and typography) so the two never look different.
  */
 @Injectable({ providedIn: 'root' })
 export class ProtocolExportService {
   private readonly authoring = inject(AuthoringStore);
 
   /** Export to PDF using the browser's print-to-PDF on the assembled document. */
-  exportPdf(): void {
+  exportPdf(pages?: PageMap): void {
     const win = window.open('', '_blank');
     if (!win) {
       return;
     }
-    win.document.write(this.documentHtml());
+    win.document.write(this.documentHtml(pages));
     win.document.close();
     win.focus();
     win.print();
   }
 
   /** Export to Word (.doc) — Word opens the HTML document natively. */
-  exportWord(): void {
-    const blob = new Blob([this.documentHtml()], { type: 'application/msword' });
+  exportWord(pages?: PageMap): void {
+    const blob = new Blob([this.documentHtml(pages)], { type: 'application/msword' });
     this.download(blob, `${this.fileBase()}.doc`);
   }
 
-  /** Title page — protocol title + study metadata + confidentiality statement. */
-  titlePageHtml(): string {
-    const rows = (
+  /** Study metadata rows for the title page (shared by export + on-screen preview). */
+  metaRows(): readonly DocMetaRow[] {
+    return (
       [
         ['Investigational Product', this.studyValue('si.productName')],
         ['Active Ingredient', this.studyValue('si.activeIngredient')],
@@ -47,7 +51,43 @@ export class ProtocolExportService {
       ] as const
     )
       .filter(([, value]) => value.length > 0)
-      .map(([label, value]) => `<tr><td class="k">${label}</td><td>${escapeHtml(value)}</td></tr>`)
+      .map(([label, value]) => ({ label, value }));
+  }
+
+  /** Structured document for the on-screen preview (same source as the export). */
+  buildDocument(): ProtocolDocument {
+    const values = this.authoring.values();
+    const sections = this.authoring
+      .sections()
+      .filter((section) => section.group !== 'front-matter')
+      .map((section) => ({
+        id: section.id,
+        number: section.number,
+        title: section.title,
+        subsections: flattenSubsections(section.subsections).map((leaf) => {
+          const raw = values[leaf.id];
+          const content = typeof raw === 'string' ? raw.trim() : '';
+          return {
+            id: leaf.id,
+            number: leaf.number,
+            title: leaf.title ?? '',
+            content,
+            drafted: content.length > 0,
+          };
+        }),
+      }));
+    return {
+      title: this.documentTitle(),
+      version: this.authoring.version(),
+      metaRows: this.metaRows(),
+      sections,
+    };
+  }
+
+  /** Title page — protocol title + study metadata + confidentiality statement. */
+  titlePageHtml(): string {
+    const rows = this.metaRows()
+      .map((row) => `<tr><td class="k">${row.label}</td><td>${escapeHtml(row.value)}</td></tr>`)
       .join('');
 
     return (
@@ -61,18 +101,24 @@ export class ProtocolExportService {
     );
   }
 
-  /** Table of contents — sections and their first-level subsections. */
-  tableOfContentsHtml(): string {
+  /** Table of contents — mirrors the preview: sections + their leaf subsections. */
+  tableOfContentsHtml(pages?: PageMap): string {
     const items: string[] = [];
-    for (const section of this.authoring.sections()) {
-      if (section.group === 'front-matter') {
-        continue;
-      }
-      items.push(`<li class="toc-section">${section.number}. ${escapeHtml(section.title)}</li>`);
+    for (const section of this.buildDocument().sections) {
+      const page = this.pageCell(pages, section.id);
+      items.push(
+        `<li class="toc-row toc-section"><span class="lbl">${section.number}. ${escapeHtml(section.title)}</span>` +
+          `<span class="dots"></span><span class="page">${page}</span></li>`,
+      );
       for (const sub of section.subsections) {
-        if (sub.number && sub.title) {
-          items.push(`<li class="toc-sub">${sub.number} ${escapeHtml(sub.title)}</li>`);
+        if (!sub.title) {
+          continue;
         }
+        const num = sub.number ? `<span class="num">${sub.number}</span> ` : '';
+        items.push(
+          `<li class="toc-row toc-sub"><span class="lbl">${num}${escapeHtml(sub.title)}</span>` +
+            `<span class="dots"></span><span class="page">${this.pageCell(pages, sub.id)}</span></li>`,
+        );
       }
     }
     return `<section class="toc"><h2>Table of Contents</h2><ul>${items.join('')}</ul></section>`;
@@ -80,30 +126,31 @@ export class ProtocolExportService {
 
   /** Body HTML assembled from the authored protocol sections (no <html> wrapper). */
   assembleBody(): string {
-    const values = this.authoring.values();
     const parts: string[] = [];
-    for (const section of this.authoring.sections()) {
-      if (section.group === 'front-matter') {
-        continue;
-      }
-      parts.push(`<h2>${section.number}. ${escapeHtml(section.title)}</h2>`);
-      for (const leaf of flattenSubsections(section.subsections)) {
-        const heading = leaf.number ? `${leaf.number} ${leaf.title ?? ''}`.trim() : (leaf.title ?? '');
-        parts.push(`<h3>${escapeHtml(heading)}</h3>`);
-        parts.push(this.contentHtml(values[leaf.id]));
+    for (const section of this.buildDocument().sections) {
+      parts.push(
+        `<h2 class="sec-h"><span class="n">${section.number}</span> ${escapeHtml(section.title)}</h2>`,
+      );
+      for (const sub of section.subsections) {
+        const num = sub.number ? `<span class="n">${sub.number}</span> ` : '';
+        parts.push(`<h3 class="sub-h">${num}${escapeHtml(sub.title)}</h3>`);
+        parts.push(
+          sub.drafted
+            ? `<p class="content">${escapeHtml(sub.content)}</p>`
+            : `<p class="undrafted">Not yet drafted.</p>`,
+        );
       }
     }
     return parts.join('\n');
   }
 
-  private contentHtml(value: FieldValue | undefined): string {
-    return typeof value === 'string' && value.trim().length > 0
-      ? value
-      : '<p><em>Not yet drafted.</em></p>';
+  private pageCell(pages: PageMap | undefined, id: string): string {
+    const page = pages?.get(id);
+    return page ? String(page) : '';
   }
 
   private studyValue(id: string): string {
-    const value = this.authoring.values()[id];
+    const value: FieldValue | undefined = this.authoring.values()[id];
     return typeof value === 'string' ? value.trim() : '';
   }
 
@@ -131,27 +178,51 @@ export class ProtocolExportService {
     return slug || 'protocol';
   }
 
-  private documentHtml(): string {
+  /** Document CSS — mirrors the Protocol Preview look (brand colours, serif body,
+   *  numbered headings, dotted-leader TOC), with print page numbers. */
+  private documentCss(): string {
+    return (
+      `*{box-sizing:border-box}` +
+      `body{margin:0;color:#0f172a;font-family:Georgia,'Times New Roman',serif;background:#fff}` +
+      `.wrap{max-width:760px;margin:0 auto;padding:48px 56px}` +
+      // Title page
+      `.title-page{text-align:center;padding:72px 0 56px;border-bottom:2px solid #e2e8f0;margin-bottom:48px;page-break-after:always}` +
+      `.title-page .eyebrow{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#0d9488;margin:0}` +
+      `.title-page .doc-title{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:16px auto 32px;max-width:32ch;border:0}` +
+      `.title-page .meta{margin:0 auto;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:14px;text-align:left}` +
+      `.title-page .meta td{padding:8px 16px;border-bottom:1px solid #eef2f6}` +
+      `.title-page .meta .k{font-weight:600;color:#64748b;white-space:nowrap}` +
+      `.title-page .confidential{margin:40px auto 0;max-width:60ch;font-size:12px;font-style:italic;color:#94a3b8}` +
+      // Table of contents
+      `.toc{page-break-after:always;margin-bottom:48px}` +
+      `.toc h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 0 16px}` +
+      `.toc ul{list-style:none;padding:0;margin:0}` +
+      `.toc .toc-row{display:flex;align-items:baseline;gap:8px;font-family:Arial,Helvetica,sans-serif;padding:3px 0}` +
+      `.toc .toc-section{font-weight:600;color:#0f172a;margin-top:8px}` +
+      `.toc .toc-sub{padding-left:20px;font-size:14px;color:#475569}` +
+      `.toc .num{color:#94a3b8;font-weight:600}` +
+      `.toc .lbl{flex:0 1 auto}` +
+      `.toc .dots{flex:1 1 auto;align-self:flex-end;margin-bottom:4px;border-bottom:1px dotted #cbd5e1}` +
+      `.toc .page{flex:none;font-weight:600;color:#64748b}` +
+      // Body
+      `h2.sec-h{display:flex;gap:8px;font-size:24px;font-weight:700;letter-spacing:-.02em;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin:32px 0 16px;page-break-after:avoid}` +
+      `h2.sec-h .n{color:#2563eb}` +
+      `h3.sub-h{font-size:18px;font-weight:600;margin:18px 0 6px;page-break-after:avoid}` +
+      `h3.sub-h .n{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;color:#2563eb;background:rgba(37,99,235,.12);border-radius:4px;padding:1px 8px;margin-right:4px}` +
+      `.content{font-size:16px;line-height:1.6;white-space:pre-wrap;margin:0 0 8px}` +
+      `.undrafted{font-size:14px;font-style:italic;color:#94a3b8;margin:0 0 8px}` +
+      `@page{margin:22mm 18mm;@bottom-center{content:counter(page)}}`
+    );
+  }
+
+  private documentHtml(pages?: PageMap): string {
     return (
       `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(this.documentTitle())}</title>` +
-      `<style>` +
-      `body{font-family:Georgia,'Times New Roman',serif;color:#1a1a1a;max-width:820px;margin:40px auto;padding:0 24px;line-height:1.5}` +
-      `h1{font-size:24px}h2{font-size:18px;margin-top:28px}h3{font-size:14px;color:#444;margin-top:18px}` +
-      `.title-page{text-align:center;padding:120px 0;page-break-after:always}` +
-      `.title-page .eyebrow{text-transform:uppercase;letter-spacing:.12em;color:#666;font-size:12px}` +
-      `.title-page .doc-title{font-size:28px;border:0;margin:16px 0 40px}` +
-      `.title-page .meta{margin:0 auto;border-collapse:collapse;text-align:left;font-size:13px}` +
-      `.title-page .meta td{padding:4px 12px;border-bottom:1px solid #eee}` +
-      `.title-page .meta .k{color:#666;font-weight:bold;white-space:nowrap}` +
-      `.title-page .confidential{margin-top:48px;font-size:11px;color:#888;font-style:italic}` +
-      `.toc{page-break-after:always}.toc h2{border-bottom:2px solid #333;padding-bottom:8px}` +
-      `.toc ul{list-style:none;padding:0}` +
-      `.toc .toc-section{font-weight:bold;margin-top:10px}.toc .toc-sub{margin-left:24px;color:#444;font-size:13px}` +
-      `</style></head><body>` +
+      `<style>${this.documentCss()}</style></head><body><div class="wrap">` +
       this.titlePageHtml() +
-      this.tableOfContentsHtml() +
+      this.tableOfContentsHtml(pages) +
       this.assembleBody() +
-      `</body></html>`
+      `</div></body></html>`
     );
   }
 

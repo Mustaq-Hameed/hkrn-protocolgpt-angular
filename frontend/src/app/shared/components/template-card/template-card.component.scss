@@ -32,6 +32,25 @@
     }
   }
 
+  &__delete {
+    display: grid;
+    place-items: center;
+    inline-size: 30px;
+    block-size: 30px;
+    margin-inline-start: auto;
+    border-radius: var(--radius-md);
+    color: var(--text-tertiary);
+    transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+    &:hover {
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+      color: var(--danger);
+    }
+    svg {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+  }
+
   &__name {
     font-size: var(--text-base);
     font-weight: var(--font-weight-semibold);
@@ -50,6 +69,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--space-3);
     padding-block-start: var(--space-3);
     border-block-start: 1px solid var(--border-subtle);
@@ -58,5 +78,16 @@
   &__stats {
     font-size: var(--text-xs);
     color: var(--text-tertiary);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    .pgpt-btn svg {
+      inline-size: 15px;
+      block-size: 15px;
+    }
   }
 }

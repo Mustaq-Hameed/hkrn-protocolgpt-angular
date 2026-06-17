@@ -140,36 +140,45 @@
   }
 
   // --- Collapse toggle -----------------------------------------------------
-  &__collapse {
+  &__footer {
     display: flex;
-    align-items: center;
-    gap: var(--space-2);
+    justify-content: flex-end;
     margin-block-start: var(--space-2);
-    padding: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--sidebar-border);
+  }
+
+  &__collapse {
+    display: grid;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
     border-radius: var(--radius-md);
+    border: 1px solid var(--sidebar-border);
+    background: var(--sidebar-surface);
     color: var(--sidebar-text-muted);
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
     transition:
       background var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
     &:hover {
-      background: var(--sidebar-surface);
       color: var(--sidebar-text-active);
+      border-color: color-mix(in srgb, var(--color-blue) 60%, transparent);
+      background: var(--sidebar-active-bg);
     }
     &:focus-visible {
       outline: 2px solid var(--color-blue);
-      outline-offset: -2px;
+      outline-offset: 2px;
     }
   }
 
   &__collapse-icon {
     inline-size: 18px;
     block-size: 18px;
-    transition: transform var(--duration-slow) var(--ease-out);
+    transition: transform var(--duration-slow) var(--ease-spring);
   }
 
-  &--collapsed &__collapse {
+  &--collapsed &__footer {
     justify-content: center;
   }
   &--collapsed &__collapse-icon {

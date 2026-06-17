@@ -5,7 +5,7 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Observable, catchError, delay, map, of, pipe, switchMap, tap } from 'rxjs';
 import { environment } from '@env/environment';
 import { ApiResponse } from '@core/models/api-response.model';
-import { TEMPLATE_FIXTURES } from '@core/dev/fixtures';
+import { TEMPLATE_FIXTURES } from '@mock';
 import { ProtocolPhase, ProtocolTemplate, TemplateCategory } from '@shared/types/protocol.model';
 
 export type CategoryFilter = TemplateCategory | 'all';
@@ -74,9 +74,10 @@ const initialState: TemplateState = {
 };
 
 function fetchTemplates(http: HttpClient): Observable<readonly ProtocolTemplate[]> {
-  if (!environment.production) {
+  if (environment.useMockData) {
     return of(TEMPLATE_FIXTURES).pipe(delay(400));
   }
+  // TODO(backend): real endpoint — active when useMockData = false.
   return http
     .get<ApiResponse<ProtocolTemplate[]>>(`${environment.apiBaseUrl}/templates`)
     .pipe(map((r) => r.data));
@@ -134,6 +135,11 @@ export const TemplateStore = signalStore(
         patchState(store, { templates: [...store.templates(), template] });
         writeCustomTemplates([...readCustomTemplates(), template]);
         return template;
+      },
+      /** Delete a user-created template (built-in blueprints are not removable). */
+      removeTemplate(id: string): void {
+        patchState(store, { templates: store.templates().filter((t) => t.id !== id) });
+        writeCustomTemplates(readCustomTemplates().filter((t) => t.id !== id));
       },
     };
   }),

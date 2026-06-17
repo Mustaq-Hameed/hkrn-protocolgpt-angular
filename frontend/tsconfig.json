@@ -23,7 +23,9 @@
       "@features/*": ["src/app/features/*"],
       "@stores/*": ["src/app/stores/*"],
       "@env/*": ["src/environments/*"],
-      "@styles/*": ["src/styles/*"]
+      "@styles/*": ["src/styles/*"],
+      "@mock": ["src/app/mock/index.ts"],
+      "@mock/*": ["src/app/mock/*"]
     }
   },
   "angularCompilerOptions": {

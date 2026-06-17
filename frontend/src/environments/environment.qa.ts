@@ -4,6 +4,7 @@ import { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   production: false,
   name: 'qa',
+  useMockData: true,
   apiBaseUrl: 'https://qa-api.protocolgpt.karithera.com/api/v1',
   agentBaseUrl: 'https://qa-agent.protocolgpt.karithera.com/api/v1',
   keycloakUrl: 'https://qa-auth.karithera.com',

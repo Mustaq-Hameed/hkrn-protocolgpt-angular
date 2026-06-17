@@ -24,9 +24,174 @@
     grid-column: 1 / -1;
   }
 
+  // --- Starting point (template selector + banner) -------------------------
+  &__template {
+    padding-block-end: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  &__from {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+
+    strong {
+      color: var(--text-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+    svg {
+      inline-size: 16px;
+      block-size: 16px;
+      flex: none;
+      color: var(--success);
+    }
+    .pgpt-chip {
+      margin-inline-start: auto;
+    }
+  }
+
   &__req {
     color: var(--status-revoked);
     font-weight: var(--font-weight-semibold);
+  }
+
+  // --- Reviewers multi-select dropdown --------------------------------------
+  &__ms {
+    position: relative;
+  }
+
+  &__ms-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: start;
+    cursor: pointer;
+    block-size: auto;
+    min-block-size: 42px;
+    flex-wrap: wrap;
+    padding-block: 5px;
+  }
+
+  &__ms-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  &__ms-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 4px 2px var(--space-2);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-accent) 26%, transparent);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__ms-chip-x {
+    display: grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    &:hover {
+      color: var(--danger);
+      background: var(--surface);
+    }
+    svg {
+      inline-size: 11px;
+      block-size: 11px;
+    }
+  }
+
+  &__ms-placeholder {
+    flex: 1 1 auto;
+    color: var(--text-tertiary);
+  }
+
+  &__ms-caret {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+    color: var(--text-tertiary);
+  }
+
+  &__ms-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    cursor: default;
+  }
+
+  &__ms-panel {
+    position: absolute;
+    inset-block-start: calc(100% + 4px);
+    inset-inline: 0;
+    z-index: calc(var(--z-overlay) + 1);
+    padding: var(--space-1);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-block-size: 260px;
+    overflow-y: auto;
+    animation: pgpt-scale-in var(--duration-fast) var(--ease-spring) both;
+    transform-origin: top center;
+  }
+
+  &__ms-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    text-align: start;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    &:hover {
+      background: var(--surface-hover);
+    }
+  }
+
+  &__ms-check {
+    display: grid;
+    place-items: center;
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: #fff;
+    svg {
+      inline-size: 12px;
+      block-size: 12px;
+      opacity: 0;
+    }
+    &--on {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+      svg {
+        opacity: 1;
+      }
+    }
   }
 
   &__actions {

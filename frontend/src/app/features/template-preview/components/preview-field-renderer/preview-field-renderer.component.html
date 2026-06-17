@@ -1,0 +1,176 @@
+@let f = field();
+
+@if (isDisplayOnly()) {
+  @switch (f.type) {
+    @case ('heading') {
+      <h4 class="pgpt-pfield__display-heading">{{ f.label }}</h4>
+    }
+    @case ('divider') {
+      <hr class="pgpt-pfield__divider" aria-hidden="true" />
+    }
+    @default {
+      <p class="pgpt-pfield__display-label">{{ f.label }}</p>
+    }
+  }
+} @else {
+  <div class="pgpt-pfield" [class.pgpt-pfield--disabled]="disabled()" role="group" [attr.aria-label]="f.label">
+    <div class="pgpt-pfield__head">
+      <span class="pgpt-pfield__label">
+        {{ f.label }}
+        @if (f.required) {
+          <span class="pgpt-pfield__req" aria-hidden="true">*</span>
+          <span class="pgpt-sr-only">(required)</span>
+        }
+      </span>
+      <span class="pgpt-pfield__type" [attr.data-family]="typeFamily()">{{ typeLabel() }}</span>
+    </div>
+
+    @if (f.helpText) {
+      <p class="pgpt-pfield__help">{{ f.helpText }}</p>
+    }
+
+    <div class="pgpt-pfield__control" aria-readonly="true">
+      @switch (f.type) {
+        @case ('textarea') {
+          <div class="pgpt-pfield__box pgpt-pfield__box--area">
+            @if (valueText()) {
+              <span class="pgpt-pfield__value">{{ valueText() }}</span>
+            } @else {
+              <span class="pgpt-pfield__placeholder">{{ f.placeholder || 'Multi-line text' }}</span>
+            }
+          </div>
+        }
+        @case ('rich_text') {
+          <div class="pgpt-pfield__box pgpt-pfield__box--rich">
+            <span class="pgpt-pfield__placeholder">{{ valueText() || 'Rich text content' }}</span>
+          </div>
+        }
+        @case ('dropdown') {
+          <div class="pgpt-pfield__box pgpt-pfield__box--select">
+            @if (selectedLabel()) {
+              <span class="pgpt-pfield__value">{{ selectedLabel() }}</span>
+            } @else {
+              <span class="pgpt-pfield__placeholder">Select…</span>
+            }
+            <svg class="pgpt-pfield__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+        }
+        @case ('radio') {
+          <div class="pgpt-pfield__choices" role="radiogroup" [attr.aria-label]="f.label">
+            @for (o of options(); track o.value) {
+              <span class="pgpt-pfield__choice" [class.pgpt-pfield__choice--on]="isSelected(o.value)">
+                <span class="pgpt-pfield__mark pgpt-pfield__mark--radio" aria-hidden="true"></span>
+                {{ o.label }}
+              </span>
+            }
+          </div>
+        }
+        @case ('checkbox') {
+          <div class="pgpt-pfield__choices">
+            @for (o of options(); track o.value) {
+              <span class="pgpt-pfield__choice" [class.pgpt-pfield__choice--on]="isSelected(o.value)">
+                <span class="pgpt-pfield__mark pgpt-pfield__mark--check" aria-hidden="true"></span>
+                {{ o.label }}
+              </span>
+            }
+          </div>
+        }
+        @case ('multiselect') {
+          <div class="pgpt-pfield__chips">
+            @for (o of options(); track o.value) {
+              <span class="pgpt-pfield__chip" [class.pgpt-pfield__chip--on]="isSelected(o.value)">{{ o.label }}</span>
+            }
+          </div>
+        }
+        @case ('toggle') {
+          <div class="pgpt-pfield__toggle">
+            <span class="pgpt-pfield__switch" [class.pgpt-pfield__switch--on]="toggleOn()" aria-hidden="true">
+              <span class="pgpt-pfield__thumb"></span>
+            </span>
+            <span class="pgpt-pfield__value">{{ toggleOn() ? 'On' : 'Off' }}</span>
+          </div>
+        }
+        @case ('table') {
+          <ng-container *ngTemplateOutlet="tableTpl" />
+        }
+        @case ('grid') {
+          <ng-container *ngTemplateOutlet="tableTpl" />
+        }
+        @case ('file') {
+          <div class="pgpt-pfield__box pgpt-pfield__box--upload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 9 5-5 5 5" /><path d="M12 4v12" />
+            </svg>
+            <span class="pgpt-pfield__placeholder">{{ f.placeholder || 'Upload file' }}</span>
+          </div>
+        }
+        @case ('signature') {
+          <div class="pgpt-pfield__box pgpt-pfield__box--signature">
+            <span class="pgpt-pfield__sig">Signature</span>
+            <span class="pgpt-pfield__sig-line" aria-hidden="true"></span>
+          </div>
+        }
+        @case ('custom') {
+          <div class="pgpt-pfield__box pgpt-pfield__box--custom">
+            <span class="pgpt-pfield__custom-badge">Custom</span>
+            <span class="pgpt-pfield__value">{{ f.customComponent || 'Custom component' }}</span>
+          </div>
+        }
+        @default {
+          <!-- text · email · phone · url · number · decimal · currency · percentage · date · time · datetime -->
+          <div class="pgpt-pfield__box">
+            @if (prefix()) {
+              <span class="pgpt-pfield__adorn">{{ prefix() }}</span>
+            }
+            @if (valueText()) {
+              <span class="pgpt-pfield__value">{{ valueText() }}</span>
+            } @else {
+              <span class="pgpt-pfield__placeholder">{{ f.placeholder || (typeLabel() + ' value') }}</span>
+            }
+            @if (suffix()) {
+              <span class="pgpt-pfield__units">{{ suffix() }}</span>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    @if (constraints().length > 0) {
+      <ul class="pgpt-pfield__rules" aria-label="Validation rules">
+        @for (rule of constraints(); track rule) {
+          <li class="pgpt-pfield__rule">{{ rule }}</li>
+        }
+      </ul>
+    }
+  </div>
+}
+
+<ng-template #tableTpl>
+  @if (tableColumns().length > 0) {
+    <div class="pgpt-pfield__table-wrap">
+      <table class="pgpt-pfield__table">
+        <thead>
+          <tr>
+            @for (col of tableColumns(); track col) {
+              <th>{{ col }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of tableRows(); track row) {
+            <tr>
+              @for (col of tableColumns(); track col) {
+                <td></td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="pgpt-pfield__box"><span class="pgpt-pfield__placeholder">Tabular input</span></div>
+  }
+</ng-template>

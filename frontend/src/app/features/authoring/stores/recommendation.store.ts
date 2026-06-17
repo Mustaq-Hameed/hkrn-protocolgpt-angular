@@ -123,6 +123,21 @@ export const RecommendationStore = signalStore(
       generate(subsectionId: string): void {
         runGenerate(subsectionId);
       },
+      /** Scope the panel to a subsection WITHOUT calling the backend — uses
+       *  recommendations already captured (e.g. by the auto-generate pipeline).
+       *  Powers click-to-focus: selecting a subsection activates its panel. */
+      focus(subsectionId: string, items: readonly RecommendationItem[]): void {
+        if (store.generating() || store.regenerating()) {
+          return;
+        }
+        patchState(store, {
+          subsectionId,
+          items: isRecommendationSubsection(subsectionId) ? items : [],
+          selectedIndex: null,
+          descriptive: !isRecommendationSubsection(subsectionId),
+          generating: false,
+        });
+      },
       /** Single-select toggle of a recommendation item. */
       select(index: number): void {
         patchState(store, { selectedIndex: store.selectedIndex() === index ? null : index });

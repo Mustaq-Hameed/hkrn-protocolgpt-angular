@@ -21,6 +21,10 @@ export class GenerationService {
 
   private readonly http = inject(HttpClient);
 
+  // Frontend-only: mockBackendInterceptor (@mock) serves these POSTs from mock
+  // data when environment.useMockData is true — the service itself stays a pure
+  // HTTP client (the dormant integration seam).
+
   /** Drafting agent + recommendation agent. */
   autoGenerate(request: AutoGenerateRequest): Observable<AutoGenerateResponse> {
     return this.http.post<AutoGenerateResponse>(this.autoGenerateEndpoint, request);
